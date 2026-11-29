@@ -1598,6 +1598,169 @@
       "cups": "Glasses",
       "cupsSub": "250 ml glasses",
       "disclaimer": "A general estimate; food has water too. With kidney or heart conditions, ask your doctor."
+    },
+    "unixTime": {
+      "now": "Current Unix time",
+      "stamp": "Timestamp (seconds or milliseconds)",
+      "local": "Your time",
+      "ms": "Milliseconds",
+      "bad": "That isn't a valid timestamp",
+      "fromDate": "Date and time to timestamp",
+      "seconds": "Seconds",
+      "hint": "A Unix timestamp counts seconds since 1 January 1970 UTC. 13 digits are read as milliseconds."
+    },
+    "xmlJson": {
+      "attrs": "Keep attributes",
+      "line": "Line",
+      "download": "Download result"
+    },
+    "yamlJson": {
+      "download": "Download result"
+    },
+    "splitCsv": {
+      "per": "Rows per file",
+      "header": "Repeat the header row in each file",
+      "rows": "{n} rows",
+      "all": "All {n} files in one zip",
+      "hint": "Splits files too big for Excel or upload forms. Files are UTF-8 with a BOM so Arabic shows correctly in Excel."
+    },
+    "numberBase": {
+      "from": "Number is written in",
+      "number": "Number",
+      "bad": "It has digits that base doesn't use",
+      "names": {
+        "bin": "Binary",
+        "oct": "Octal",
+        "dec": "Decimal",
+        "hex": "Hex",
+        "b36": "Base 36"
+      },
+      "hint": "Handles very large and negative numbers without losing precision."
+    },
+    "markdownEditor": {
+      "split": "Both",
+      "edit": "Write",
+      "preview": "Preview",
+      "words": "{n} words",
+      "copyMd": "Copy Markdown",
+      "copyHtml": "Copy HTML",
+      "downloadMd": "Download .md",
+      "downloadHtml": "Download HTML",
+      "sample": "# Title\n\nType here and see it right away. **Bold**, *italic* and `code`.\n\n- A point\n- Another point\n\n> A quote\n\n[A link](https://example.com)"
+    },
+    "namePicker": {
+      "names": "Names ({n})",
+      "sample": "Ahmed\nSara\nMohamed\nMariam\nYoussef\nNour",
+      "count": "Winners",
+      "remove": "Remove winners from the list",
+      "draw": "Draw",
+      "winner": "Winner",
+      "winners": "Winners",
+      "empty": "Add names and press Draw"
+    },
+    "randomNumber": {
+      "min": "From",
+      "max": "To",
+      "count": "How many",
+      "unique": "No repeats",
+      "sorted": "Sort them",
+      "roll": "Generate",
+      "tooMany": "The range is smaller than the count you asked for without repeats",
+      "empty": "Press Generate"
+    },
+    "timeZones": {
+      "from": "City",
+      "time": "Time there",
+      "useNow": "Now",
+      "live": "Back to current time",
+      "add": "Add a city",
+      "remove": "Remove",
+      "same": "Same time",
+      "ahead": "{n} h ahead",
+      "behind": "{n} h behind"
+    },
+    "hijriCalendar": {
+      "prev": "Previous month",
+      "next": "Next month",
+      "today": "Back to today",
+      "hint": "Umm al-Qura calendar. The start of a Hijri month can differ by a day where you live, depending on moon sighting."
+    },
+    "qibla": {
+      "by": "Find your place by",
+      "city": "City",
+      "coords": "Coordinates",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "fromNorth": "towards the {dir}, from north",
+      "distance": "About {n} km to Mecca",
+      "dirs": [
+        "north",
+        "northeast",
+        "east",
+        "southeast",
+        "south",
+        "southwest",
+        "west",
+        "northwest"
+      ],
+      "nesw": ["N", "E", "S", "W"],
+      "hint": "The angle is measured clockwise from true north. Use your phone's compass away from metal and electronics."
+    },
+    "francoToArabic": {
+      "input": "Franco (Arabizi)",
+      "output": "Arabic (editable)",
+      "sample": "ezayak ya 7abibi? ana kowayes el7amdulillah, w enta 3amel eh?",
+      "hint": "Arabizi has no fixed rules, so the result is a best guess. Check and fix any word before you copy it."
+    },
+    "textToSpeech": {
+      "text": "Text",
+      "lang": "Language",
+      "ar": "Arabic",
+      "en": "English",
+      "all": "All",
+      "voice": "Voice",
+      "rate": "Speed",
+      "pitch": "Pitch",
+      "play": "Listen",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "noVoice": "No voice for this language on your device",
+      "noVoiceMsg": "Voices come from your operating system. Add one in your device settings or try another browser.",
+      "unsupported": "This browser can't read text aloud",
+      "sample": "Welcome to Adwaty. Type anything here and press Listen.",
+      "hint": "Speech runs on your device, offline, and your text isn't sent anywhere. Available voices vary by device."
+    },
+    "audioVolume": {
+      "mode": "Method",
+      "manual": "By dB",
+      "normalize": "Auto level",
+      "change": "Change",
+      "format": "Format",
+      "limited": "limited to avoid distortion",
+      "normalizeNote": "Raises the volume as far as it goes without distortion. Good for quiet recordings.",
+      "dbNote": "The sound is multiplied by {x}. Big boosts can distort; we soften the peaks automatically."
+    },
+    "audioSpeed": {
+      "speed": "Speed",
+      "keep": "Keep the pitch",
+      "keepNote": "Voices stay natural; only the pace changes. Good for lectures and voice notes.",
+      "pitchNote": "Without keeping pitch, voices go higher when faster and deeper when slower.",
+      "length": "{a} s → {b} s",
+      "format": "Format"
+    },
+    "webcamRecorder": {
+      "mic": "Record sound",
+      "mirror": "Mirror the preview",
+      "open": "Open camera",
+      "record": "Start recording",
+      "stop": "Stop",
+      "close": "Close camera",
+      "denied": "We couldn't open the camera. Allow access in your browser settings.",
+      "unsupported": "This browser can't record from the camera",
+      "empty": "Preview and recordings show here",
+      "download": "Download",
+      "hint": "Recording happens on your device and isn't uploaded. The saved video isn't mirrored even if the preview is."
     }
   }
 }

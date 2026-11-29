@@ -21,9 +21,15 @@ import { LiveTool } from "@/components/tools/live-tool";
 import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 
-const RECORDERS = new Set(["voice-recorder", "screen-recorder"]);
+const RECORDERS = new Set([
+  "voice-recorder",
+  "screen-recorder",
+  "webcam-recorder",
+]);
 /** Tools you type into, outside the text-like categories. */
 const TYPED = new Set(["text-to-pdf", "markdown-to-pdf", "chart-maker"]);
+/** File tools inside the text-like categories. */
+const FILE_INPUT = new Set(["split-csv"]);
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
@@ -58,10 +64,12 @@ export default async function ToolPage({
   const style = CATEGORY_STYLE[tool.category];
   const steps = RECORDERS.has(tool.id)
     ? t.tool.stepsRecord
-    : TYPED.has(tool.id) ||
-        tool.category === "dev" ||
-        tool.category === "text" ||
-        tool.category === "calc"
+    : !FILE_INPUT.has(tool.id) &&
+        (TYPED.has(tool.id) ||
+          tool.category === "dev" ||
+          tool.category === "text" ||
+          tool.category === "calc" ||
+          tool.category === "daily")
       ? t.tool.stepsText
       : t.tool.stepsFile;
 

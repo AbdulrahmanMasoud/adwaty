@@ -22,6 +22,10 @@ const form = () => import("@/tools/live/form-photo-tools");
 const imx = () => import("@/tools/live/image-more-tools");
 const heic = () => import("@/tools/live/heic-tool");
 const calc2 = () => import("@/tools/live/calc-more-tools");
+const dev2 = () => import("@/tools/live/dev-more-tools");
+const daily = () => import("@/tools/live/daily-tools");
+const txt2 = () => import("@/tools/live/text-more-tools");
+const aud2 = () => import("@/tools/live/audio-more-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -141,6 +145,22 @@ const COMPONENTS: Record<string, ComponentType> = {
   ovulation: dynamic(() => calc2().then((m) => m.OvulationCalc)),
   calories: dynamic(() => calc2().then((m) => m.CaloriesCalc)),
   "water-intake": dynamic(() => calc2().then((m) => m.WaterIntake)),
+  "unix-time": dynamic(() => dev2().then((m) => m.UnixTime)),
+  "xml-json": dynamic(() => dev2().then((m) => m.XmlJson)),
+  "yaml-json": dynamic(() => dev2().then((m) => m.YamlJson)),
+  "split-csv": dynamic(() => dev2().then((m) => m.SplitCsv)),
+  "number-base": dynamic(() => dev2().then((m) => m.NumberBase)),
+  "markdown-editor": dynamic(() => dev2().then((m) => m.MarkdownEditor)),
+  "name-picker": dynamic(() => daily().then((m) => m.NamePicker)),
+  "random-number": dynamic(() => daily().then((m) => m.RandomNumber)),
+  "time-zones": dynamic(() => daily().then((m) => m.TimeZones)),
+  "hijri-calendar": dynamic(() => daily().then((m) => m.HijriCalendar)),
+  qibla: dynamic(() => daily().then((m) => m.Qibla)),
+  "franco-to-arabic": dynamic(() => txt2().then((m) => m.FrancoToArabic)),
+  "text-to-speech": dynamic(() => txt2().then((m) => m.TextToSpeech)),
+  "audio-volume": dynamic(() => aud2().then((m) => m.AudioVolume)),
+  "audio-speed": dynamic(() => aud2().then((m) => m.AudioSpeed)),
+  "webcam-recorder": dynamic(() => aud2().then((m) => m.WebcamRecorder)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

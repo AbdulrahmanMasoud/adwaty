@@ -222,3 +222,130 @@ export const extFor = (mime: string) =>
     : mime.includes("ogg")
       ? "ogg"
       : "webm";
+
+/* ---------------- volume ---------------- */
+
+/** Changes loudness by `db`; with `normalize`, scales so the loudest peak is at -1 dBFS. */
+export function gainAudio(buf: AudioBuffer, db: number, normalize: boolean) {
+  let peak = 0;
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const d = buf.getChannelData(ch);
+    for (let i = 0; i < d.length; i++) {
+      const v = Math.abs(d[i]);
+      if (v > peak) peak = v;
+    }
+  }
+  const g = normalize
+    ? peak > 0
+      ? 10 ** (-1 / 20) / peak
+      : 1
+    : 10 ** (db / 20);
+  const out = new AudioBuffer({
+    length: buf.length,
+    numberOfChannels: buf.numberOfChannels,
+    sampleRate: buf.sampleRate,
+  });
+  let clipped = 0;
+  for (let ch = 0; ch < buf.numberOfChannels; ch++) {
+    const s = buf.getChannelData(ch);
+    const d = out.getChannelData(ch);
+    for (let i = 0; i < s.length; i++) {
+      let v = s[i] * g;
+      // soft limit instead of hard clipping when boosting
+      if (v > 1 || v < -1) {
+        clipped++;
+        v = Math.tanh(v);
+      }
+      d[i] = v;
+    }
+  }
+  return { buf: out, peakDb: 20 * Math.log10(peak || 1e-9), clipped };
+}
+
+/* ---------------- speed ---------------- */
+
+/**
+ * Plays faster or slower. With `keepPitch` it uses WSOLA (overlap-add of
+ * windowed frames, each nudged to line up with the previous one), which keeps
+ * voices sounding natural; without it, it simply resamples (chipmunk effect).
+ */
+export function changeSpeed(
+  buf: AudioBuffer,
+  speed: number,
+  keepPitch: boolean,
+) {
+  const sr = buf.sampleRate;
+  const chs = buf.numberOfChannels;
+  const outLen = Math.max(1, Math.round(buf.length / speed));
+  const out = new AudioBuffer({
+    length: outLen,
+    numberOfChannels: chs,
+    sampleRate: sr,
+  });
+  if (!keepPitch) {
+    for (let ch = 0; ch < chs; ch++) {
+      const s = buf.getChannelData(ch);
+      const d = out.getChannelData(ch);
+      for (let i = 0; i < outLen; i++) {
+        const p = i * speed;
+        const a = Math.floor(p);
+        const f = p - a;
+        d[i] = (s[a] ?? 0) * (1 - f) + (s[a + 1] ?? 0) * f;
+      }
+    }
+    return out;
+  }
+  const N = Math.round(sr * 0.04) & ~1; // 40 ms frames
+  const Hs = N / 2;
+  const tol = Math.round(sr * 0.008);
+  const win = new Float32Array(N);
+  for (let i = 0; i < N; i++)
+    win[i] = 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N);
+  // the frame positions are chosen on a mono mix, then applied to every channel
+  const mono = new Float32Array(buf.length);
+  for (let ch = 0; ch < chs; ch++) {
+    const s = buf.getChannelData(ch);
+    for (let i = 0; i < s.length; i++) mono[i] += s[i] / chs;
+  }
+  const picks: number[] = [];
+  let prev = 0;
+  for (let k = 0; k * Hs + N < outLen + N; k++) {
+    const ideal = Math.round(k * Hs * speed);
+    if (ideal + N > buf.length) break;
+    let best = ideal;
+    if (k > 0) {
+      const nat = prev + Hs;
+      if (nat + N <= buf.length) {
+        let bestC = -Infinity;
+        for (let d = -tol; d <= tol; d += 2) {
+          const p = ideal + d;
+          if (p < 0 || p + N > buf.length) continue;
+          let c = 0;
+          for (let i = 0; i < N; i += 8) c += mono[p + i] * mono[nat + i];
+          if (c > bestC) {
+            bestC = c;
+            best = p;
+          }
+        }
+      }
+    }
+    picks.push(best);
+    prev = best;
+  }
+  const norm = new Float32Array(outLen + N);
+  picks.forEach((_, k) => {
+    for (let i = 0; i < N; i++) norm[k * Hs + i] += win[i];
+  });
+  for (let ch = 0; ch < chs; ch++) {
+    const s = buf.getChannelData(ch);
+    const acc = new Float32Array(outLen + N);
+    picks.forEach((p, k) => {
+      const o = k * Hs;
+      for (let i = 0; i < N; i++) acc[o + i] += s[p + i] * win[i];
+    });
+    const d = out.getChannelData(ch);
+    for (let i = 0; i < outLen; i++)
+      d[i] = norm[i] > 1e-3 ? acc[i] / norm[i] : 0;
+  }
+  return out;
+}
