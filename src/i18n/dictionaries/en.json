@@ -202,7 +202,13 @@
       "unsupportedAudio": "Couldn't read the audio in {name}",
       "tooShort": "The selection is too short",
       "noText": "No text found in this PDF",
-      "noImages": "No images found in this PDF"
+      "noImages": "No images found in this PDF",
+      "needBoxes": "Draw a box over what you want hidden first",
+      "underMin": "The image is under {kb} KB even at top quality. Use a larger pixel size.",
+      "badRange": "The smallest size must be below the largest",
+      "noFields": "This file has no fillable fields",
+      "emptyText": "Type some text first",
+      "needTwo": "Pick exactly two files"
     },
     "compress": {
       "quality": "Quality",
@@ -1095,6 +1101,161 @@
       "unsupported": "This browser or device can't record the screen. Try Chrome or Edge on a computer.",
       "download": "Download",
       "empty": "Your recording will appear here"
+    },
+    "pdf": {
+      "paper": "Paper size",
+      "papers": {
+        "a4": "A4",
+        "a3": "A3",
+        "a5": "A5",
+        "letter": "Letter",
+        "legal": "Legal"
+      },
+      "quality": "Quality",
+      "dpi": {
+        "low": "Smaller",
+        "mid": "Normal",
+        "high": "High"
+      }
+    },
+    "compressPdfSize": {
+      "target": "Target size",
+      "gray": "Black and white (smaller file)",
+      "hint": "Pages are turned into images so we can hit the size exactly, so the text can't be copied afterwards. Best for scanned documents you need to upload to a government or application portal."
+    },
+    "splitPdfSize": {
+      "max": "Largest size per part",
+      "page": "Page {n}",
+      "pagesRange": "Pages {a} to {b}",
+      "over": "this page alone is over the limit, shrink it with Compress PDF to a size",
+      "all": "All {n} parts in one zip",
+      "hint": "We split in page order, and each part takes as many pages as fit under the limit. Text and quality stay as they are."
+    },
+    "pdfGrayscale": {
+      "mode": "Type",
+      "gray": "Grayscale",
+      "bw": "Black and white only",
+      "hint": "“Black and white only” makes scans crisper and saves more ink. Pages are turned into images."
+    },
+    "invertPdf": {
+      "hint": "White turns black and black turns white, easier on the eyes at night. Pages are turned into images."
+    },
+    "resizePdf": {
+      "orient": "Orientation",
+      "auto": "As original",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "margin": "Margin",
+      "hint": "Content is scaled up or down to fill the new paper without being cut off. Text stays text. Links and comments aren't carried over."
+    },
+    "nUpPdf": {
+      "per": "Pages per sheet",
+      "rtl": "Order right to left",
+      "border": "Line around each page",
+      "sheets": "{n} sheets",
+      "hint": "Saves paper when printing notes and slides. Text stays text."
+    },
+    "pdfBooklet": {
+      "rtl": "Right-to-left book (bound on the right)",
+      "sheets": "{n} sheets printed on both sides",
+      "steps": [
+        "Print double-sided and choose “flip on short edge”.",
+        "Keep the stack in the order it came out and fold it in half.",
+        "Staple along the fold and your booklet is in order."
+      ]
+    },
+    "splitScanPages": {
+      "cut": "Split",
+      "vertical": "Left and right",
+      "horizontal": "Top and bottom",
+      "rtl": "Right page first (Arabic book)",
+      "hint": "Each page is cut exactly in half. Text stays text and no quality is lost."
+    },
+    "redactPdf": {
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "Page {n} of {total}",
+      "undo": "Undo",
+      "clearPage": "Clear this page",
+      "count": "{n} boxes so far",
+      "drawHint": "Drag with your finger or mouse over anything you want hidden, like an ID or bank account number.",
+      "done": "Redacted on {n} pages",
+      "hint": "Pages with boxes are redrawn as images, so the text under each box is really removed and can't be copied. Other pages stay as they are."
+    },
+    "fillPdf": {
+      "found": "{n} fields found",
+      "onPage": "Page {n}",
+      "otherPage": "Other fields",
+      "none": "No selection",
+      "noFields": "This file has no fillable fields",
+      "noFieldsMsg": "If it's a scanned or flat form, use Edit PDF or Sign PDF to write on it.",
+      "hint": "Pick a PDF form with fields, type into them and download the filled copy. Nothing is uploaded."
+    },
+    "comparePdf": {
+      "same": "The text of both files is identical",
+      "added": "{n} words added",
+      "removed": "{n} words removed",
+      "reportTitle": "PDF comparison",
+      "hint": "Pick two files: the original first, then the new version. Only the text is compared, so scanned files won't work."
+    },
+    "textToPdf": {
+      "input": "Text",
+      "load": "Open a text file",
+      "paper": "Paper size",
+      "font": "Font",
+      "fonts": {
+        "sans": "Plain",
+        "serif": "Classic",
+        "mono": "Monospace"
+      },
+      "size": "Font size",
+      "margin": "Margin",
+      "preview": "Page preview",
+      "save": "Save as PDF",
+      "saveHint": "The print window opens: pick “Save as PDF” instead of a printer. Text stays selectable and Arabic is shaped correctly.",
+      "empty": "Type some text first",
+      "docTitle": "Document",
+      "sample": "Type or paste your text here.\n\nEach paragraph finds its own direction, so Arabic and English both look right in one file.\n\nهذه فقرة بالعربي."
+    },
+    "markdownToPdf": {
+      "input": "Markdown",
+      "load": "Open an .md file",
+      "paper": "Paper size",
+      "font": "Font",
+      "fonts": {
+        "sans": "Plain",
+        "serif": "Classic",
+        "mono": "Monospace"
+      },
+      "size": "Font size",
+      "margin": "Margin",
+      "preview": "Page preview",
+      "save": "Save as PDF",
+      "saveHint": "The print window opens: pick “Save as PDF” instead of a printer. Headings, tables and code come out right.",
+      "empty": "Type some text first",
+      "docTitle": "Document",
+      "sample": "# Document title\n\nA paragraph with **bold text** and `code`.\n\n- First point\n- Second point\n\n| Tool | Price |\n| --- | --- |\n| Adwaty | Free |\n\n```js\nconsole.log(\"hello\");\n```"
+    },
+    "examPhoto": {
+      "kind": "Type",
+      "photo": "Photo",
+      "sign": "Signature",
+      "width": "Width",
+      "height": "Height",
+      "minKB": "Smallest size",
+      "maxKB": "Largest size",
+      "focus": "If cropped, keep the",
+      "top": "Top",
+      "center": "Middle",
+      "caption": "Name and date under the photo",
+      "name": "Name",
+      "date": "Date taken",
+      "hint": "Enter the exact size the form's notice asks for. The numbers here are only a starting point."
+    },
+    "photoSignature": {
+      "width": "Width",
+      "maxKB": "Largest size",
+      "hint": "Add the photo first, then the signature. If they're the wrong way round, reorder them with the arrows."
     }
   }
 }

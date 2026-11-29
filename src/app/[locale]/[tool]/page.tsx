@@ -22,6 +22,8 @@ import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 
 const RECORDERS = new Set(["voice-recorder", "screen-recorder"]);
+/** Tools you type into, outside the text-like categories. */
+const TYPED = new Set(["text-to-pdf", "markdown-to-pdf"]);
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
@@ -56,7 +58,8 @@ export default async function ToolPage({
   const style = CATEGORY_STYLE[tool.category];
   const steps = RECORDERS.has(tool.id)
     ? t.tool.stepsRecord
-    : tool.category === "dev" ||
+    : TYPED.has(tool.id) ||
+        tool.category === "dev" ||
         tool.category === "text" ||
         tool.category === "calc"
       ? t.tool.stepsText

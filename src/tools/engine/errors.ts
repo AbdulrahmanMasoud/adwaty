@@ -20,6 +20,12 @@ export type ToolErrorCode =
   | "tooShort"
   | "noText"
   | "noImages"
+  | "needBoxes"
+  | "underMin"
+  | "badRange"
+  | "noFields"
+  | "emptyText"
+  | "needTwo"
   | "unknown";
 
 export class ToolError extends Error {

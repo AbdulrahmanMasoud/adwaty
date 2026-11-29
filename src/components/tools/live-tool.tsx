@@ -16,6 +16,9 @@ const pdfe = () => import("@/tools/live/pdf-edit-tools");
 const studio = () => import("@/tools/live/image-studio");
 const pdfr = () => import("@/tools/live/pdf-read-tools");
 const media = () => import("@/tools/live/media-tools");
+const lay = () => import("@/tools/live/pdf-layout-tools");
+const docs = () => import("@/tools/live/doc-tools");
+const form = () => import("@/tools/live/form-photo-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -94,6 +97,21 @@ const COMPONENTS: Record<string, ComponentType> = {
   "merge-audio": dynamic(() => media().then((m) => m.MergeAudio)),
   "voice-recorder": dynamic(() => media().then((m) => m.VoiceRecorder)),
   "screen-recorder": dynamic(() => media().then((m) => m.ScreenRecorder)),
+  "compress-pdf-size": dynamic(() => lay().then((m) => m.CompressPdfSize)),
+  "split-pdf-size": dynamic(() => lay().then((m) => m.SplitPdfSize)),
+  "pdf-grayscale": dynamic(() => lay().then((m) => m.PdfGrayscale)),
+  "invert-pdf": dynamic(() => lay().then((m) => m.InvertPdf)),
+  "resize-pdf": dynamic(() => lay().then((m) => m.ResizePdf)),
+  "n-up-pdf": dynamic(() => lay().then((m) => m.NUpPdf)),
+  "pdf-booklet": dynamic(() => lay().then((m) => m.PdfBooklet)),
+  "split-scan-pages": dynamic(() => lay().then((m) => m.SplitScanPages)),
+  "redact-pdf": dynamic(() => lay().then((m) => m.RedactPdf)),
+  "fill-pdf": dynamic(() => lay().then((m) => m.FillPdf)),
+  "compare-pdf": dynamic(() => lay().then((m) => m.ComparePdf)),
+  "text-to-pdf": dynamic(() => docs().then((m) => m.TextToPdf)),
+  "markdown-to-pdf": dynamic(() => docs().then((m) => m.MarkdownToPdf)),
+  "exam-photo": dynamic(() => form().then((m) => m.ExamPhoto)),
+  "photo-signature": dynamic(() => form().then((m) => m.PhotoSignature)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

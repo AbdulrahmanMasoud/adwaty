@@ -120,10 +120,18 @@ import {
   Sunrise,
   TrendingUp,
   Webcam,
+  FileDown,
+  FileStack,
+  IdCard,
+  PenLine,
   type LucideIcon,
 } from "lucide-react";
 
 const ICONS = {
+  FileDown,
+  FileStack,
+  IdCard,
+  PenLine,
   AppWindow,
   ArrowDownUp,
   AudioLines,

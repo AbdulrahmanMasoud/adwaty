@@ -618,5 +618,21 @@
   "tiles": {
     "name": "Tile calculator",
     "desc": "Tiles and boxes needed"
+  },
+  "compress-pdf-size": {
+    "name": "Compress PDF to a size",
+    "desc": "Get it under 200 KB, 1 MB or any limit"
+  },
+  "split-pdf-size": {
+    "name": "Split PDF by size",
+    "desc": "Parts that each fit an upload limit"
+  },
+  "exam-photo": {
+    "name": "Photo & signature for forms",
+    "desc": "Exact pixels and KB, with name and date"
+  },
+  "photo-signature": {
+    "name": "Join photo and signature",
+    "desc": "Photo with the signature below, in one file"
   }
 }
