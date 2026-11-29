@@ -98,7 +98,7 @@ export function ToolsExplorer({
         />
       </div>
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
         <button
           type="button"
           className={chip(active === "all")}

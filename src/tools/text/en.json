@@ -446,5 +446,177 @@
   "currency": {
     "name": "Currency converter",
     "desc": "Daily updated rates"
+  },
+  "pdf-grayscale": {
+    "name": "PDF to grayscale",
+    "desc": "Save ink when printing"
+  },
+  "invert-pdf": {
+    "name": "Invert PDF colors",
+    "desc": "Easier reading at night"
+  },
+  "resize-pdf": {
+    "name": "Change PDF page size",
+    "desc": "A4, Letter or custom"
+  },
+  "n-up-pdf": {
+    "name": "Pages per sheet",
+    "desc": "Print 2 or 4 pages on one sheet"
+  },
+  "pdf-booklet": {
+    "name": "Make a booklet",
+    "desc": "Print, fold and staple"
+  },
+  "split-scan-pages": {
+    "name": "Split double pages",
+    "desc": "Two book pages scanned as one"
+  },
+  "redact-pdf": {
+    "name": "Redact PDF",
+    "desc": "Truly remove sensitive text"
+  },
+  "scan-to-pdf": {
+    "name": "Scan to PDF",
+    "desc": "Turn photos of paper into a clean PDF"
+  },
+  "text-to-pdf": {
+    "name": "Text to PDF",
+    "desc": "Arabic that displays correctly"
+  },
+  "image-splitter": {
+    "name": "Image splitter",
+    "desc": "Grid posts for Instagram"
+  },
+  "blur-image": {
+    "name": "Blur or pixelate",
+    "desc": "Hide a face, plate or detail"
+  },
+  "text-on-image": {
+    "name": "Add text to image",
+    "desc": "Arabic fonts and colors"
+  },
+  "sharpen-image": {
+    "name": "Sharpen image",
+    "desc": "Crisper details"
+  },
+  "chart-maker": {
+    "name": "Chart maker",
+    "desc": "Bar, pie and line charts as images"
+  },
+  "profile-photo": {
+    "name": "Profile picture maker",
+    "desc": "Round photo on a colored background"
+  },
+  "audio-volume": {
+    "name": "Change volume",
+    "desc": "Or normalize it automatically"
+  },
+  "audio-speed": {
+    "name": "Change audio speed",
+    "desc": "Faster, slower or reversed"
+  },
+  "webcam-recorder": {
+    "name": "Webcam recorder",
+    "desc": "Record and download instantly"
+  },
+  "unix-time": {
+    "name": "Unix timestamp converter",
+    "desc": "Epoch to date and back"
+  },
+  "xml-json": {
+    "name": "XML ↔ JSON",
+    "desc": "Convert data"
+  },
+  "yaml-json": {
+    "name": "YAML ↔ JSON",
+    "desc": "For config files"
+  },
+  "split-csv": {
+    "name": "Split CSV",
+    "desc": "One big file into several"
+  },
+  "number-base": {
+    "name": "Number base converter",
+    "desc": "Binary, hex and Roman numerals"
+  },
+  "markdown-editor": {
+    "name": "Markdown editor",
+    "desc": "Live preview as you type"
+  },
+  "prayer-times": {
+    "name": "Prayer times",
+    "desc": "For cities across the Arab world"
+  },
+  "qibla": {
+    "name": "Qibla direction",
+    "desc": "From anywhere in the world"
+  },
+  "hijri-calendar": {
+    "name": "Hijri calendar",
+    "desc": "The month in both calendars"
+  },
+  "ramadan-countdown": {
+    "name": "Ramadan countdown",
+    "desc": "And both Eids"
+  },
+  "name-picker": {
+    "name": "Name picker",
+    "desc": "Draw a random winner fairly"
+  },
+  "random-number": {
+    "name": "Random number",
+    "desc": "Between any two numbers"
+  },
+  "time-zones": {
+    "name": "Time zone converter",
+    "desc": "What time is it there"
+  },
+  "date-add": {
+    "name": "Add days to a date",
+    "desc": "e.g. the date 90 days from now"
+  },
+  "pregnancy": {
+    "name": "Pregnancy calculator",
+    "desc": "Due date and current week"
+  },
+  "ovulation": {
+    "name": "Ovulation calculator",
+    "desc": "Your fertile days"
+  },
+  "calories": {
+    "name": "Calorie calculator",
+    "desc": "Your daily needs"
+  },
+  "water-intake": {
+    "name": "Water intake",
+    "desc": "Based on weight and activity"
+  },
+  "profit-margin": {
+    "name": "Profit margin",
+    "desc": "Selling price and profit"
+  },
+  "roi": {
+    "name": "ROI calculator",
+    "desc": "Return as a percentage and amount"
+  },
+  "savings": {
+    "name": "Savings calculator",
+    "desc": "With compound interest"
+  },
+  "bill-split": {
+    "name": "Bill splitter",
+    "desc": "Share the bill and tip"
+  },
+  "fuel-cost": {
+    "name": "Fuel cost",
+    "desc": "For any trip"
+  },
+  "paint": {
+    "name": "Paint calculator",
+    "desc": "How much paint you need"
+  },
+  "tiles": {
+    "name": "Tile calculator",
+    "desc": "Tiles and boxes needed"
   }
 }

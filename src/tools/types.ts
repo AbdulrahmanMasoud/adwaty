@@ -8,6 +8,7 @@ export const CATEGORIES = [
   "text",
   "dev",
   "calc",
+  "daily",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 

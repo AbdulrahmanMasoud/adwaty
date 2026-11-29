@@ -82,6 +82,11 @@ export const CATEGORY_STYLE: Record<
     soft: "bg-indigo-50 text-indigo-600",
     text: "text-indigo-600",
   },
+  daily: {
+    solid: "bg-emerald-600 text-white",
+    soft: "bg-emerald-50 text-emerald-700",
+    text: "text-emerald-700",
+  },
 };
 
 export const CATEGORY_ICON = {
@@ -92,4 +97,5 @@ export const CATEGORY_ICON = {
   text: "Languages",
   dev: "Code",
   calc: "Calculator",
+  daily: "Moon",
 } as const satisfies Record<Category, string>;
