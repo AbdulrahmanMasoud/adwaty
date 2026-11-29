@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/lib/seo/json-ld";
+import { SITE_URL, pageMeta, pageUrl } from "@/lib/site";
 import {
   ArrowLeft,
   ArrowRight,
@@ -33,6 +36,11 @@ const POPULAR_STYLE = [
   "bg-teal-500 text-white",
 ];
 
+export async function generateMetadata(): Promise<Metadata> {
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return pageMeta(locale, "", t.meta.title, t.meta.description);
+}
+
 export default async function HomePage() {
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const rtl = dirOf(locale) === "rtl";
@@ -55,6 +63,29 @@ export default async function HomePage() {
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${SITE_URL}/#org`,
+              name: t.meta.siteName,
+              url: SITE_URL,
+              logo: `${SITE_URL}/icon.svg`,
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${pageUrl(locale)}#website`,
+              name: t.meta.siteName,
+              url: pageUrl(locale),
+              description: t.meta.description,
+              inLanguage: locale,
+              publisher: { "@id": `${SITE_URL}/#org` },
+            },
+          ],
+        }}
+      />
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         <div

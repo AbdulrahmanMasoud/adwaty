@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/site";
 import type { Metadata } from "next";
 import { fill, formatNumber } from "@/i18n/format";
 import { getDictionary, getLocale } from "@/i18n/server";
@@ -5,8 +6,11 @@ import { CATEGORIES, TOOLS, liveTools, toolText, toolsIn } from "@/tools";
 import { ToolsExplorer } from "@/components/tools/tools-explorer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getDictionary();
-  return { title: t.tools.title };
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  return {
+    title: t.tools.title,
+    ...pageMeta(locale, "tools", t.tools.title, t.meta.description),
+  };
 }
 
 export default async function ToolsPage() {

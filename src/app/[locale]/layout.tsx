@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { LOCALE_CODES, dirOf } from "@/i18n/locales";
@@ -31,6 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t.meta.title, template: `%s — ${t.meta.siteName}` },
     description: t.meta.description,
     applicationName: t.meta.siteName,
+    metadataBase: new URL(SITE_URL),
+    openGraph: { siteName: t.meta.siteName },
   };
 }
 

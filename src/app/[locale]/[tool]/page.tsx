@@ -1,3 +1,5 @@
+import { JsonLd } from "@/lib/seo/json-ld";
+import { SITE_URL, pageMeta, pageUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
@@ -28,8 +30,15 @@ export async function generateMetadata({
   const { tool: id } = await params;
   const tool = getTool(id);
   if (!tool) return {};
-  const text = toolText(await getLocale(), id);
-  return { title: text.name, description: text.desc };
+  const locale = await getLocale();
+  const text = toolText(locale, id);
+  return {
+    title: text.name,
+    description: text.desc,
+    ...pageMeta(locale, id, text.name, text.desc),
+    // placeholder pages for unreleased tools: links are followed, the page isn't indexed
+    ...(tool.status === "soon" && { robots: { index: false, follow: true } }),
+  };
 }
 
 export default async function ToolPage({
@@ -51,6 +60,48 @@ export default async function ToolPage({
 
   return (
     <main className="mx-auto max-w-5xl px-4 pt-6 pb-10">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              name: text.name,
+              description: text.desc,
+              url: pageUrl(locale, tool.id),
+              inLanguage: locale,
+              applicationCategory: "UtilitiesApplication",
+              operatingSystem: "Any (web browser)",
+              isAccessibleForFree: true,
+              offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+              publisher: { "@id": `${SITE_URL}/#org` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: t.meta.siteName,
+                  item: pageUrl(locale),
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: t.categories[tool.category],
+                  item: `${pageUrl(locale, "tools")}#${tool.category}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: text.name,
+                  item: pageUrl(locale, tool.id),
+                },
+              ],
+            },
+          ],
+        }}
+      />
       <div className="flex items-center gap-4">
         <span
           className={cn(
