@@ -20,6 +20,8 @@ Requires Node.js 22 (see `.nvmrc`).
 ```bash
 npm install
 cp .env.example .env.local
+docker compose up -d     # PostgreSQL + Redis
+npm run db:migrate
 npm run dev
 ```
 
@@ -27,10 +29,38 @@ Open http://localhost:3000.
 
 ## Scripts
 
-| Script              | What it does               |
-| ------------------- | -------------------------- |
-| `npm run dev`       | Start the dev server       |
-| `npm run build`     | Production build           |
-| `npm run start`     | Serve the production build |
-| `npm run lint`      | ESLint                     |
-| `npm run typecheck` | TypeScript, no emit        |
+| Script                  | What it does                      |
+| ----------------------- | --------------------------------- |
+| `npm run dev`           | Start the dev server              |
+| `npm run build`         | Production build                  |
+| `npm run start`         | Serve the production build        |
+| `npm run lint`          | ESLint                            |
+| `npm run typecheck`     | TypeScript, no emit               |
+| `npm run format`        | Prettier                          |
+| `npm run db:new <name>` | New migration in `db/migrations`  |
+| `npm run db:migrate`    | Apply pending migrations          |
+| `npm run db:rollback`   | Roll back the last migration      |
+| `npm run db:status`     | List applied / pending migrations |
+
+## Database migrations
+
+Each file in `db/migrations` has a `-- migrate:up` and a `-- migrate:down` section, so any
+migration can be rolled back. CI applies every migration, rolls all of them back and applies
+them again. `db/schema.sql` is the current schema, dumped by dbmate. After changing the
+schema, update `src/lib/db/schema.ts` (the Drizzle mirror used for queries).
+
+## Deploying (Dokploy)
+
+1. Create an application from this repo with the **Dockerfile** build type.
+2. Build argument: `NEXT_PUBLIC_SITE_URL=https://your-domain` (inlined at build time).
+3. Environment: `DATABASE_URL`, `REDIS_URL` (and `DATABASE_POOL_MAX` if needed).
+4. Port `3000`. Health check: `GET /api/health`.
+5. Pending migrations run on container start; set `SKIP_MIGRATIONS=1` to run them separately.
+6. Cloudflare: proxy the domain, SSL mode **Full (strict)**.
+
+## SEO
+
+- One URL per language (`/ar/...`, `/en/...`); `/` redirects by `Accept-Language`, nothing else does.
+- Self-referencing canonical per page; hreflang (with `x-default` → English) lives in `/sitemap.xml`.
+- `/robots.txt`, `/llms.txt` and JSON-LD are generated from the tool registry.
+- Tools that are not live yet are `noindex, follow` and left out of the sitemap.
