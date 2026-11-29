@@ -73,6 +73,7 @@ export function NumberField({
   placeholder,
   incLabel,
   decLabel,
+  decimal = false,
 }: {
   label: ReactNode;
   value: number | "";
@@ -84,6 +85,8 @@ export function NumberField({
   placeholder?: string;
   incLabel: string;
   decLabel: string;
+  /** allow fractions (shows the decimal keypad on phones) */
+  decimal?: boolean;
 }) {
   const id = useId();
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min, n));
@@ -101,7 +104,8 @@ export function NumberField({
         <input
           id={id}
           type="number"
-          inputMode="numeric"
+          inputMode={decimal ? "decimal" : "numeric"}
+          step={decimal ? "any" : step}
           value={value}
           min={min}
           max={max}

@@ -18,6 +18,7 @@ import { ClockAnim } from "@/components/ui/animated-icons";
 import { ToolCard } from "@/components/tools/tool-card";
 import { NotifyForm } from "@/components/tools/notify-form";
 import { LiveTool } from "@/components/tools/live-tool";
+import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 
 export async function generateStaticParams() {
@@ -141,7 +142,7 @@ export default async function ToolPage({
       ) : (
         <LiveTool
           id={tool.id}
-          t={t.toolUi}
+          t={uiFor(t.toolUi, tool.id, tool.category)}
           ui={t.ui}
           locale={locale}
           rtl={dirOf(locale) === "rtl"}

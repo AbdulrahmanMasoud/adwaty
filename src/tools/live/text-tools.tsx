@@ -91,7 +91,7 @@ export function QrTool() {
   }, [payload, fg, bg]);
 
   return (
-    <div className="mt-8 grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1fr)_300px]">
       <div className="space-y-4 rounded-3xl border border-stone-200 bg-white p-5">
         <Segmented
           label=""
@@ -156,7 +156,7 @@ export function QrTool() {
         <div className="mx-auto grid size-[220px] place-items-center">
           <canvas
             ref={canvas}
-            className={cn("size-full", (!payload || error) && "hidden")}
+            className={cn("size-full!", (!payload || error) && "hidden")}
           />
           {!payload && <p className="text-sm text-stone-400">{t.qr.empty}</p>}
         </div>
@@ -477,7 +477,7 @@ export function PasswordTool() {
           : [t.password.veryStrong, "bg-teal-600", 100];
 
   return (
-    <div className="mt-8 grid items-start gap-5 md:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,1fr)_300px]">
       <div className="rounded-3xl border border-stone-200 bg-white p-5">
         <div className="flex items-center gap-2 rounded-2xl border border-stone-200 bg-stone-50 p-2 ps-4">
           <output

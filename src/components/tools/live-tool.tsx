@@ -9,6 +9,7 @@ import { ToolProvider } from "./tool-context";
 const img = () => import("@/tools/live/image-tools");
 const pdf = () => import("@/tools/live/pdf-tools");
 const txt = () => import("@/tools/live/text-tools");
+const calc = () => import("@/tools/live/calc-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -25,6 +26,16 @@ const COMPONENTS: Record<string, ComponentType> = {
   base64: dynamic(() => txt().then((m) => m.Base64Tool)),
   "word-count": dynamic(() => txt().then((m) => m.WordCount)),
   password: dynamic(() => txt().then((m) => m.PasswordTool)),
+  age: dynamic(() => calc().then((m) => m.AgeCalc)),
+  "date-diff": dynamic(() => calc().then((m) => m.DateDiff)),
+  percent: dynamic(() => calc().then((m) => m.PercentCalc)),
+  discount: dynamic(() => calc().then((m) => m.DiscountCalc)),
+  vat: dynamic(() => calc().then((m) => m.VatCalc)),
+  loan: dynamic(() => calc().then((m) => m.LoanCalc)),
+  bmi: dynamic(() => calc().then((m) => m.BmiCalc)),
+  units: dynamic(() => calc().then((m) => m.UnitConverter)),
+  gpa: dynamic(() => calc().then((m) => m.GpaCalc)),
+  timer: dynamic(() => calc().then((m) => m.TimerTool)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;
