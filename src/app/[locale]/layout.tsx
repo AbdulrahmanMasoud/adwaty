@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { LOCALE_CODES, dirOf } from "@/i18n/locales";
 import { getDictionary, getLocale } from "@/i18n/server";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { ToastProvider } from "@/components/ui/toast";
 import "../globals.css";
 
 const display = Cairo({
@@ -37,15 +40,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default async function LocaleLayout({ children }: LayoutProps<"/[locale]">) {
-  const locale = await getLocale();
+export default async function LocaleLayout({
+  children,
+}: LayoutProps<"/[locale]">) {
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
   return (
     <html
       lang={locale}
       dir={dirOf(locale)}
       className={`${display.variable} ${body.variable} antialiased`}
     >
-      <body className="min-h-dvh font-sans">{children}</body>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <ToastProvider closeLabel={t.ui.close}>
+          <Header />
+          <div className="flex-1">{children}</div>
+          <Footer />
+        </ToastProvider>
+      </body>
     </html>
   );
 }

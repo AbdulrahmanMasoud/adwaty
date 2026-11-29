@@ -23,6 +23,9 @@ export async function getDictionary(): Promise<Dictionary> {
 }
 
 /** Replaces `{name}` placeholders: t("© {year}", { year: 2026 }). */
-export function format(template: string, vars: Record<string, string | number>) {
+export function format(
+  template: string,
+  vars: Record<string, string | number>,
+) {
   return template.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? `{${k}}`));
 }
