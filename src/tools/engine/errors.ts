@@ -10,6 +10,10 @@ export type ToolErrorCode =
   | "needText"
   | "qrTooLong"
   | "invalidBase64"
+  | "deleteAll"
+  | "needImage"
+  | "needSignature"
+  | "cropTooBig"
   | "unknown";
 
 export class ToolError extends Error {

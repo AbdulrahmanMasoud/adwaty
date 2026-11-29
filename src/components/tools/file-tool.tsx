@@ -41,6 +41,8 @@ type Props = {
   min?: number;
   kind: "image" | "pdf";
   options?: ReactNode;
+  /** shown under the file list once there are files, e.g. a page preview */
+  preview?: ReactNode;
   onFilesChange?: (files: File[]) => void;
   run: (files: File[]) => Promise<FileResult[]>;
 };
@@ -71,6 +73,7 @@ export function FileTool({
   min = 1,
   kind,
   options,
+  preview,
   onFilesChange,
   run,
 }: Props) {
@@ -267,6 +270,8 @@ export function FileTool({
             ))}
           </ul>
         )}
+
+        {files.length > 0 && preview && <div className="mt-4">{preview}</div>}
 
         <div ref={out} className="mt-6">
           {busy && (

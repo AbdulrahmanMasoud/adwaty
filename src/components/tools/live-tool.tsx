@@ -12,6 +12,7 @@ const txt = () => import("@/tools/live/text-tools");
 const calc = () => import("@/tools/live/calc-tools");
 const arb = () => import("@/tools/live/arabic-tools");
 const dev = () => import("@/tools/live/dev-tools");
+const pdfe = () => import("@/tools/live/pdf-edit-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -61,6 +62,14 @@ const COMPONENTS: Record<string, ComponentType> = {
   "csv-json": dynamic(() => dev().then((m) => m.CsvJson)),
   "qr-reader": dynamic(() => dev().then((m) => m.QrReader)),
   barcode: dynamic(() => dev().then((m) => m.BarcodeTool)),
+  "rotate-pdf": dynamic(() => pdfe().then((m) => m.RotatePdf)),
+  "delete-pages": dynamic(() => pdfe().then((m) => m.DeletePages)),
+  "page-numbers": dynamic(() => pdfe().then((m) => m.PageNumbers)),
+  "watermark-pdf": dynamic(() => pdfe().then((m) => m.WatermarkPdf)),
+  "crop-pdf": dynamic(() => pdfe().then((m) => m.CropPdf)),
+  "flatten-pdf": dynamic(() => pdfe().then((m) => m.FlattenPdf)),
+  "pdf-metadata": dynamic(() => pdfe().then((m) => m.PdfMetadata)),
+  "sign-pdf": dynamic(() => pdfe().then((m) => m.SignPdf)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

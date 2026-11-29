@@ -169,7 +169,11 @@
       "downloadStarted": "Download started",
       "alreadySmall": "Already optimized — kept as is",
       "pages": "{n} page(s)",
-      "fromFiles": "{p} pages from {f} files"
+      "fromFiles": "{p} pages from {f} files",
+      "tapPages": "Tap pages to select them",
+      "selectAll": "All",
+      "selectNone": "None",
+      "page": "Page"
     },
     "errors": {
       "unsupportedImage": "Couldn't open {name} — this format isn't supported by your browser",
@@ -182,7 +186,11 @@
       "needText": "Type the watermark text",
       "qrTooLong": "The text is too long for a QR code",
       "invalidBase64": "This isn't valid Base64",
-      "unknown": "Something unexpected went wrong"
+      "unknown": "Something unexpected went wrong",
+      "deleteAll": "You can't delete every page. Keep at least one.",
+      "needImage": "Choose an image first",
+      "needSignature": "Create your signature first",
+      "cropTooBig": "The margins are bigger than the page"
     },
     "compress": {
       "quality": "Quality",
@@ -768,6 +776,103 @@
         "CODE39": "Capital letters, numbers and - . $ / + % space.",
         "ITF14": "13 digits, or 14 with the check digit."
       }
+    },
+    "rotatePdf": {
+      "angle": "Rotate",
+      "right": "90° right",
+      "left": "90° left",
+      "pages": "Pages (empty = all)",
+      "allPages": "All pages",
+      "hint": "Tap pages in the preview to rotate only those."
+    },
+    "deletePages": {
+      "pages": "Pages to delete",
+      "hint": "Tap pages in the preview or type numbers and ranges like 2, 5-7."
+    },
+    "pageNumbers": {
+      "position": "Position",
+      "digits": "Numerals",
+      "format": "Style",
+      "start": "Start at",
+      "size": "Size",
+      "skipFirst": "Skip the first page (cover)",
+      "positions": {
+        "bottom-center": "Bottom · center",
+        "bottom-start": "Bottom · start",
+        "bottom-end": "Bottom · end",
+        "top-center": "Top · center",
+        "top-start": "Top · start",
+        "top-end": "Top · end"
+      }
+    },
+    "watermarkPdf": {
+      "text": "Text",
+      "image": "Logo",
+      "textLabel": "Watermark text",
+      "color": "Color",
+      "pickImage": "Choose a logo (PNG with transparency works best)",
+      "layout": "Layout",
+      "center": "Once, centered",
+      "tile": "Repeated",
+      "opacity": "Opacity",
+      "size": "Size",
+      "angle": "Angle"
+    },
+    "cropPdf": {
+      "same": "Same margin on all sides",
+      "all": "Trim from each side",
+      "pages": "Pages (empty = all)",
+      "allPages": "All pages",
+      "sides": {
+        "top": "Top",
+        "bottom": "Bottom",
+        "right": "Right",
+        "left": "Left"
+      }
+    },
+    "flattenPdf": {
+      "mode": "What to flatten",
+      "forms": "Form fields",
+      "image": "Everything (pages become images)",
+      "formsNote": "Filled form fields become regular content that can't be edited. Text stays selectable.",
+      "imageNote": "Each page is turned into a picture, so nothing can be edited or copied. The file may get larger.",
+      "quality": "Quality",
+      "small": "Smaller",
+      "normal": "Normal",
+      "high": "High"
+    },
+    "pdfMetadata": {
+      "clear": "Remove all information",
+      "created": "Created",
+      "modified": "Last modified",
+      "fields": {
+        "title": "Title",
+        "author": "Author",
+        "subject": "Subject",
+        "keywords": "Keywords (comma separated)",
+        "creator": "Created with",
+        "producer": "Producer"
+      }
+    },
+    "signPdf": {
+      "draw": "Draw",
+      "type": "Type",
+      "upload": "Image",
+      "drawHere": "Sign here",
+      "clear": "Clear",
+      "name": "Your name",
+      "pickImage": "Choose a signature image",
+      "imageReady": "Signature image ready",
+      "color": "Ink color",
+      "allPages": "Sign every page in the same spot",
+      "legal": "A drawn signature isn't a certified digital signature. Check what your recipient accepts.",
+      "prevPage": "Previous page",
+      "nextPage": "Next page",
+      "pageOf": "Page {n} of {total}",
+      "yourSignature": "Your signature",
+      "makeFirst": "Create your signature first",
+      "size": "Signature size",
+      "dragHint": "Drag the signature to where it should go."
     }
   }
 }
