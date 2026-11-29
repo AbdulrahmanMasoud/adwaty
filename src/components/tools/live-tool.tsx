@@ -21,6 +21,7 @@ const docs = () => import("@/tools/live/doc-tools");
 const form = () => import("@/tools/live/form-photo-tools");
 const imx = () => import("@/tools/live/image-more-tools");
 const heic = () => import("@/tools/live/heic-tool");
+const calc2 = () => import("@/tools/live/calc-more-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -122,6 +123,24 @@ const COMPONENTS: Record<string, ComponentType> = {
   "gif-maker": dynamic(() => imx().then((m) => m.GifMaker)),
   "chart-maker": dynamic(() => imx().then((m) => m.ChartMaker)),
   "heic-to-jpg": dynamic(() => heic().then((m) => m.HeicToJpg)),
+  "time-card": dynamic(() => calc2().then((m) => m.TimeCard)),
+  mortgage: dynamic(() => calc2().then((m) => m.Mortgage)),
+  sip: dynamic(() => calc2().then((m) => m.Sip)),
+  savings: dynamic(() => calc2().then((m) => m.Savings)),
+  "profit-margin": dynamic(() => calc2().then((m) => m.ProfitMargin)),
+  roi: dynamic(() => calc2().then((m) => m.Roi)),
+  "bill-split": dynamic(() => calc2().then((m) => m.BillSplit)),
+  "fuel-cost": dynamic(() => calc2().then((m) => m.FuelCost)),
+  paint: dynamic(() => calc2().then((m) => m.PaintCalc)),
+  tiles: dynamic(() => calc2().then((m) => m.TilesCalc)),
+  "date-add": dynamic(() => calc2().then((m) => m.DateAdd)),
+  "gold-calc": dynamic(() => calc2().then((m) => m.GoldCalc)),
+  "deposit-calc": dynamic(() => calc2().then((m) => m.DepositCalc)),
+  zakat: dynamic(() => calc2().then((m) => m.ZakatCalc)),
+  pregnancy: dynamic(() => calc2().then((m) => m.PregnancyCalc)),
+  ovulation: dynamic(() => calc2().then((m) => m.OvulationCalc)),
+  calories: dynamic(() => calc2().then((m) => m.CaloriesCalc)),
+  "water-intake": dynamic(() => calc2().then((m) => m.WaterIntake)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

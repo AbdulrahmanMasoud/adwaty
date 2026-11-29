@@ -634,5 +634,25 @@
   "photo-signature": {
     "name": "Join photo and signature",
     "desc": "Photo with the signature below, in one file"
+  },
+  "time-card": {
+    "name": "Time card calculator",
+    "desc": "Hours, overtime and pay"
+  },
+  "mortgage": {
+    "name": "Mortgage calculator",
+    "desc": "Payment with tax, insurance and PMI"
+  },
+  "sip": {
+    "name": "SIP calculator",
+    "desc": "A fixed amount every month, compounded"
+  },
+  "gold-calc": {
+    "name": "Gold price calculator",
+    "desc": "By karat, with making charges"
+  },
+  "deposit-calc": {
+    "name": "Deposit & CD returns",
+    "desc": "Monthly interest and total earned"
   }
 }
