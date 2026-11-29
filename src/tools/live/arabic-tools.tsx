@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import { ArrowLeftRight, Copy, Delete, RefreshCw, Space } from "lucide-react";
+import { ArrowLeftRight, Delete, RefreshCw, Space } from "lucide-react";
 import { diffChars, diffLines, diffWords } from "diff";
 import { Choice, Segmented } from "@/components/ui/choice";
 import {
@@ -18,87 +18,14 @@ import {
   TextField,
   Toggle,
 } from "@/components/ui/fields";
-import { AlertBox, useToast } from "@/components/ui/toast";
+import { AlertBox } from "@/components/ui/toast";
 import { useTool } from "@/components/tools/tool-context";
+import { btn, CopyButton, Empty, Panel } from "./shared";
 import { fill, formatNumber, intlLocale } from "@/i18n/format";
 import { cn } from "@/lib/cn";
-import { copyText } from "@/tools/engine/files";
 import { englishAmount, tafqit, type Currency } from "@/tools/engine/tafqit";
 
 /* ================= shared ================= */
-
-const btn = (primary = false) =>
-  cn(
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-bold transition disabled:opacity-50",
-    primary
-      ? "bg-coral text-white hover:brightness-105"
-      : "border-2 border-stone-200 bg-white hover:border-ink",
-  );
-
-function Panel({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "space-y-4 rounded-3xl border border-stone-200 bg-white p-5",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Empty({ text }: { text: string }) {
-  return (
-    <div className="grid min-h-40 place-items-center rounded-3xl border-2 border-dashed border-stone-200 p-6 text-center text-stone-400">
-      {text}
-    </div>
-  );
-}
-
-function useCopy() {
-  const { t } = useTool();
-  const toast = useToast();
-  return async (text: string) => {
-    const ok = await copyText(text);
-    toast(
-      ok
-        ? {
-            kind: "success",
-            title: t.common.copied,
-            message: t.common.copiedMsg,
-          }
-        : { kind: "error", title: t.errors.unknown },
-    );
-  };
-}
-
-function CopyButton({
-  text,
-  primary = true,
-}: {
-  text: string;
-  primary?: boolean;
-}) {
-  const { t } = useTool();
-  const copy = useCopy();
-  return (
-    <button
-      type="button"
-      className={btn(primary)}
-      disabled={!text}
-      onClick={() => copy(text)}
-    >
-      <Copy className="size-4" aria-hidden="true" /> {t.common.copy}
-    </button>
-  );
-}
 
 /** Input on one side, read-only output on the other, options above. */
 function InOut({

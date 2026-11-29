@@ -584,6 +584,190 @@
       "space": "Space",
       "backspace": "Delete",
       "tip": "With the switch on, the keys on your English keyboard type the Arabic letter printed on the same key."
+    },
+    "dev": {
+      "input": "Input",
+      "output": "Output"
+    },
+    "urlEncode": {
+      "encode": "Encode",
+      "decode": "Decode",
+      "whole": "Keep the URL structure (encodeURI)",
+      "bad": "This text isn't valid encoded URL text"
+    },
+    "whatsappLink": {
+      "country": "Country code",
+      "phone": "WhatsApp number",
+      "message": "Ready message (optional)",
+      "messagePh": "Hi, I'd like to ask about…",
+      "badPhone": "Check the number: 8 to 15 digits including the country code",
+      "link": "Your link",
+      "test": "Try it",
+      "qr": "Download QR",
+      "qrAlt": "QR code for the WhatsApp link",
+      "qrEmpty": "Enter a number to get a QR code for the link",
+      "countries": {
+        "eg": "Egypt",
+        "sa": "Saudi Arabia",
+        "ae": "UAE",
+        "kw": "Kuwait",
+        "qa": "Qatar",
+        "bh": "Bahrain",
+        "om": "Oman",
+        "jo": "Jordan",
+        "ma": "Morocco",
+        "other": "Other (type the full number)"
+      }
+    },
+    "utm": {
+      "url": "Page URL",
+      "result": "Tracking link",
+      "bad": "Enter a full URL starting with https://",
+      "fields": {
+        "source": "Source",
+        "medium": "Medium",
+        "campaign": "Campaign",
+        "term": "Term (optional)",
+        "content": "Content (optional)"
+      },
+      "ph": {
+        "source": "facebook, google, newsletter",
+        "medium": "social, cpc, email",
+        "campaign": "summer_sale",
+        "term": "running shoes",
+        "content": "banner_a"
+      }
+    },
+    "metaTags": {
+      "title": "Page title",
+      "titlePh": "Your page title",
+      "desc": "Description",
+      "descPh": "A short summary that shows under the title in search results",
+      "url": "Page URL",
+      "image": "Share image (optional)",
+      "site": "Site name (optional)",
+      "preview": "Search result preview",
+      "code": "Generated tags"
+    },
+    "uuid": {
+      "version": "Version",
+      "v4": "v4 · random",
+      "v7": "v7 · time-ordered",
+      "count": "How many",
+      "upper": "Upper case",
+      "hyphens": "With hyphens",
+      "result": "UUIDs",
+      "regenerate": "Generate again",
+      "v4Note": "Fully random. The usual choice.",
+      "v7Note": "Starts with the time, so they sort by creation. Good for database keys."
+    },
+    "hash": {
+      "text": "Text",
+      "file": "File",
+      "pick": "Choose a file",
+      "local": "Hashes are calculated on your device. The file is not uploaded.",
+      "compare": "Compare with a hash (optional)",
+      "comparePh": "Paste the expected checksum",
+      "match": "Matches the {a} hash",
+      "noMatch": "Doesn't match any of the hashes above"
+    },
+    "colorConverter": {
+      "pick": "Pick a color",
+      "input": "Or type a color",
+      "bad": "Use HEX (#ff5a36), RGB (rgb(255, 90, 54)) or HSL (hsl(11, 100%, 61%))",
+      "empty": "Enter a color",
+      "contrast": "Text contrast",
+      "onWhite": "On white",
+      "onBlack": "On black",
+      "pass": "AA ✓",
+      "large": "Large text only",
+      "fail": "Too low"
+    },
+    "codeBeautify": {
+      "lang": "Language",
+      "indent": "Indent",
+      "spaces2": "2 spaces",
+      "spaces4": "4 spaces",
+      "tab": "Tab",
+      "run": "Beautify",
+      "working": "Formatting…"
+    },
+    "minify": {
+      "run": "Minify",
+      "working": "Minifying…"
+    },
+    "regex": {
+      "pattern": "Pattern",
+      "text": "Test text",
+      "useReplace": "Replace matches",
+      "replaceWith": "Replace with ($1, $2 for groups)",
+      "found": "{n} matches",
+      "truncated": "showing the first 1000",
+      "replaced": "Result after replacing",
+      "timeout": "The pattern took too long and was stopped. It may backtrack catastrophically.",
+      "flags": {
+        "g": "all",
+        "i": "ignore case",
+        "m": "multiline",
+        "s": "dot matches newline",
+        "u": "unicode"
+      }
+    },
+    "jwt": {
+      "token": "JWT token",
+      "bad": "This doesn't look like a JWT (header.payload.signature)",
+      "header": "Header",
+      "payload": "Payload",
+      "claims": {
+        "iat": "Issued at",
+        "nbf": "Valid from",
+        "exp": "Expires"
+      },
+      "expired": "This token has expired",
+      "valid": "Not expired yet",
+      "note": "Decoded on your device. The signature is not verified, so don't trust the contents without checking it on your server."
+    },
+    "csvJson": {
+      "header": "First row is the header",
+      "row": "Row",
+      "downloadJson": "Download JSON",
+      "downloadCsv": "Download CSV"
+    },
+    "qrReader": {
+      "pick": "Choose or drop an image",
+      "pickSub": "You can also paste a screenshot (Ctrl+V)",
+      "camera": "Scan with camera",
+      "stop": "Stop camera",
+      "reading": "Reading…",
+      "none": "No QR code found. Try a sharper or closer image.",
+      "denied": "Couldn't open the camera. Allow camera access in your browser.",
+      "result": "Contents",
+      "open": "Open link",
+      "linkNote": "Check the address before opening links from codes you don't trust.",
+      "empty": "The code's contents will show here"
+    },
+    "barcode": {
+      "format": "Barcode type",
+      "value": "Value",
+      "showText": "Show the number under the bars",
+      "color": "Bar color",
+      "invalid": "This value doesn't fit the selected barcode type",
+      "formats": {
+        "CODE128": "Code 128 · any text",
+        "EAN13": "EAN-13 · retail products",
+        "EAN8": "EAN-8 · small packages",
+        "UPC": "UPC-A · US/Canada",
+        "CODE39": "Code 39 · industry",
+        "ITF14": "ITF-14 · cartons"
+      },
+      "hints": {
+        "CODE128": "Letters, numbers and symbols.",
+        "EAN13": "12 digits (the check digit is added) or 13 digits. Egypt codes start with 622.",
+        "EAN8": "7 digits, or 8 with the check digit.",
+        "UPC": "11 digits, or 12 with the check digit.",
+        "CODE39": "Capital letters, numbers and - . $ / + % space.",
+        "ITF14": "13 digits, or 14 with the check digit."
+      }
     }
   }
 }

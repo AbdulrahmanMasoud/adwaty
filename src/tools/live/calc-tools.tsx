@@ -5,7 +5,6 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
-  type ComponentProps,
   type ReactNode,
 } from "react";
 import {
@@ -18,44 +17,14 @@ import {
   Trash2,
 } from "lucide-react";
 import { Choice, Segmented } from "@/components/ui/choice";
-import { NumberField, TextField, Toggle } from "@/components/ui/fields";
+import { TextField, Toggle } from "@/components/ui/fields";
 import { AlertBox, useToast } from "@/components/ui/toast";
 import { useTool } from "@/components/tools/tool-context";
+import { btn, Empty, iconBtn, Num, Panel } from "./shared";
 import { fill, formatDecimal, formatNumber, intlLocale } from "@/i18n/format";
 import { cn } from "@/lib/cn";
 
 /* ================= shared pieces ================= */
-
-const btn = (primary = false) =>
-  cn(
-    "inline-flex h-12 items-center justify-center gap-2 rounded-full px-5 font-bold transition disabled:opacity-50",
-    primary
-      ? "bg-coral text-white hover:brightness-105"
-      : "border-2 border-stone-200 bg-white hover:border-ink",
-  );
-
-/** Round icon-only button. */
-const iconBtn =
-  "inline-flex size-12 shrink-0 items-center justify-center rounded-full border-2 border-stone-200 bg-white transition hover:border-ink disabled:opacity-50";
-
-function Panel({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div
-      className={cn(
-        "space-y-4 rounded-3xl border border-stone-200 bg-white p-5",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
 
 /** Inputs on one side, results on the other (stacked on phones). */
 function Layout({
@@ -111,25 +80,6 @@ function Stats({ items, cols = 2 }: { items: Stat[]; cols?: 2 | 3 }) {
         </div>
       ))}
     </dl>
-  );
-}
-
-function Empty({ text }: { text: string }) {
-  return (
-    <div className="grid min-h-40 place-items-center rounded-3xl border-2 border-dashed border-stone-200 p-6 text-center text-stone-400">
-      {text}
-    </div>
-  );
-}
-
-type NumProps = Omit<
-  ComponentProps<typeof NumberField>,
-  "incLabel" | "decLabel"
->;
-function Num(props: NumProps) {
-  const { ui } = useTool();
-  return (
-    <NumberField incLabel={ui.increase} decLabel={ui.decrease} {...props} />
   );
 }
 

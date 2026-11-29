@@ -11,6 +11,7 @@ const pdf = () => import("@/tools/live/pdf-tools");
 const txt = () => import("@/tools/live/text-tools");
 const calc = () => import("@/tools/live/calc-tools");
 const arb = () => import("@/tools/live/arabic-tools");
+const dev = () => import("@/tools/live/dev-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -46,6 +47,20 @@ const COMPONENTS: Record<string, ComponentType> = {
   "remove-duplicates": dynamic(() => arb().then((m) => m.RemoveDuplicates)),
   "lorem-arabic": dynamic(() => arb().then((m) => m.LoremArabic)),
   "arabic-keyboard": dynamic(() => arb().then((m) => m.ArabicKeyboard)),
+  "url-encode": dynamic(() => dev().then((m) => m.UrlEncode)),
+  "whatsapp-link": dynamic(() => dev().then((m) => m.WhatsappLink)),
+  utm: dynamic(() => dev().then((m) => m.UtmBuilder)),
+  "meta-tags": dynamic(() => dev().then((m) => m.MetaTags)),
+  uuid: dynamic(() => dev().then((m) => m.UuidTool)),
+  hash: dynamic(() => dev().then((m) => m.HashTool)),
+  "color-converter": dynamic(() => dev().then((m) => m.ColorConverter)),
+  "code-beautify": dynamic(() => dev().then((m) => m.CodeBeautify)),
+  minify: dynamic(() => dev().then((m) => m.MinifyTool)),
+  regex: dynamic(() => dev().then((m) => m.RegexTester)),
+  jwt: dynamic(() => dev().then((m) => m.JwtDecoder)),
+  "csv-json": dynamic(() => dev().then((m) => m.CsvJson)),
+  "qr-reader": dynamic(() => dev().then((m) => m.QrReader)),
+  barcode: dynamic(() => dev().then((m) => m.BarcodeTool)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;
