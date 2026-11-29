@@ -20,6 +20,7 @@ const lay = () => import("@/tools/live/pdf-layout-tools");
 const docs = () => import("@/tools/live/doc-tools");
 const form = () => import("@/tools/live/form-photo-tools");
 const imx = () => import("@/tools/live/image-more-tools");
+const heic = () => import("@/tools/live/heic-tool");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -120,6 +121,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   "profile-photo": dynamic(() => imx().then((m) => m.ProfilePhoto)),
   "gif-maker": dynamic(() => imx().then((m) => m.GifMaker)),
   "chart-maker": dynamic(() => imx().then((m) => m.ChartMaker)),
+  "heic-to-jpg": dynamic(() => heic().then((m) => m.HeicToJpg)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

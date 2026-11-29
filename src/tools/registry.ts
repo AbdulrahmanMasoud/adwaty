@@ -484,10 +484,10 @@ export const TOOLS: readonly ToolDef[] = [
     id: "heic-to-jpg",
     category: "convert",
     icon: "Smartphone",
-    status: "soon",
+    status: "live",
     engine: "browser",
     effort: "m",
-    lib: "heic2any",
+    lib: "heic-to (libheif)",
   },
   {
     id: "markdown-to-pdf",

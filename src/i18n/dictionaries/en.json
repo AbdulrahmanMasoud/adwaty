@@ -1326,6 +1326,12 @@
       "empty": "Type data below to see the chart.",
       "sampleTitle": "Sales, first 6 months",
       "sample": "January 120\nFebruary 95\nMarch 140\nApril 170\nMay 155\nJune 210"
+    },
+    "heicToJpg": {
+      "format": "Format",
+      "quality": "Quality",
+      "all": "All {n} photos in one zip",
+      "hint": "iPhone photos are saved as HEIC, which many sites and apps won't accept. Convert them here without uploading them anywhere."
     }
   }
 }
