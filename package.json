@@ -9,15 +9,23 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "db:new": "dbmate new",
+    "db:migrate": "dbmate --wait up",
+    "db:rollback": "dbmate rollback",
+    "db:status": "dbmate status"
   },
   "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "ioredis": "^5.11.1",
     "lucide-react": "^1.84.0",
     "next": "16.4.6",
     "pdf-lib": "^1.17.1",
+    "postgres": "^3.4.9",
     "qrcode": "^1.5.4",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -25,6 +33,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "dbmate": "^2.38.2",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "prettier": "^3.10.1",

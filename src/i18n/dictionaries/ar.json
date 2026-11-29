@@ -107,7 +107,11 @@
     "notify": "نبّهني",
     "notifyDone": "تم تسجيلك",
     "notifyDoneMsg": "هنبعتلك أول ما الأداة تنزل",
-    "privacyServerTitle": "مشفّرة وتُحذف بعد ساعة"
+    "privacyServerTitle": "مشفّرة وتُحذف بعد ساعة",
+    "notifyFail": "معرفناش نسجّلك",
+    "notifyFailMsg": "حصلت مشكلة عندنا. جرّب تاني بعد دقيقة.",
+    "notifySlow": "محاولات كتير",
+    "notifySlowMsg": "استنى كام دقيقة وجرّب تاني."
   },
   "homeSections": {
     "chooseFile": "اختر ملفات",

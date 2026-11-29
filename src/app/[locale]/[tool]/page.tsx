@@ -136,7 +136,7 @@ export default async function ToolPage({
           <p className="mx-auto mt-2 max-w-md text-stone-500">
             {t.tool.soonBody}
           </p>
-          <NotifyForm toolId={tool.id} labels={t.tool} />
+          <NotifyForm toolId={tool.id} locale={locale} labels={t.tool} />
         </section>
       ) : (
         <LiveTool

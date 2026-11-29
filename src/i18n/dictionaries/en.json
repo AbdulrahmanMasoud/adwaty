@@ -107,7 +107,11 @@
     "notify": "Notify me",
     "notifyDone": "You're on the list",
     "notifyDoneMsg": "We'll email you when it launches",
-    "privacyServerTitle": "Encrypted and deleted after an hour"
+    "privacyServerTitle": "Encrypted and deleted after an hour",
+    "notifyFail": "Couldn't sign you up",
+    "notifyFailMsg": "Something went wrong on our side. Try again in a minute.",
+    "notifySlow": "Too many tries",
+    "notifySlowMsg": "Wait a few minutes, then try again."
   },
   "homeSections": {
     "chooseFile": "Choose files",
