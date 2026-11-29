@@ -4,9 +4,11 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
+  // camera & mic (QR scanner, voice recorder) and screen capture, for this site only
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=()",
+    value:
+      "camera=(self), microphone=(self), display-capture=(self), geolocation=()",
   },
 ];
 

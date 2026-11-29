@@ -21,6 +21,8 @@ import { LiveTool } from "@/components/tools/live-tool";
 import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 
+const RECORDERS = new Set(["voice-recorder", "screen-recorder"]);
+
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
 }
@@ -52,10 +54,11 @@ export default async function ToolPage({
   const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
   const text = toolText(locale, tool.id);
   const style = CATEGORY_STYLE[tool.category];
-  const steps =
-    tool.category === "dev" ||
-    tool.category === "text" ||
-    tool.category === "calc"
+  const steps = RECORDERS.has(tool.id)
+    ? t.tool.stepsRecord
+    : tool.category === "dev" ||
+        tool.category === "text" ||
+        tool.category === "calc"
       ? t.tool.stepsText
       : t.tool.stepsFile;
 

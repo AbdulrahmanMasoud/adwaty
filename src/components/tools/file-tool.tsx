@@ -12,8 +12,11 @@ import {
   ChevronDown,
   ChevronUp,
   Download,
+  FileArchive,
   FileText,
   Image as ImageIcon,
+  Music,
+  Sheet,
   Plus,
   X,
 } from "lucide-react";
@@ -39,7 +42,7 @@ type Props = {
   multiple: boolean;
   orderable?: boolean;
   min?: number;
-  kind: "image" | "pdf";
+  kind: "image" | "pdf" | "audio" | "data";
   options?: ReactNode;
   /** shown under the file list once there are files, e.g. a page preview */
   preview?: ReactNode;
@@ -48,7 +51,7 @@ type Props = {
 };
 
 /** Thumbnail for an image file or blob, with its object URL cleaned up. */
-function Thumb({ blob, kind }: { blob: Blob; kind: "image" | "pdf" }) {
+function Thumb({ blob, kind }: { blob: Blob; kind: Props["kind"] }) {
   const url = useMemo(
     () => (blob.type.startsWith("image/") ? URL.createObjectURL(blob) : null),
     [blob],
@@ -58,7 +61,12 @@ function Thumb({ blob, kind }: { blob: Blob; kind: "image" | "pdf" }) {
     // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
     return <img src={url} alt="" className="size-full object-cover" />;
   }
-  return kind === "pdf" ? (
+  if (blob.type.startsWith("audio/") || kind === "audio")
+    return <Music className="size-5" />;
+  if (blob.type === "application/zip")
+    return <FileArchive className="size-5" />;
+  if (kind === "data") return <Sheet className="size-5" />;
+  return kind === "pdf" || blob.type === "application/pdf" ? (
     <FileText className="size-5" />
   ) : (
     <ImageIcon className="size-5" />
@@ -87,8 +95,12 @@ export function FileTool({
   const input = useRef<HTMLInputElement>(null);
   const out = useRef<HTMLDivElement>(null);
   const n = (v: number) => formatNumber(locale, v);
-  const soft =
-    kind === "pdf" ? "bg-red-50 text-red-500" : "bg-teal-50 text-teal-600";
+  const soft = {
+    pdf: "bg-red-50 text-red-500",
+    image: "bg-teal-50 text-teal-600",
+    audio: "bg-violet-50 text-violet-600",
+    data: "bg-emerald-50 text-emerald-700",
+  }[kind];
 
   const update = (next: File[]) => {
     setFiles(next);

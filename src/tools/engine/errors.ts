@@ -16,6 +16,10 @@ export type ToolErrorCode =
   | "cropTooBig"
   | "cantReach"
   | "badSvg"
+  | "unsupportedAudio"
+  | "tooShort"
+  | "noText"
+  | "noImages"
   | "unknown";
 
 export class ToolError extends Error {

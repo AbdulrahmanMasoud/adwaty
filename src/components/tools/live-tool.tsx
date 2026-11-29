@@ -14,6 +14,8 @@ const arb = () => import("@/tools/live/arabic-tools");
 const dev = () => import("@/tools/live/dev-tools");
 const pdfe = () => import("@/tools/live/pdf-edit-tools");
 const studio = () => import("@/tools/live/image-studio");
+const pdfr = () => import("@/tools/live/pdf-read-tools");
+const media = () => import("@/tools/live/media-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -83,6 +85,15 @@ const COMPONENTS: Record<string, ComponentType> = {
   "color-picker": dynamic(() => studio().then((m) => m.ColorPicker)),
   favicon: dynamic(() => studio().then((m) => m.Favicon)),
   "svg-to-png": dynamic(() => studio().then((m) => m.SvgToPng)),
+  "pdf-to-text": dynamic(() => pdfr().then((m) => m.PdfToText)),
+  "pdf-to-images": dynamic(() => pdfr().then((m) => m.PdfToImages)),
+  "reorder-pdf": dynamic(() => pdfr().then((m) => m.ReorderPdf)),
+  "pdf-extract-images": dynamic(() => pdfr().then((m) => m.PdfExtractImages)),
+  "csv-to-excel": dynamic(() => pdfr().then((m) => m.CsvToExcel)),
+  "trim-audio": dynamic(() => media().then((m) => m.TrimAudio)),
+  "merge-audio": dynamic(() => media().then((m) => m.MergeAudio)),
+  "voice-recorder": dynamic(() => media().then((m) => m.VoiceRecorder)),
+  "screen-recorder": dynamic(() => media().then((m) => m.ScreenRecorder)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

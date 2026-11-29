@@ -111,7 +111,12 @@
     "notifyFail": "Couldn't sign you up",
     "notifyFailMsg": "Something went wrong on our side. Try again in a minute.",
     "notifySlow": "Too many tries",
-    "notifySlowMsg": "Wait a few minutes, then try again."
+    "notifySlowMsg": "Wait a few minutes, then try again.",
+    "stepsRecord": [
+      "Press record and allow access",
+      "Pause or stop whenever you like",
+      "Play it back and download"
+    ]
   },
   "homeSections": {
     "chooseFile": "Choose files",
@@ -192,7 +197,11 @@
       "needSignature": "Create your signature first",
       "cropTooBig": "The margins are bigger than the page",
       "cantReach": "Couldn't get this image under {kb} KB. Try a larger size.",
-      "badSvg": "This SVG file couldn't be read"
+      "badSvg": "This SVG file couldn't be read",
+      "unsupportedAudio": "Couldn't read the audio in {name}",
+      "tooShort": "The selection is too short",
+      "noText": "No text found in this PDF",
+      "noImages": "No images found in this PDF"
     },
     "compress": {
       "quality": "Quality",
@@ -999,6 +1008,92 @@
       "width": "Width",
       "format": "Format",
       "whiteBg": "White background"
+    },
+    "pdfToText": {
+      "page": "Page {n}",
+      "markers": "Show page markers",
+      "result": "Extracted text",
+      "hint": "Works for PDFs that contain real text. Scanned pages are pictures and need OCR.",
+      "noText": "No text found",
+      "noTextMsg": "This PDF looks scanned (pages are pictures), so there's no text to extract."
+    },
+    "pdfToImages": {
+      "quality": "Quality",
+      "screen": "Screen",
+      "normal": "Normal",
+      "print": "Print",
+      "format": "Format",
+      "pages": "Pages (empty = all)",
+      "allPages": "All pages",
+      "pageN": "page {n}",
+      "all": "all {n} images"
+    },
+    "reorderPdf": {
+      "dragHint": "Drag pages, or use the arrows",
+      "reverse": "Reverse",
+      "reset": "Original order",
+      "earlier": "Move earlier",
+      "later": "Move later",
+      "orig": "was {n}",
+      "hint": "Arrange the pages, then press Start."
+    },
+    "pdfExtractImages": {
+      "small": "Include small images (icons, bullets)",
+      "hint": "Saves the pictures embedded in the file at their original size.",
+      "all": "all {n} images"
+    },
+    "csvToExcel": {
+      "header": "First row is the header (bold, frozen)",
+      "rtl": "Right-to-left sheet (Arabic)",
+      "numbers": "Turn numbers into real numbers",
+      "hint": "Arabic shows correctly in Excel, including old Windows-1256 files. Numbers starting with 0, like phone numbers, are kept as text.",
+      "preview": "Preview",
+      "rows": "{n} rows"
+    },
+    "trimAudio": {
+      "start": "Start",
+      "end": "End",
+      "play": "Play selection",
+      "stop": "Stop",
+      "length": "Selection {s} of {total}",
+      "dragHint": "Drag on the waveform to select, or drag a black edge to adjust.",
+      "ringtone": "Ringtone: 30 seconds from the start",
+      "fadeIn": "Fade in",
+      "fadeOut": "Fade out",
+      "format": "Format",
+      "note": "Phones usually allow ringtones up to {n} seconds."
+    },
+    "mergeAudio": {
+      "join": "Between clips",
+      "gap": "Silence",
+      "crossfade": "Crossfade",
+      "seconds": "Length",
+      "format": "Format"
+    },
+    "voiceRecorder": {
+      "record": "Record",
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "recording": "Recording…",
+      "denied": "Microphone access was blocked. Allow it in your browser's site settings.",
+      "unsupported": "This browser can't record audio.",
+      "privacy": "Recordings stay on your device until you download them.",
+      "empty": "Your recordings will appear here",
+      "take": "Recording {n}",
+      "converting": "Converting…"
+    },
+    "screenRecorder": {
+      "sysAudio": "Record sound from the tab or screen",
+      "mic": "Record my microphone",
+      "start": "Choose what to record",
+      "stop": "Stop",
+      "recording": "Recording… use Stop or your browser's “Stop sharing”",
+      "micDenied": "Microphone blocked; recording without it",
+      "hint": "Works in Chrome, Edge, Firefox and Safari on computers. Phones don't allow screen recording from a website.",
+      "unsupported": "This browser or device can't record the screen. Try Chrome or Edge on a computer.",
+      "download": "Download",
+      "empty": "Your recording will appear here"
     }
   }
 }
