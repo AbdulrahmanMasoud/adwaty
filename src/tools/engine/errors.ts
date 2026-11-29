@@ -14,6 +14,8 @@ export type ToolErrorCode =
   | "needImage"
   | "needSignature"
   | "cropTooBig"
+  | "cantReach"
+  | "badSvg"
   | "unknown";
 
 export class ToolError extends Error {

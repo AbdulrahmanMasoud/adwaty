@@ -190,7 +190,9 @@
       "deleteAll": "You can't delete every page. Keep at least one.",
       "needImage": "Choose an image first",
       "needSignature": "Create your signature first",
-      "cropTooBig": "The margins are bigger than the page"
+      "cropTooBig": "The margins are bigger than the page",
+      "cantReach": "Couldn't get this image under {kb} KB. Try a larger size.",
+      "badSvg": "This SVG file couldn't be read"
     },
     "compress": {
       "quality": "Quality",
@@ -873,6 +875,130 @@
       "makeFirst": "Create your signature first",
       "size": "Signature size",
       "dragHint": "Drag the signature to where it should go."
+    },
+    "compressToSize": {
+      "target": "Target size",
+      "format": "Format",
+      "hint": "Common limits: 100 KB for photos on government forms, 200 KB for documents. If the quality can't go low enough, the image is resized too.",
+      "resized": "resized to fit"
+    },
+    "rotateImage": {
+      "left": "Rotate left",
+      "right": "Rotate right",
+      "flipH": "Mirror horizontally",
+      "flipV": "Flip vertically",
+      "state": "Rotation: {d}"
+    },
+    "photoEditor": {
+      "reset": "Reset",
+      "presets": {
+        "none": "Original",
+        "vivid": "Vivid",
+        "warm": "Warm",
+        "cool": "Cool",
+        "vintage": "Vintage",
+        "bw": "B&W",
+        "fade": "Faded",
+        "drama": "Drama"
+      },
+      "sliders": {
+        "brightness": "Brightness",
+        "contrast": "Contrast",
+        "saturation": "Saturation",
+        "warmth": "Warmth",
+        "sepia": "Sepia",
+        "vignette": "Vignette"
+      }
+    },
+    "grayscale": {
+      "amount": "Strength",
+      "contrast": "Contrast"
+    },
+    "imageBorder": {
+      "style": "Style",
+      "presets": {
+        "rounded": "Rounded",
+        "framed": "Frame",
+        "card": "Card",
+        "circle": "Circle"
+      },
+      "radius": "Corner radius",
+      "border": "Border",
+      "borderColor": "Border color",
+      "padding": "Outer space",
+      "transparent": "Transparent background",
+      "background": "Background",
+      "shadow": "Shadow"
+    },
+    "removeExif": {
+      "hint": "JPEG, PNG and WebP are cleaned without re-compressing, so quality stays the same.",
+      "none": "No hidden information found",
+      "gps": "Location saved in this photo:",
+      "camera": "Camera",
+      "date": "Taken",
+      "software": "Software",
+      "other": "Other hidden details",
+      "lossless": "cleaned, same quality",
+      "resaved": "re-saved upright"
+    },
+    "collage": {
+      "cols": "Columns",
+      "ratio": "Shape",
+      "ratios": {
+        "square": "Square · Instagram",
+        "portrait": "Portrait 4:5",
+        "story": "Story 9:16",
+        "wide": "Wide 16:9"
+      },
+      "gap": "Spacing",
+      "radius": "Rounded corners",
+      "bg": "Background",
+      "photos": "{n} photos"
+    },
+    "meme": {
+      "top": "Top text",
+      "bottom": "Bottom text",
+      "size": "Text size"
+    },
+    "screenshotMockup": {
+      "background": "Background",
+      "bgs": {
+        "sunset": "Sunset",
+        "ocean": "Ocean",
+        "mint": "Mint",
+        "night": "Night",
+        "candy": "Candy",
+        "plain": "Plain"
+      },
+      "padding": "Space around",
+      "radius": "Rounded corners",
+      "frame": "Browser window",
+      "shadow": "Shadow"
+    },
+    "colorPicker": {
+      "clickHint": "Tap the image to pick a color",
+      "picked": "Picked color",
+      "palette": "Main colors",
+      "copyAll": "Copy all",
+      "empty": "Choose an image to see its colors"
+    },
+    "favicon": {
+      "padding": "Space around",
+      "useBg": "Add a background",
+      "bg": "Background color",
+      "radius": "Rounded corners",
+      "hint": "Use a square logo of at least 512 px for the sharpest result.",
+      "html": "HTML to add",
+      "zipNote": "everything + instructions",
+      "readme": "Upload these files to your site's root folder and add these tags inside <head>:"
+    },
+    "svgToPng": {
+      "size": "Size",
+      "byScale": "Scale",
+      "byWidth": "Width",
+      "width": "Width",
+      "format": "Format",
+      "whiteBg": "White background"
     }
   }
 }

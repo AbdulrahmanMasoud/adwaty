@@ -13,6 +13,7 @@ const calc = () => import("@/tools/live/calc-tools");
 const arb = () => import("@/tools/live/arabic-tools");
 const dev = () => import("@/tools/live/dev-tools");
 const pdfe = () => import("@/tools/live/pdf-edit-tools");
+const studio = () => import("@/tools/live/image-studio");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -70,6 +71,18 @@ const COMPONENTS: Record<string, ComponentType> = {
   "flatten-pdf": dynamic(() => pdfe().then((m) => m.FlattenPdf)),
   "pdf-metadata": dynamic(() => pdfe().then((m) => m.PdfMetadata)),
   "sign-pdf": dynamic(() => pdfe().then((m) => m.SignPdf)),
+  "compress-to-size": dynamic(() => studio().then((m) => m.CompressToSize)),
+  "rotate-image": dynamic(() => studio().then((m) => m.RotateImage)),
+  "photo-editor": dynamic(() => studio().then((m) => m.PhotoEditor)),
+  grayscale: dynamic(() => studio().then((m) => m.Grayscale)),
+  "image-border": dynamic(() => studio().then((m) => m.ImageBorder)),
+  "remove-exif": dynamic(() => studio().then((m) => m.RemoveExif)),
+  collage: dynamic(() => studio().then((m) => m.Collage)),
+  meme: dynamic(() => studio().then((m) => m.Meme)),
+  "screenshot-mockup": dynamic(() => studio().then((m) => m.ScreenshotMockup)),
+  "color-picker": dynamic(() => studio().then((m) => m.ColorPicker)),
+  favicon: dynamic(() => studio().then((m) => m.Favicon)),
+  "svg-to-png": dynamic(() => studio().then((m) => m.SvgToPng)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;
