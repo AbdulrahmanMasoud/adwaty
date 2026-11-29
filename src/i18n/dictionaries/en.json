@@ -1256,6 +1256,76 @@
       "width": "Width",
       "maxKB": "Largest size",
       "hint": "Add the photo first, then the signature. If they're the wrong way round, reorder them with the arrows."
+    },
+    "imageSplitter": {
+      "rows": "Rows",
+      "cols": "Columns",
+      "tile": "row {r}, column {c}",
+      "all": "All {n} tiles in one zip",
+      "hint": "“1×3” cuts the image into 3 side-by-side posts for Instagram. Tiles come out as PNG at full quality."
+    },
+    "blurImage": {
+      "mode": "Method",
+      "blur": "Blur",
+      "pixel": "Pixelate",
+      "strength": "Strength",
+      "undo": "Undo",
+      "clear": "Clear all",
+      "count": "{n} areas",
+      "hint": "Drag on the image around anything you want hidden, like a face, a number plate or a phone number. You can mark several areas."
+    },
+    "textOnImage": {
+      "text": "Text",
+      "size": "Font size",
+      "color": "Color",
+      "weight": "Weight",
+      "regular": "Regular",
+      "bold": "Bold",
+      "black": "Heavy",
+      "outline": "Outline around letters",
+      "box": "Dark box behind text",
+      "dragHint": "Tap or drag on the image to move the text."
+    },
+    "sharpenImage": {
+      "amount": "Strength",
+      "original": "Show original to compare",
+      "hint": "Brings out edges and detail in slightly soft photos. Too much adds grain, so start small."
+    },
+    "profilePhoto": {
+      "shape": "Shape",
+      "circle": "Circle",
+      "square": "Square",
+      "zoom": "Zoom",
+      "size": "Size",
+      "background": "Background color",
+      "bgColor": "Background color",
+      "dragHint": "Drag the photo to position your face.",
+      "hint": "A circle with no background is saved as a transparent PNG, fine for WhatsApp, LinkedIn or any profile."
+    },
+    "gifMaker": {
+      "width": "Width",
+      "delay": "Time per image",
+      "fit": "If sizes differ",
+      "contain": "Whole image",
+      "cover": "Fill the frame",
+      "loop": "Loop forever",
+      "frames": "{n} frames",
+      "hint": "Reorder images with the arrows. The GIF takes the shape of the first image."
+    },
+    "chartMaker": {
+      "data": "Data",
+      "dataHint": "One per line: a label then a number, like “January 120”. Separate with a space or comma.",
+      "type": "Type",
+      "bar": "Bars",
+      "line": "Line",
+      "pie": "Pie",
+      "title": "Title",
+      "color": "Color",
+      "rtl": "Right to left",
+      "download": "Download PNG",
+      "empty": "Type data below to see the chart.",
+      "sampleTitle": "Sales, first 6 months",
+      "sample": "January 120\nFebruary 95\nMarch 140\nApril 170\nMay 155\nJune 210"
     }
   }
 }

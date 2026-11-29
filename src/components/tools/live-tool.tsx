@@ -19,6 +19,7 @@ const media = () => import("@/tools/live/media-tools");
 const lay = () => import("@/tools/live/pdf-layout-tools");
 const docs = () => import("@/tools/live/doc-tools");
 const form = () => import("@/tools/live/form-photo-tools");
+const imx = () => import("@/tools/live/image-more-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -112,6 +113,13 @@ const COMPONENTS: Record<string, ComponentType> = {
   "markdown-to-pdf": dynamic(() => docs().then((m) => m.MarkdownToPdf)),
   "exam-photo": dynamic(() => form().then((m) => m.ExamPhoto)),
   "photo-signature": dynamic(() => form().then((m) => m.PhotoSignature)),
+  "image-splitter": dynamic(() => imx().then((m) => m.ImageSplitter)),
+  "blur-image": dynamic(() => imx().then((m) => m.BlurImage)),
+  "text-on-image": dynamic(() => imx().then((m) => m.TextOnImage)),
+  "sharpen-image": dynamic(() => imx().then((m) => m.SharpenImage)),
+  "profile-photo": dynamic(() => imx().then((m) => m.ProfilePhoto)),
+  "gif-maker": dynamic(() => imx().then((m) => m.GifMaker)),
+  "chart-maker": dynamic(() => imx().then((m) => m.ChartMaker)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

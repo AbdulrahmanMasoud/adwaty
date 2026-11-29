@@ -23,7 +23,7 @@ import { dirOf } from "@/i18n/locales";
 
 const RECORDERS = new Set(["voice-recorder", "screen-recorder"]);
 /** Tools you type into, outside the text-like categories. */
-const TYPED = new Set(["text-to-pdf", "markdown-to-pdf"]);
+const TYPED = new Set(["text-to-pdf", "markdown-to-pdf", "chart-maker"]);
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
