@@ -15,6 +15,8 @@ import { ToolIcon } from "@/tools/icons";
 import { ClockAnim } from "@/components/ui/animated-icons";
 import { ToolCard } from "@/components/tools/tool-card";
 import { NotifyForm } from "@/components/tools/notify-form";
+import { LiveTool } from "@/components/tools/live-tool";
+import { dirOf } from "@/i18n/locales";
 
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
@@ -86,12 +88,13 @@ export default async function ToolPage({
           <NotifyForm toolId={tool.id} labels={t.tool} />
         </section>
       ) : (
-        <section
-          id="tool"
-          className="mt-8 rounded-[2rem] border border-stone-200 bg-white p-8 text-center text-stone-500"
-        >
-          {t.tool.comingNext}
-        </section>
+        <LiveTool
+          id={tool.id}
+          t={t.toolUi}
+          ui={t.ui}
+          locale={locale}
+          rtl={dirOf(locale) === "rtl"}
+        />
       )}
 
       <section className="mt-12 grid gap-4 md:grid-cols-2">

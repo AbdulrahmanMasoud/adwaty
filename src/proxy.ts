@@ -4,7 +4,12 @@ import { negotiateLocale } from "@/i18n/negotiate";
 import { TOOLS } from "@/tools/registry";
 
 /** First path segments that exist under /<locale>/ */
-const KNOWN = new Set<string>(["tools", "ui", "page-not-found", ...TOOLS.map((t) => t.id)]);
+const KNOWN = new Set<string>([
+  "tools",
+  "ui",
+  "page-not-found",
+  ...TOOLS.map((t) => t.id),
+]);
 
 /**
  * - "/" (and any path without a locale) goes to the visitor's language once.
@@ -33,7 +38,10 @@ export async function proxy(request: NextRequest) {
     const page = await fetch(new URL(`/${first}/page-not-found`, request.url));
     return new NextResponse(page.body, {
       status: 404,
-      headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" },
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "public, max-age=300",
+      },
     });
   }
 

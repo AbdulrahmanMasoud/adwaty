@@ -5,7 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Lock,
-  Plus,
   ShieldCheck,
 } from "lucide-react";
 import { dirOf } from "@/i18n/locales";
@@ -23,7 +22,8 @@ import {
   toolsIn,
 } from "@/tools";
 import { ToolIcon } from "@/tools/icons";
-import { UploadAnim } from "@/components/ui/animated-icons";
+import { SmartDropzone } from "@/components/tools/smart-dropzone";
+import { SUGGESTED_IDS } from "@/tools/suggest";
 
 const POPULAR = ["compress-image", "merge-pdf", "images-to-pdf", "qr"] as const;
 const POPULAR_STYLE = [
@@ -39,6 +39,19 @@ export default async function HomePage() {
   const Forward = rtl ? ArrowLeft : ArrowRight;
   const Chevron = rtl ? ChevronLeft : ChevronRight;
   const total = formatNumber(locale, TOOLS.length);
+  const suggestTools = Object.fromEntries(
+    SUGGESTED_IDS.map((id) => {
+      const tool = getTool(id)!;
+      return [
+        id,
+        {
+          name: toolText(locale, id).name,
+          icon: tool.icon,
+          soon: tool.status === "soon",
+        },
+      ];
+    }),
+  );
 
   return (
     <main>
@@ -68,22 +81,17 @@ export default async function HomePage() {
             {t.home.subtitle}
           </p>
 
-          {/* Dropzone — becomes interactive (smart suggestions) in the tool engine step */}
-          <Link
-            href={`/${locale}/tools`}
-            className="dropzone mt-10 block rounded-[2rem] border-[3px] border-dashed border-stone-300 bg-white p-8 shadow-[0_20px_60px_-20px_rgba(28,25,23,0.15)] transition hover:border-coral sm:p-14"
-          >
-            <span className="mx-auto grid size-20 place-items-center rounded-3xl bg-coral-soft text-coral">
-              <UploadAnim />
-            </span>
-            <span className="mt-6 inline-flex h-14 items-center gap-2 rounded-full bg-coral px-8 text-lg font-bold text-white shadow-lg shadow-coral/30">
-              <Plus className="size-5" aria-hidden="true" />{" "}
-              {t.homeSections.chooseFile}
-            </span>
-            <span className="mt-3 block text-stone-500">
-              {t.homeSections.dropHint}
-            </span>
-          </Link>
+          <SmartDropzone
+            locale={locale}
+            tools={suggestTools}
+            labels={{
+              chooseFile: t.homeSections.chooseFile,
+              dropHint: t.homeSections.dropHint,
+              whatNext: t.toolUi.suggest.whatNext,
+              multi: t.toolUi.suggest.multi,
+              soon: t.tools.soon,
+            }}
+          />
           <p className="mt-5 inline-flex items-center gap-1.5 text-sm text-stone-500">
             <Lock className="size-4 text-teal-600" aria-hidden="true" />{" "}
             {t.homeSections.privacyLine}

@@ -107,7 +107,6 @@
     "notify": "Notify me",
     "notifyDone": "You're on the list",
     "notifyDoneMsg": "We'll email you when it launches",
-    "comingNext": "The working tool is being moved over from the prototype.",
     "privacyServerTitle": "Encrypted and deleted after an hour"
   },
   "homeSections": {
@@ -133,5 +132,170 @@
     "title": "Page not found",
     "body": "The link may be broken or the page may have moved.",
     "cta": "Browse all tools"
+  },
+  "toolUi": {
+    "common": {
+      "dropMany": "Drop your files here",
+      "dropOne": "Drop your file here",
+      "chooseMany": "Choose files",
+      "chooseOne": "Choose a file",
+      "options": "Options",
+      "noOptions": "No options — order your files and start.",
+      "start": "Start",
+      "again": "Start again",
+      "addAtLeast": "Add at least {n} files",
+      "processing": "Processing {n} file(s) on your device…",
+      "processingSub": "Nothing is uploaded to the internet",
+      "ready": "Ready!",
+      "filesReady": "{n} file(s) ready to download",
+      "saved": "Saved {p}%",
+      "download": "Download",
+      "remove": "Remove",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "skipped": "Some files were skipped",
+      "skippedMsg": "They are not supported by this tool",
+      "doneTitle": "Done",
+      "doneMsg": "Your file is ready to download",
+      "failTitle": "Couldn't finish",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copiedMsg": "Paste it anywhere",
+      "clear": "Clear",
+      "downloadStarted": "Download started",
+      "alreadySmall": "Already optimized — kept as is",
+      "pages": "{n} page(s)",
+      "fromFiles": "{p} pages from {f} files"
+    },
+    "errors": {
+      "unsupportedImage": "Couldn't open {name} — this format isn't supported by your browser",
+      "encrypted": "{name} is password-protected or damaged",
+      "rangeSyntax": "Invalid range: {part}",
+      "rangeBounds": "Pages go from 1 to {max}",
+      "rangeEmpty": "Type the page numbers you need",
+      "tooLarge": "Dimensions are too large",
+      "needSize": "Enter a width or a height",
+      "needText": "Type the watermark text",
+      "qrTooLong": "The text is too long for a QR code",
+      "invalidBase64": "This isn't valid Base64",
+      "unknown": "Something unexpected went wrong"
+    },
+    "compress": {
+      "quality": "Quality",
+      "format": "Output format",
+      "formatAuto": "Automatic (PNG → WebP)",
+      "formatSame": "Keep format",
+      "maxSide": "Max width/height",
+      "noResize": "Don't resize"
+    },
+    "resize": {
+      "mode": "Method",
+      "px": "In pixels",
+      "pct": "By percentage",
+      "width": "Width",
+      "height": "Height",
+      "auto": "Auto",
+      "percent": "Percentage",
+      "keep": "Keep aspect ratio"
+    },
+    "crop": {
+      "ratio": "Size",
+      "square": "Square 1:1 (post)",
+      "portrait": "4:5 (Instagram portrait)",
+      "story": "9:16 (story / reels)",
+      "wide": "16:9 (YouTube)",
+      "photo": "3:2 (photo)",
+      "position": "Crop from",
+      "center": "Center",
+      "start": "Start (top)",
+      "end": "End (bottom)"
+    },
+    "watermark": {
+      "text": "Watermark text",
+      "position": "Position",
+      "corner": "Bottom corner",
+      "center": "Center",
+      "tile": "Tiled",
+      "opacity": "Opacity",
+      "color": "Color",
+      "white": "White",
+      "black": "Black",
+      "orange": "Orange"
+    },
+    "convert": {
+      "to": "Convert to",
+      "quality": "Quality"
+    },
+    "imagesToPdf": {
+      "page": "Page size",
+      "a4": "A4 with margins",
+      "fit": "Image size"
+    },
+    "split": {
+      "ranges": "Pages to keep",
+      "rangesHint": "e.g. 1-3, 5, 8-10",
+      "mode": "Output",
+      "one": "One file with the selected pages",
+      "each": "A file per range",
+      "pageCount": "This file has {n} page(s)",
+      "unreadable": "Couldn't read the file — it may be password-protected"
+    },
+    "qr": {
+      "url": "Link",
+      "text": "Text",
+      "wifi": "Wi-Fi",
+      "link": "The link",
+      "typeText": "Type your text",
+      "network": "Network name",
+      "password": "Password",
+      "security": "Security",
+      "noPass": "No password",
+      "fg": "Code color",
+      "bg": "Background",
+      "empty": "Type something to see the code",
+      "downloadPng": "Download PNG"
+    },
+    "json": {
+      "input": "Paste JSON here",
+      "format": "Format",
+      "minify": "Minify (one line)",
+      "valid": "Valid JSON ✓",
+      "error": "Error: {msg}"
+    },
+    "base64": {
+      "encode": "Encode",
+      "decode": "Decode",
+      "input": "Original text",
+      "inputDecode": "Paste Base64",
+      "output": "Result",
+      "copyOut": "Copy result"
+    },
+    "words": {
+      "placeholder": "Type or paste your text…",
+      "words": "Words",
+      "chars": "Characters",
+      "noSpaces": "Without spaces",
+      "sentences": "Sentences",
+      "paragraphs": "Paragraphs",
+      "reading": "Reading time",
+      "minutes": "{n} min"
+    },
+    "password": {
+      "length": "Length",
+      "upper": "Uppercase A–Z",
+      "lower": "Lowercase a–z",
+      "digits": "Numbers 0–9",
+      "symbols": "Symbols !@#",
+      "generate": "Generate a new one",
+      "strength": "Strength: {s}",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong",
+      "veryStrong": "Very strong"
+    },
+    "suggest": {
+      "whatNext": "What do you want to do?",
+      "multi": "{n} files · {name}"
+    }
   }
 }

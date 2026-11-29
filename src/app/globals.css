@@ -656,4 +656,26 @@ body {
   .drawer.open .drawer-item {
     animation: rise 0.35s both;
   }
+  .shimmer {
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-150%);
+    }
+    100% {
+      transform: translateX(350%);
+    }
+  }
+  [dir="rtl"] .shimmer {
+    animation-name: shimmer-rtl;
+  }
+  @keyframes shimmer-rtl {
+    0% {
+      transform: translateX(150%);
+    }
+    100% {
+      transform: translateX(-350%);
+    }
+  }
 }
