@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "siteName": "Adwaty",
+    "title": "Adwaty — free online tools for PDFs, images and more",
+    "description": "Compress, convert and edit PDFs and images for free. Most tools run in your browser, so your files never leave your device."
+  },
+  "nav": {
+    "tools": "Tools",
+    "allTools": "All tools",
+    "login": "Log in",
+    "signup": "Sign up",
+    "menu": "Menu",
+    "language": "Language"
+  },
+  "home": {
+    "badge": "Free · No sign-up",
+    "title": "Drop any file",
+    "titleAccent": "we'll handle the rest",
+    "subtitle": "We detect your file type and suggest the right tool — compress, convert, merge or remove a background."
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "rights": "© {year} Adwaty"
+  }
+}
