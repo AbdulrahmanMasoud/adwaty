@@ -1,0 +1,450 @@
+{
+  "compress-image": {
+    "name": "Compress images",
+    "desc": "Shrink JPG, PNG and WebP files in one go"
+  },
+  "resize-image": {
+    "name": "Resize image",
+    "desc": "Change dimensions in pixels or by percentage"
+  },
+  "crop-image": {
+    "name": "Crop image",
+    "desc": "Ready-made sizes for Instagram, YouTube and stories"
+  },
+  "watermark": {
+    "name": "Watermark images",
+    "desc": "Add your name or text logo to photos"
+  },
+  "convert-image": {
+    "name": "Convert images",
+    "desc": "Convert between JPG, PNG and WebP"
+  },
+  "images-to-pdf": {
+    "name": "Images to PDF",
+    "desc": "Combine your photos into one ordered PDF"
+  },
+  "merge-pdf": {
+    "name": "Merge PDF",
+    "desc": "Combine several PDFs into one file"
+  },
+  "split-pdf": {
+    "name": "Split PDF",
+    "desc": "Extract pages or split a file"
+  },
+  "qr": {
+    "name": "QR code generator",
+    "desc": "QR codes for links, text or Wi-Fi"
+  },
+  "json": {
+    "name": "JSON formatter",
+    "desc": "Format and validate JSON"
+  },
+  "base64": {
+    "name": "Base64 encoder",
+    "desc": "Encode and decode text, Arabic included"
+  },
+  "word-count": {
+    "name": "Word counter",
+    "desc": "Words, characters and reading time"
+  },
+  "password": {
+    "name": "Password generator",
+    "desc": "Strong, random passwords"
+  },
+  "compress-pdf": {
+    "name": "Compress PDF",
+    "desc": "Up to 90% smaller"
+  },
+  "edit-pdf": {
+    "name": "Edit PDF",
+    "desc": "Add text or images"
+  },
+  "sign-pdf": {
+    "name": "Sign PDF",
+    "desc": "Sign from your phone"
+  },
+  "ocr": {
+    "name": "OCR — extract text",
+    "desc": "Get text out of scans and photos"
+  },
+  "protect-pdf": {
+    "name": "Protect PDF",
+    "desc": "Lock it with a password"
+  },
+  "unlock-pdf": {
+    "name": "Unlock PDF",
+    "desc": "Remove a password you know"
+  },
+  "rotate-pdf": {
+    "name": "Rotate PDF pages",
+    "desc": "Fix upside-down pages"
+  },
+  "delete-pages": {
+    "name": "Delete PDF pages",
+    "desc": "Remove the pages you don't need"
+  },
+  "reorder-pdf": {
+    "name": "Reorder PDF pages",
+    "desc": "Drag pages into order"
+  },
+  "page-numbers": {
+    "name": "Add page numbers",
+    "desc": "Arabic or Western numerals"
+  },
+  "watermark-pdf": {
+    "name": "Watermark PDF",
+    "desc": "Text or logo on every page"
+  },
+  "crop-pdf": {
+    "name": "Crop PDF margins",
+    "desc": "Trim extra margins"
+  },
+  "pdf-to-text": {
+    "name": "PDF to text",
+    "desc": "Copy the text easily"
+  },
+  "pdf-extract-images": {
+    "name": "Extract images from PDF",
+    "desc": "Every image in one place"
+  },
+  "fill-pdf": {
+    "name": "Fill PDF forms",
+    "desc": "Complete and sign forms"
+  },
+  "compare-pdf": {
+    "name": "Compare PDFs",
+    "desc": "See what changed between versions"
+  },
+  "flatten-pdf": {
+    "name": "Flatten PDF",
+    "desc": "Lock in form fields and comments"
+  },
+  "pdf-metadata": {
+    "name": "Edit PDF metadata",
+    "desc": "Title, author and keywords"
+  },
+  "repair-pdf": {
+    "name": "Repair PDF",
+    "desc": "Open files that won't open"
+  },
+  "remove-bg": {
+    "name": "Remove background",
+    "desc": "In about five seconds"
+  },
+  "compress-to-size": {
+    "name": "Compress to a set size",
+    "desc": "e.g. under 100 KB for official forms"
+  },
+  "rotate-image": {
+    "name": "Rotate & flip images",
+    "desc": "90° turns or mirror"
+  },
+  "photo-editor": {
+    "name": "Adjust colors & filters",
+    "desc": "Brightness, contrast and presets"
+  },
+  "grayscale": {
+    "name": "Black & white",
+    "desc": "Make any photo grayscale"
+  },
+  "image-border": {
+    "name": "Borders & rounded corners",
+    "desc": "Ready-made frames"
+  },
+  "remove-exif": {
+    "name": "Remove photo metadata",
+    "desc": "Strip location and camera data"
+  },
+  "collage": {
+    "name": "Collage maker",
+    "desc": "Several photos in one layout"
+  },
+  "meme": {
+    "name": "Meme maker",
+    "desc": "Top and bottom captions"
+  },
+  "screenshot-mockup": {
+    "name": "Screenshot beautifier",
+    "desc": "Background, shadow and device frame"
+  },
+  "color-picker": {
+    "name": "Colors from image",
+    "desc": "Extract a color palette"
+  },
+  "favicon": {
+    "name": "Favicon generator",
+    "desc": "Every size your site needs"
+  },
+  "gif-maker": {
+    "name": "GIF maker",
+    "desc": "Turn photos into an animation"
+  },
+  "blur-faces": {
+    "name": "Blur faces & details",
+    "desc": "Hide faces and number plates"
+  },
+  "passport-photo": {
+    "name": "Passport photo",
+    "desc": "Sizes for passports and visas"
+  },
+  "upscale": {
+    "name": "AI upscaler",
+    "desc": "Higher resolution without noise"
+  },
+  "pdf-to-images": {
+    "name": "PDF to images",
+    "desc": "JPG or PNG"
+  },
+  "svg-to-png": {
+    "name": "SVG to PNG",
+    "desc": "At any resolution"
+  },
+  "csv-to-excel": {
+    "name": "CSV to Excel",
+    "desc": "No more broken Arabic characters"
+  },
+  "heic-to-jpg": {
+    "name": "HEIC to JPG",
+    "desc": "iPhone photos"
+  },
+  "markdown-to-pdf": {
+    "name": "Markdown to PDF",
+    "desc": "For developers and writers"
+  },
+  "pdf-to-ppt": {
+    "name": "PDF to PowerPoint",
+    "desc": "One slide per page"
+  },
+  "pdf-to-word": {
+    "name": "PDF to Word",
+    "desc": "Arabic supported"
+  },
+  "word-to-pdf": {
+    "name": "Word to PDF",
+    "desc": "Layout preserved"
+  },
+  "excel-to-pdf": {
+    "name": "Excel to PDF",
+    "desc": "Tables stay intact"
+  },
+  "pdf-to-excel": {
+    "name": "PDF to Excel",
+    "desc": "Pull out the tables"
+  },
+  "ppt-to-pdf": {
+    "name": "PowerPoint to PDF",
+    "desc": "Presentations"
+  },
+  "html-to-pdf": {
+    "name": "Web page to PDF",
+    "desc": "Turn any link into a file"
+  },
+  "epub-to-pdf": {
+    "name": "ePub to PDF",
+    "desc": "E-books"
+  },
+  "trim-audio": {
+    "name": "Trim audio & ringtones",
+    "desc": "Make a ringtone from any clip"
+  },
+  "merge-audio": {
+    "name": "Merge audio",
+    "desc": "Join clips into one file"
+  },
+  "voice-recorder": {
+    "name": "Voice recorder",
+    "desc": "Record and download instantly"
+  },
+  "screen-recorder": {
+    "name": "Screen recorder",
+    "desc": "No software needed"
+  },
+  "video-to-mp3": {
+    "name": "Video to MP3",
+    "desc": "Extract the audio"
+  },
+  "compress-video": {
+    "name": "Compress video",
+    "desc": "For WhatsApp and email"
+  },
+  "trim-video": {
+    "name": "Trim video",
+    "desc": "Pick the start and end"
+  },
+  "video-to-gif": {
+    "name": "Video to GIF",
+    "desc": "A short animated clip"
+  },
+  "convert-video": {
+    "name": "Convert video",
+    "desc": "MP4, MOV and WebM"
+  },
+  "mute-video": {
+    "name": "Mute video",
+    "desc": "Remove the sound"
+  },
+  "compress-audio": {
+    "name": "Compress audio",
+    "desc": "Smaller clips"
+  },
+  "speech-to-text": {
+    "name": "Speech to text",
+    "desc": "Understands Arabic dialects"
+  },
+  "arabic-numbers": {
+    "name": "Arabic ↔ Western numerals",
+    "desc": "١٢٣ ↔ 123"
+  },
+  "remove-tashkeel": {
+    "name": "Remove diacritics",
+    "desc": "Clean Arabic text"
+  },
+  "tafqit": {
+    "name": "Numbers to Arabic words",
+    "desc": "Amounts in words for invoices and cheques"
+  },
+  "hijri-converter": {
+    "name": "Hijri ↔ Gregorian",
+    "desc": "Accurate date conversion"
+  },
+  "text-diff": {
+    "name": "Compare texts",
+    "desc": "See the difference between two versions"
+  },
+  "case-converter": {
+    "name": "Case converter",
+    "desc": "UPPER, lower and Title"
+  },
+  "remove-duplicates": {
+    "name": "Remove duplicate lines",
+    "desc": "Clean up lists fast"
+  },
+  "lorem-arabic": {
+    "name": "Arabic placeholder text",
+    "desc": "Dummy text for designs"
+  },
+  "arabic-keyboard": {
+    "name": "Arabic keyboard",
+    "desc": "Type Arabic on any device"
+  },
+  "franco-to-arabic": {
+    "name": "Franco to Arabic",
+    "desc": "Turn “ezayak” into Arabic script"
+  },
+  "text-to-speech": {
+    "name": "Text to speech",
+    "desc": "Natural Arabic voice"
+  },
+  "spell-check": {
+    "name": "Arabic spell checker",
+    "desc": "Fix common mistakes"
+  },
+  "summarize": {
+    "name": "Summarize text",
+    "desc": "With AI"
+  },
+  "qr-reader": {
+    "name": "QR code reader",
+    "desc": "Read a code from an image"
+  },
+  "barcode": {
+    "name": "Barcode generator",
+    "desc": "EAN and Code128 for products"
+  },
+  "url-encode": {
+    "name": "URL encoder",
+    "desc": "Encode and decode"
+  },
+  "whatsapp-link": {
+    "name": "WhatsApp link",
+    "desc": "A link with a ready message"
+  },
+  "utm": {
+    "name": "UTM builder",
+    "desc": "Track your campaigns"
+  },
+  "meta-tags": {
+    "name": "Meta tag generator",
+    "desc": "Title, description and Google preview"
+  },
+  "uuid": {
+    "name": "UUID generator",
+    "desc": "Unique identifiers"
+  },
+  "hash": {
+    "name": "Hash generator",
+    "desc": "SHA-256 and SHA-1"
+  },
+  "color-converter": {
+    "name": "Color converter",
+    "desc": "HEX, RGB and HSL"
+  },
+  "code-beautify": {
+    "name": "Code beautifier",
+    "desc": "HTML, CSS and JS"
+  },
+  "minify": {
+    "name": "Minify CSS & JS",
+    "desc": "Lighter files for your site"
+  },
+  "regex": {
+    "name": "Regex tester",
+    "desc": "Try regular expressions"
+  },
+  "jwt": {
+    "name": "JWT decoder",
+    "desc": "Read what's inside a token"
+  },
+  "csv-json": {
+    "name": "CSV ↔ JSON",
+    "desc": "Convert data"
+  },
+  "age": {
+    "name": "Age calculator",
+    "desc": "Years, months and days"
+  },
+  "date-diff": {
+    "name": "Days between dates",
+    "desc": "Exact difference"
+  },
+  "percent": {
+    "name": "Percentage calculator",
+    "desc": "Every kind of percentage"
+  },
+  "discount": {
+    "name": "Discount calculator",
+    "desc": "Price after discount"
+  },
+  "vat": {
+    "name": "VAT calculator",
+    "desc": "Egypt 14% and Saudi Arabia 15%"
+  },
+  "loan": {
+    "name": "Loan calculator",
+    "desc": "Monthly payment and interest"
+  },
+  "bmi": {
+    "name": "BMI calculator",
+    "desc": "BMI and healthy weight"
+  },
+  "units": {
+    "name": "Unit converter",
+    "desc": "Length, weight, temperature and area"
+  },
+  "gpa": {
+    "name": "GPA calculator",
+    "desc": "Cumulative university GPA"
+  },
+  "timer": {
+    "name": "Timer & stopwatch",
+    "desc": "With a sound alert"
+  },
+  "zakat": {
+    "name": "Zakat calculator",
+    "desc": "On money and gold"
+  },
+  "currency": {
+    "name": "Currency converter",
+    "desc": "Daily updated rates"
+  }
+}

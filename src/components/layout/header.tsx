@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { House, LayoutGrid } from "lucide-react";
+import { formatNumber } from "@/i18n/format";
+import { CATEGORIES, CATEGORY_ICON, CATEGORY_STYLE, TOOLS } from "@/tools";
+import { ToolIcon } from "@/tools/icons";
+import { cn } from "@/lib/cn";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
@@ -62,6 +66,40 @@ export async function Header() {
                   {t.nav.allTools}
                 </Link>
               </li>
+            </ul>
+            <ul className="mt-4 grid grid-cols-2 gap-2">
+              {CATEGORIES.map((c, i) => (
+                <li
+                  key={c}
+                  className="drawer-item"
+                  style={{ animationDelay: `${60 + i * 25}ms` }}
+                >
+                  <Link
+                    href={`/${locale}/tools#${c}`}
+                    className="flex h-14 items-center gap-2 rounded-2xl border border-stone-200 bg-white px-3 active:bg-stone-50"
+                  >
+                    <span
+                      className={cn(
+                        "grid size-9 shrink-0 place-items-center rounded-xl",
+                        CATEGORY_STYLE[c].soft,
+                      )}
+                    >
+                      <ToolIcon name={CATEGORY_ICON[c]} className="size-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <b className="block text-[13px] leading-5">
+                        {t.categories[c]}
+                      </b>
+                      <span className="text-[11px] text-stone-500">
+                        {formatNumber(
+                          locale,
+                          TOOLS.filter((x) => x.category === c).length,
+                        )}
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             <p
               className="drawer-item mt-6 mb-2 text-sm font-bold text-stone-500"

@@ -1,0 +1,142 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ShieldCheck } from "lucide-react";
+import { formatNumber } from "@/i18n/format";
+import { getDictionary, getLocale } from "@/i18n/server";
+import { cn } from "@/lib/cn";
+import {
+  CATEGORY_STYLE,
+  TOOLS,
+  getTool,
+  relatedTools,
+  toolText,
+} from "@/tools";
+import { ToolIcon } from "@/tools/icons";
+import { ClockAnim } from "@/components/ui/animated-icons";
+import { ToolCard } from "@/components/tools/tool-card";
+import { NotifyForm } from "@/components/tools/notify-form";
+
+export async function generateStaticParams() {
+  return TOOLS.map((t) => ({ tool: t.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/[tool]">): Promise<Metadata> {
+  const { tool: id } = await params;
+  const tool = getTool(id);
+  if (!tool) return {};
+  const text = toolText(await getLocale(), id);
+  return { title: text.name, description: text.desc };
+}
+
+export default async function ToolPage({
+  params,
+}: PageProps<"/[locale]/[tool]">) {
+  const { tool: id } = await params;
+  const tool = getTool(id);
+  if (!tool) notFound();
+
+  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const text = toolText(locale, tool.id);
+  const style = CATEGORY_STYLE[tool.category];
+  const steps =
+    tool.category === "dev" ||
+    tool.category === "text" ||
+    tool.category === "calc"
+      ? t.tool.stepsText
+      : t.tool.stepsFile;
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 pt-6 pb-10">
+      <div className="flex items-center gap-4">
+        <span
+          className={cn(
+            "grid size-14 shrink-0 place-items-center rounded-2xl",
+            style.solid,
+          )}
+        >
+          <ToolIcon name={tool.icon} className="size-7" />
+        </span>
+        <div>
+          <h1 className="font-display text-3xl leading-tight font-black sm:text-4xl">
+            {text.name}
+          </h1>
+          <p className="mt-1 text-stone-600">{text.desc}</p>
+        </div>
+      </div>
+
+      {tool.status === "soon" ? (
+        <section className="mt-8 rounded-[2rem] border-[3px] border-dashed border-stone-300 bg-white p-8 text-center sm:p-12">
+          <span className="inline-block">
+            <ClockAnim />
+          </span>
+          <p className="mt-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-sm font-bold text-amber-600">
+              <span className="size-2 rounded-full bg-amber-400" />
+              {t.tool.soonBadge}
+            </span>
+          </p>
+          <h2 className="mt-4 font-display text-2xl font-bold">
+            {t.tool.soonTitle}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-stone-500">
+            {t.tool.soonBody}
+          </p>
+          <NotifyForm toolId={tool.id} labels={t.tool} />
+        </section>
+      ) : (
+        <section
+          id="tool"
+          className="mt-8 rounded-[2rem] border border-stone-200 bg-white p-8 text-center text-stone-500"
+        >
+          {t.tool.comingNext}
+        </section>
+      )}
+
+      <section className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="rounded-3xl border border-stone-200 bg-white p-6">
+          <h2 className="font-display text-xl font-black">{t.tool.howTitle}</h2>
+          <ol className="mt-4 space-y-3">
+            {steps.map((s, i) => (
+              <li key={s} className="flex items-center gap-3">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full bg-coral font-display font-bold text-white">
+                  {formatNumber(locale, i + 1)}
+                </span>
+                {s}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="rounded-3xl bg-ink p-6 text-white">
+          <h2 className="flex items-center gap-2 font-display text-xl font-black">
+            <ShieldCheck className="size-6 text-teal-400" aria-hidden="true" />
+            {tool.engine === "server"
+              ? t.tool.privacyServerTitle
+              : t.tool.privacyTitle}
+          </h2>
+          <p className="mt-3 leading-7 text-stone-300">
+            {tool.engine === "server"
+              ? t.tool.privacyServer
+              : t.tool.privacyBody}
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-2xl font-black">{t.tool.related}</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {relatedTools(tool).map((r) => (
+            <ToolCard
+              key={r.id}
+              tool={{ ...r, ...toolText(locale, r.id) }}
+              locale={locale}
+              soonLabel={t.tools.soon}
+              liveLabel={t.tools.liveNow}
+            />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

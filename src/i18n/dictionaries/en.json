@@ -63,5 +63,75 @@
     "warnMsg": "Some files were skipped",
     "infoMsg": "Files are processed on your device",
     "animations": "Animated icons"
+  },
+  "categories": {
+    "pdf": "PDF",
+    "image": "Images",
+    "convert": "Convert",
+    "media": "Video & audio",
+    "text": "Text",
+    "dev": "Developers",
+    "calc": "Calculators"
+  },
+  "tools": {
+    "title": "All tools",
+    "summary": "{live} tools work right now in your browser · {soon} on the way",
+    "searchPlaceholder": "Search tools: compress, video, date…",
+    "all": "All",
+    "count": "{n} tools",
+    "soon": "Soon",
+    "liveNow": "Works now",
+    "noResults": "No tool matches that",
+    "noResultsHint": "Try another word like “compress” or “convert”"
+  },
+  "tool": {
+    "howTitle": "How it works",
+    "stepsFile": [
+      "Choose your files or drop them here",
+      "Adjust the options and press Start",
+      "Download the result right away"
+    ],
+    "stepsText": [
+      "Type or paste your content",
+      "Adjust the options",
+      "Copy or download the result"
+    ],
+    "privacyTitle": "Your files never leave your device",
+    "privacyBody": "Processing happens inside your browser, so nothing is uploaded to our servers. It's faster, more private and free without limits.",
+    "privacyServer": "This tool runs on our servers. Files are encrypted and deleted automatically after one hour.",
+    "related": "Related tools",
+    "soonBadge": "In development",
+    "soonTitle": "This tool is on the way",
+    "soonBody": "We're building it now. Leave your email and we'll tell you when it launches.",
+    "emailPlaceholder": "Your email",
+    "notify": "Notify me",
+    "notifyDone": "You're on the list",
+    "notifyDoneMsg": "We'll email you when it launches",
+    "comingNext": "The working tool is being moved over from the prototype.",
+    "privacyServerTitle": "Encrypted and deleted after an hour"
+  },
+  "homeSections": {
+    "chooseFile": "Choose files",
+    "dropHint": "PDF, images, Word, video — up to 100 MB free",
+    "privacyLine": "Files are processed on your device",
+    "popular": "Most popular",
+    "seeAll": "All {n} tools",
+    "byCategory": "Every tool, organized",
+    "stepsTitle": "Three simple steps",
+    "steps": [
+      ["Choose your file", "From your phone, computer or a link"],
+      ["Pick what to do", "We suggest the right tool automatically"],
+      ["Download the result", "Or share it straight to WhatsApp"]
+    ],
+    "trustTitle": "Built for privacy",
+    "trustBody": "Most tools run entirely inside your browser. Your files are never uploaded, stored or read by anyone.",
+    "trustLive": "tools work now",
+    "trustUpload": "uploads for browser tools",
+    "trustSignup": "sign-up needed"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The link may be broken or the page may have moved.",
+    "cta": "Browse all tools"
   }
 }
