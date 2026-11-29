@@ -477,6 +477,113 @@
       "done": "Time's up",
       "doneMsg": "Your timer has finished",
       "soundNote": "A sound plays when the time is up. Keep this tab open."
+    },
+    "text": {
+      "input": "Your text",
+      "output": "Result"
+    },
+    "arabicNumbers": {
+      "toWestern": "To 123",
+      "toArabic": "To ١٢٣"
+    },
+    "removeTashkeel": {
+      "tatweel": "Remove tatweel (ـــ)",
+      "alef": "Normalize alef (أ إ آ → ا) and final ى",
+      "removed": "{n} marks removed"
+    },
+    "tafqit": {
+      "amount": "Amount",
+      "currency": "Currency",
+      "only": "Wrap in “فقط … لا غير”",
+      "arabic": "In Arabic",
+      "english": "In English",
+      "empty": "Type an amount",
+      "currencies": {
+        "EGP": "Egyptian pound",
+        "SAR": "Saudi riyal",
+        "AED": "UAE dirham",
+        "KWD": "Kuwaiti dinar",
+        "USD": "US dollar",
+        "EUR": "Euro",
+        "none": "No currency"
+      }
+    },
+    "hijriConverter": {
+      "g2h": "Gregorian → Hijri",
+      "h2g": "Hijri → Gregorian",
+      "gregorian": "Gregorian date",
+      "hijri": "Hijri date",
+      "day": "Day",
+      "month": "Month",
+      "year": "Year",
+      "weekday": "Day of the week",
+      "numeric": "In numbers",
+      "invalid": "This day doesn't exist in that Hijri month, or the year is outside 1300–1600",
+      "empty": "Pick a date",
+      "note": "Uses the Umm al-Qura calendar. Dates set by moon sighting can differ by a day.",
+      "months": [
+        "Muharram",
+        "Safar",
+        "Rabi al-Awwal",
+        "Rabi al-Thani",
+        "Jumada al-Ula",
+        "Jumada al-Akhirah",
+        "Rajab",
+        "Sha'ban",
+        "Ramadan",
+        "Shawwal",
+        "Dhu al-Qa'dah",
+        "Dhu al-Hijjah"
+      ]
+    },
+    "textDiff": {
+      "original": "Original text",
+      "changed": "Changed text",
+      "words": "Words",
+      "lines": "Lines",
+      "chars": "Characters",
+      "added": "+{n} added",
+      "removed": "−{n} removed",
+      "same": "The two texts are identical"
+    },
+    "caseConverter": {
+      "kind": "Convert to",
+      "cases": {
+        "upper": "UPPER CASE",
+        "lower": "lower case",
+        "title": "Title Case",
+        "sentence": "Sentence case",
+        "camel": "camelCase",
+        "snake": "snake_case",
+        "kebab": "kebab-case"
+      }
+    },
+    "removeDuplicates": {
+      "ignoreCase": "Ignore upper/lower case",
+      "trim": "Ignore spaces at the edges",
+      "dropEmpty": "Remove empty lines",
+      "sort": "Order",
+      "keep": "Keep original order",
+      "asc": "A → Z",
+      "desc": "Z → A",
+      "result": "{n} lines removed"
+    },
+    "loremArabic": {
+      "kind": "Generate",
+      "paragraphs": "Paragraphs",
+      "sentences": "Sentences",
+      "words": "Words",
+      "count": "How many",
+      "regenerate": "New text"
+    },
+    "arabicKeyboard": {
+      "area": "Arabic text",
+      "placeholder": "Tap the keys below or type with your keyboard…",
+      "mapKeys": "Type Arabic with my physical keyboard (standard Arabic layout)",
+      "enter": "New line",
+      "space": "Space",
+      "backspace": "Delete",
+      "tip": "With the switch on, the keys on your English keyboard type the Arabic letter printed on the same key."
     }
   }
 }

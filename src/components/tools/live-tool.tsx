@@ -10,6 +10,7 @@ const img = () => import("@/tools/live/image-tools");
 const pdf = () => import("@/tools/live/pdf-tools");
 const txt = () => import("@/tools/live/text-tools");
 const calc = () => import("@/tools/live/calc-tools");
+const arb = () => import("@/tools/live/arabic-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -36,6 +37,15 @@ const COMPONENTS: Record<string, ComponentType> = {
   units: dynamic(() => calc().then((m) => m.UnitConverter)),
   gpa: dynamic(() => calc().then((m) => m.GpaCalc)),
   timer: dynamic(() => calc().then((m) => m.TimerTool)),
+  "arabic-numbers": dynamic(() => arb().then((m) => m.ArabicNumbers)),
+  "remove-tashkeel": dynamic(() => arb().then((m) => m.RemoveTashkeel)),
+  tafqit: dynamic(() => arb().then((m) => m.Tafqit)),
+  "hijri-converter": dynamic(() => arb().then((m) => m.HijriConverter)),
+  "text-diff": dynamic(() => arb().then((m) => m.TextDiff)),
+  "case-converter": dynamic(() => arb().then((m) => m.CaseConverter)),
+  "remove-duplicates": dynamic(() => arb().then((m) => m.RemoveDuplicates)),
+  "lorem-arabic": dynamic(() => arb().then((m) => m.LoremArabic)),
+  "arabic-keyboard": dynamic(() => arb().then((m) => m.ArabicKeyboard)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

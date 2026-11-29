@@ -16,6 +16,7 @@
     "db:status": "dbmate status"
   },
   "dependencies": {
+    "diff": "^9.0.0",
     "drizzle-orm": "^0.45.4",
     "ioredis": "^5.11.1",
     "lucide-react": "^1.84.0",

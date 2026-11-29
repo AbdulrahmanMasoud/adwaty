@@ -4,7 +4,7 @@ import {
   useId,
   type InputHTMLAttributes,
   type ReactNode,
-  type TextareaHTMLAttributes,
+  type ComponentProps,
 } from "react";
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -45,7 +45,7 @@ export function TextField({ label, id, className, ...props }: TextFieldProps) {
   );
 }
 
-type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+type TextAreaProps = ComponentProps<"textarea"> & {
   label?: ReactNode;
 };
 
