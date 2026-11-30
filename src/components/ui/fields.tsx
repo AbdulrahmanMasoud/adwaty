@@ -136,6 +136,7 @@ export function RangeField({
   max = 100,
   step = 1,
   unit = "%",
+  display,
 }: {
   label: ReactNode;
   value: number;
@@ -144,6 +145,8 @@ export function RangeField({
   max?: number;
   step?: number;
   unit?: string;
+  /** chip text instead of value + unit, e.g. a formatted time */
+  display?: string;
 }) {
   const id = useId();
   const p = ((value - min) / (max - min)) * 100;
@@ -152,7 +155,9 @@ export function RangeField({
       <FieldLabel
         htmlFor={id}
         aside={
-          <output htmlFor={id} className="val-chip">{`${value}${unit}`}</output>
+          <output htmlFor={id} className="val-chip">
+            {display ?? `${value}${unit}`}
+          </output>
         }
       >
         {label}

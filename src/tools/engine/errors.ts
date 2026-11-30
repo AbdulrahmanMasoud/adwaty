@@ -32,6 +32,10 @@ export type ToolErrorCode =
   | "serverDown"
   | "unreadable"
   | "fileTooBig"
+  | "noWebCodecs"
+  | "unsupportedVideo"
+  | "sizeTooSmall"
+  | "noAudioTrack"
   | "unknown";
 
 export class ToolError extends Error {

@@ -233,7 +233,11 @@
       "serverTimeout": "This took longer than allowed. Try a smaller or clearer image.",
       "serverDown": "We couldn't reach the server. Try again in a moment.",
       "unreadable": "We couldn't open this file. It may be damaged, password-protected, or not really that format.",
-      "fileTooBig": "The file is bigger than the limit."
+      "fileTooBig": "The file is bigger than the limit.",
+      "noWebCodecs": "Your browser can't process video. Try the latest Chrome, Edge or Safari.",
+      "unsupportedVideo": "We couldn't read the video {name}. Its format or codec may not be supported by your browser.",
+      "sizeTooSmall": "That size is too small for this video's length. Pick a bigger size or trim the video first.",
+      "noAudioTrack": "This video has no sound."
     },
     "compress": {
       "quality": "Quality",
@@ -2195,6 +2199,39 @@
     "officeToPdf": {
       "formats": "Accepted: {list}. Up to 25 MB.",
       "hint": "Converted with LibreOffice on our server. Most files come out like the original, but custom fonts we don't have are swapped for the closest match, so check the PDF before you send it."
+    },
+    "video": {
+      "info": "Length {d} · {w}×{h}",
+      "noAudio": "no sound",
+      "resolution": "Resolution",
+      "original": "Original",
+      "target": "Target size",
+      "targetAuto": "Automatic (medium quality)",
+      "target16": "About 16 MB",
+      "target25": "25 MB (email)",
+      "targetCustom": "Custom size",
+      "sizeMb": "Size",
+      "start": "Start",
+      "end": "End",
+      "startHere": "Start here",
+      "endHere": "End here",
+      "length": "Clip length: {d}",
+      "gifLength": "GIF length",
+      "seconds": "{n} s",
+      "width": "Width",
+      "fps": "Smoothness",
+      "fpsN": "{n} fps",
+      "format": "Format",
+      "quality": "Quality",
+      "qHigh": "High",
+      "qMedium": "Medium",
+      "qLow": "Low",
+      "bitrate": "Audio quality",
+      "hintLocal": "The video is processed entirely on your device and never uploaded. Speed depends on your device; a minute of video usually takes seconds.",
+      "gifHint": "GIFs grow fast: keep it short and narrow if you'll send it in a chat.",
+      "convertHint": "MP4 plays almost everywhere. WebM is smaller and suits websites. All on your device, no upload.",
+      "muteHint": "We drop the sound without re-encoding the picture, so quality stays the same and it's quick.",
+      "mp3Hint": "192 kbps is plenty for most uses. The audio is extracted on your device, no upload."
     }
   }
 }

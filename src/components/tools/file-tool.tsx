@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   Music,
   Sheet,
+  Film,
   Plus,
   X,
 } from "lucide-react";
@@ -42,7 +43,9 @@ type Props = {
   multiple: boolean;
   orderable?: boolean;
   min?: number;
-  kind: "image" | "pdf" | "audio" | "data";
+  kind: "image" | "pdf" | "audio" | "data" | "video";
+  /** 0–1 while running, for long jobs; omit for the indeterminate bar */
+  progress?: number | null;
   options?: ReactNode;
   /** shown under the file list once there are files, e.g. a page preview */
   preview?: ReactNode;
@@ -63,6 +66,8 @@ function Thumb({ blob, kind }: { blob: Blob; kind: Props["kind"] }) {
   }
   if (blob.type.startsWith("audio/") || kind === "audio")
     return <Music className="size-5" />;
+  if (blob.type.startsWith("video/") || kind === "video")
+    return <Film className="size-5" />;
   if (blob.type === "application/zip")
     return <FileArchive className="size-5" />;
   if (kind === "data") return <Sheet className="size-5" />;
@@ -84,6 +89,7 @@ export function FileTool({
   preview,
   onFilesChange,
   run,
+  progress,
 }: Props) {
   const { t, locale } = useTool();
   const toast = useToast();
@@ -100,6 +106,7 @@ export function FileTool({
     image: "bg-teal-50 text-teal-600",
     audio: "bg-violet-50 text-violet-600",
     data: "bg-emerald-50 text-emerald-700",
+    video: "bg-sky-50 text-sky-600",
   }[kind];
 
   const update = (next: File[]) => {
@@ -298,9 +305,30 @@ export function FileTool({
                 <p className="text-sm text-stone-500">
                   {t.common.processingSub}
                 </p>
-                <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-stone-100">
-                  <div className="shimmer absolute inset-y-0 w-1/3 rounded-full bg-coral" />
-                </div>
+                {progress != null ? (
+                  <div className="mt-3 flex items-center gap-3">
+                    <div
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={Math.round(progress * 100)}
+                      className="relative h-2 flex-1 overflow-hidden rounded-full bg-stone-100"
+                    >
+                      <div
+                        className="absolute inset-y-0 start-0 rounded-full bg-coral transition-[width]"
+                        style={{ width: `${Math.round(progress * 100)}%` }}
+                      />
+                    </div>
+                    <span className="w-12 text-end text-sm font-bold tabular-nums">
+                      {n(Math.round(progress * 100))}
+                      {locale === "ar" ? "٪" : "%"}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-stone-100">
+                    <div className="shimmer absolute inset-y-0 w-1/3 rounded-full bg-coral" />
+                  </div>
+                )}
               </div>
             </div>
           )}

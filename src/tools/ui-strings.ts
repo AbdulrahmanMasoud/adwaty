@@ -27,6 +27,12 @@ const SHARED: Record<string, (keyof ToolUi)[]> = {
   "word-to-pdf": ["officeToPdf"],
   "excel-to-pdf": ["officeToPdf"],
   "ppt-to-pdf": ["officeToPdf"],
+  "compress-video": ["video"],
+  "trim-video": ["video"],
+  "video-to-gif": ["video"],
+  "convert-video": ["video"],
+  "mute-video": ["video"],
+  "video-to-mp3": ["video"],
 };
 
 const camel = (id: string) =>
