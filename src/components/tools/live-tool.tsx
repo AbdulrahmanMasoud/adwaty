@@ -26,6 +26,7 @@ const dev2 = () => import("@/tools/live/dev-more-tools");
 const daily = () => import("@/tools/live/daily-tools");
 const txt2 = () => import("@/tools/live/text-more-tools");
 const aud2 = () => import("@/tools/live/audio-more-tools");
+const idp = () => import("@/tools/live/id-pay-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -161,6 +162,12 @@ const COMPONENTS: Record<string, ComponentType> = {
   "audio-volume": dynamic(() => aud2().then((m) => m.AudioVolume)),
   "audio-speed": dynamic(() => aud2().then((m) => m.AudioSpeed)),
   "webcam-recorder": dynamic(() => aud2().then((m) => m.WebcamRecorder)),
+  "cpf-cnpj": dynamic(() => idp().then((m) => m.CpfCnpj)),
+  "curp-validator": dynamic(() => idp().then((m) => m.CurpValidator)),
+  "dni-nie": dynamic(() => idp().then((m) => m.DniNie)),
+  "pix-qr": dynamic(() => idp().then((m) => m.PixQr)),
+  "upi-qr": dynamic(() => idp().then((m) => m.UpiQr)),
+  "my-ip": dynamic(() => idp().then((m) => m.MyIp)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

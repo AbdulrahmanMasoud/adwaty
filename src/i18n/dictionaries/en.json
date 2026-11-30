@@ -1761,6 +1761,109 @@
       "empty": "Preview and recordings show here",
       "download": "Download",
       "hint": "Recording happens on your device and isn't uploaded. The saved video isn't mirrored even if the preview is."
+    },
+    "idCheck": {
+      "valid": "Valid number",
+      "validMsg": "The check digits are right. That doesn't prove the number was issued; only the issuing authority can confirm that.",
+      "invalid": "Not a valid number",
+      "reasons": {
+        "length": "Wrong number of characters",
+        "format": "Doesn't match the known format",
+        "repeated": "A fully repeated number is never issued",
+        "digits": "The check digits are wrong; they should be {x}",
+        "state": "Unknown state code",
+        "date": "The birth date inside it doesn't exist"
+      },
+      "generate": "Test numbers",
+      "make5": "Generate 5",
+      "testOnly": "Random numbers that pass validation, for developers testing forms only. Never use one in place of a real number."
+    },
+    "cpfCnpj": {
+      "cpf": "CPF number",
+      "cnpj": "CNPJ number",
+      "formatted": "Formatted",
+      "region": "Issuing region",
+      "branch": "Branch number",
+      "head": "head office",
+      "alpha": "Alphanumeric CNPJ (new format)",
+      "alphaNote": "This is an alphanumeric CNPJ, the format introduced in July 2026. Check digits work the same way, with each letter counted as a number.",
+      "cpfHint": "CPF is Brazil's individual taxpayer number: 11 digits, the last two are check digits.",
+      "cnpjHint": "Accepts both the old numeric format and the alphanumeric one introduced in July 2026."
+    },
+    "curpValidator": {
+      "birth": "Date of birth",
+      "sex": "Sex",
+      "sexes": {
+        "H": "Male",
+        "M": "Female",
+        "X": "Not specified"
+      },
+      "state": "State",
+      "hint": "We check the CURP's structure and its last check digit, and read the birth date and state from it. To confirm it's registered or print the official copy, use the government site:"
+    },
+    "dniNie": {
+      "number": "DNI or NIE number",
+      "letterFor": "The right letter for this number:",
+      "kind": "Type",
+      "dni": "DNI for citizens",
+      "nie": "NIE for foreigners",
+      "makeNie": "NIE numbers instead of DNI",
+      "hint": "Type the number without its letter to work it out, or with it to check it."
+    },
+    "payQr": {
+      "empty": "Fill in the details to see the code",
+      "alt": "Payment QR code",
+      "download": "Download image",
+      "copyCode": "Copy code"
+    },
+    "pixQr": {
+      "make": "Create a code",
+      "check": "Check a code",
+      "keyType": "Pix key type",
+      "kinds": {
+        "cpf": "CPF",
+        "cnpj": "CNPJ",
+        "phone": "Phone",
+        "email": "Email",
+        "random": "Random key"
+      },
+      "key": "Key",
+      "badKey": "This key doesn't match the type you picked",
+      "name": "Receiver name",
+      "city": "City",
+      "amount": "Amount (leave empty for any)",
+      "message": "Message (optional)",
+      "hint": "A static code that never expires; money goes straight to the key owner. Print it for your counter.",
+      "paste": "Paste a copia e cola code",
+      "pasteHint": "Paste a code you received to see who it pays and how much before you pay.",
+      "notPix": "This isn't a Pix code",
+      "intact": "The code is intact",
+      "broken": "The code is damaged",
+      "brokenMsg": "The checksum doesn't match, so the code was changed or copied incompletely. Don't pay with it.",
+      "receiver": "Receiver",
+      "open": "Open (payer types it)",
+      "dynamic": "Dynamic code from",
+      "trust": "An intact code hasn't been altered; it doesn't prove the receiver is who they claim. Check the name in your bank app before confirming."
+    },
+    "upiQr": {
+      "vpa": "UPI ID",
+      "badVpa": "It should look like name@bank",
+      "name": "Receiver name",
+      "amount": "Amount (optional)",
+      "note": "Note (optional)",
+      "link": "Link",
+      "hint": "Any UPI app, like Google Pay, PhonePe or Paytm, can scan it. Money goes straight to that UPI ID."
+    },
+    "myIp": {
+      "your": "Your IP address",
+      "refresh": "Refresh",
+      "failed": "We couldn't get your address right now",
+      "device": "Your device",
+      "timezone": "Time zone",
+      "language": "Browser language",
+      "screen": "Screen size",
+      "agent": "User agent",
+      "hint": "This is the address websites see. With a VPN you'll see the VPN's address. We don't store it."
     }
   }
 }

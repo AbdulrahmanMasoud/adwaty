@@ -654,5 +654,29 @@
   "deposit-calc": {
     "name": "Deposit & CD returns",
     "desc": "Monthly interest and total earned"
+  },
+  "cpf-cnpj": {
+    "name": "CPF & CNPJ validator",
+    "desc": "Brazilian numbers, including the new alphanumeric CNPJ"
+  },
+  "curp-validator": {
+    "name": "CURP validator",
+    "desc": "Mexican ID with birth date and state"
+  },
+  "dni-nie": {
+    "name": "DNI & NIE letter",
+    "desc": "Check a Spanish ID or work out its letter"
+  },
+  "my-ip": {
+    "name": "What's my IP",
+    "desc": "Your IP address, country and device"
+  },
+  "pix-qr": {
+    "name": "Pix QR code",
+    "desc": "Static Pix code with or without an amount, plus a code checker"
+  },
+  "upi-qr": {
+    "name": "UPI QR code",
+    "desc": "A payment QR for any UPI app in India"
   }
 }
