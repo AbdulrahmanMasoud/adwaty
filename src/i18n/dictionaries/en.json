@@ -2077,6 +2077,44 @@
       "cess": "Health & education cess (4%)",
       "surcharge": "Income above ₹50 lakh also pays a surcharge, which isn't included here.",
       "note": "New tax regime, FY 2026-27, with the ₹75,000 standard deduction. Taxable income up to ₹12 lakh pays no tax thanks to the 87A rebate. Doesn't include PF or professional tax."
+    },
+    "saudiSalary": {
+      "basic": "Basic salary (SAR)",
+      "housing": "Housing allowance",
+      "other": "Other allowances",
+      "kind": "GOSI category",
+      "kinds": {
+        "new": "Saudi, first registered on or after 3 July 2024",
+        "legacy": "Saudi, registered before 3 July 2024",
+        "expat": "Non-Saudi"
+      },
+      "net": "Net salary",
+      "gosi": "GOSI (your share)",
+      "rates": "Pension {p} + SANED {s}",
+      "wage": "Contribution wage",
+      "gross": "Gross salary",
+      "note": "Contributions use basic + housing, capped at SAR 45,000. For new registrants the pension rate rises 0.5% every 1 July until 11% in 2028; the tool uses today's rate. Non-Saudis pay nothing from salary. There's no income tax on salaries in Saudi Arabia."
+    },
+    "brazilSalary": {
+      "gross": "Gross salary (R$)",
+      "deps": "Dependants",
+      "net": "Take-home",
+      "inss": "INSS",
+      "irrf": "Income tax (IRRF)",
+      "reduced": "after a {x} reduction (Law 15.270)",
+      "base": "Tax base",
+      "simple": "using the simplified discount",
+      "legal": "after INSS and dependants",
+      "note": "INSS uses the 2026 progressive bands, capped at R$ 8,475.55. From January 2026 income up to R$ 5,000 pays no IRRF, with a sliding reduction up to R$ 7,350. The tool picks whichever is cheaper: the simplified discount or legal deductions."
+    },
+    "mexicoSalary": {
+      "gross": "Gross monthly salary (MXN)",
+      "net": "Take-home per month",
+      "isr": "ISR after subsidy",
+      "subsidy": "after a {x} employment subsidy",
+      "imss": "IMSS (your share)",
+      "isrGross": "ISR before subsidy",
+      "note": "Uses the 2026 Article 96 table and the employment subsidy (15.02% of the UMA) for monthly income up to 11,492.66. IMSS uses the salary as an approximate contribution base. For a regular month from February."
     }
   }
 }

@@ -103,3 +103,105 @@ export function indiaSalary(gross: number) {
     surchargeMissing: taxable > IN.surchargeFrom,
   };
 }
+
+/* ---------- Saudi Arabia (GOSI) ---------- */
+
+const SA = RULES["sa-gosi"].data;
+
+/** Employee's GOSI share. Saudi Arabia has no salary income tax. */
+export function saudiSalary(
+  basic: number,
+  housing: number,
+  other: number,
+  kind: "legacy" | "new" | "expat",
+  today: string,
+) {
+  const wage = Math.min(SA.maxWage, basic + housing);
+  const pension =
+    kind === "expat"
+      ? SA.expatEmployee
+      : kind === "legacy"
+        ? SA.legacyPension
+        : SA.newPensionSchedule.reduce(
+            (r, s) => (today >= s.from ? s.rate : r),
+            SA.newPensionSchedule[0].rate,
+          );
+  const saned = kind === "expat" ? 0 : SA.saned;
+  const gosi = wage * (pension + saned);
+  const gross = basic + housing + other;
+  return { wage, pension, saned, gosi, gross, net: gross - gosi };
+}
+
+/* ---------- Brazil (CLT) ---------- */
+
+const BR = RULES["br-salary"].data;
+
+export function brazilInss(gross: number) {
+  let lower = 0;
+  let total = 0;
+  for (const [upper, rate] of BR.inss as [number, number][]) {
+    if (gross <= lower) break;
+    total += (Math.min(gross, upper) - lower) * rate;
+    lower = upper;
+  }
+  return total;
+}
+
+const irrfTable = (base: number) => {
+  const row =
+    BR.irrf.find((r) => r.upTo === null || base <= r.upTo) ??
+    BR.irrf[BR.irrf.length - 1];
+  return Math.max(0, base * row.rate - row.deduct);
+};
+
+export function brazilSalary(gross: number, dependents: number) {
+  const inss = brazilInss(gross);
+  // the payer uses whichever gives less tax: legal deductions or the flat discount
+  const legal = Math.max(0, gross - inss - dependents * BR.dependent);
+  const simple = Math.max(0, gross - BR.simplified);
+  const useSimple = irrfTable(simple) < irrfTable(legal);
+  const base = useSimple ? simple : legal;
+  const table = irrfTable(base);
+  const rd = BR.reduction;
+  const reduction =
+    gross <= rd.exemptUpTo
+      ? table
+      : gross <= rd.phaseOutUpTo
+        ? Math.min(table, Math.max(0, rd.a - rd.b * gross))
+        : 0;
+  const irrf = table - reduction;
+  return {
+    inss,
+    base,
+    useSimple,
+    table,
+    reduction,
+    irrf,
+    net: gross - inss - irrf,
+  };
+}
+
+/* ---------- Mexico ---------- */
+
+const MX = RULES["mx-salary"].data;
+
+export function mexicoSalary(gross: number) {
+  const row =
+    [...MX.isr].reverse().find(([lower]) => gross >= lower) ?? MX.isr[0];
+  const isr = row[1] + (gross - row[0]) * row[2];
+  const subsidy =
+    gross <= MX.subsidy.incomeLimit ? MX.umaMonthly * MX.subsidy.umaShare : 0;
+  const isrNet = Math.max(0, isr - subsidy);
+  // SBC approximated by the monthly salary, capped at 25 UMA a day
+  const im = MX.imss;
+  const sbc = Math.min(gross, im.sbcCapUma * MX.umaDaily * MX.monthDays);
+  const excess = Math.max(
+    0,
+    sbc - im.excessOverUma * MX.umaDaily * MX.monthDays,
+  );
+  const r = im.rates;
+  const imss =
+    excess * im.excessRate +
+    sbc * (r.cashBenefits + r.pensionersMedical + r.disabilityLife + r.oldAge);
+  return { isr, subsidy, isrNet, imss, net: gross - isrNet - imss };
+}

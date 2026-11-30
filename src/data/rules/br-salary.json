@@ -1,0 +1,79 @@
+{
+  "id": "br-salary",
+  "tools": ["brazil-salary"],
+  "country": "BR",
+  "title": {
+    "ar": "INSS وIRRF في البرازيل",
+    "en": "Brazil INSS and IRRF"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "effectiveFrom": "2026-01-01",
+  "sources": [
+    {
+      "title": "Agência Gov — Nova tabela do IR 2026 (Receita Federal)",
+      "url": "https://agenciagov.ebc.com.br/noticias/202601/nova-tabela-do-ir-veja-faixas-e-aliquotas-e-saiba-mais-sobre-medida-que-isenta-o-pagamento-para-quem-ganha-ate-r-5-mil"
+    },
+    {
+      "title": "gov.br SIPEC — Lei 15.270/2025: cálculo do IRRF com redução (exemplos)",
+      "url": "https://www.gov.br/servidor/pt-br/canais_atendimento/central-sipec/comunicas-1/dezembro/comunicado-566295-adequacao-sistemica-lei-15-270-de-26-de-novembro-de-2025.pdf"
+    },
+    {
+      "title": "Portal Tributário — dedução por dependente R$ 189,59 e desconto simplificado",
+      "url": "https://www.portaltributario.com.br/guia/tabelairf.html"
+    },
+    {
+      "title": "Debit — Tabela INSS 2026 (Portaria Interministerial MPS/MF 13/2026), teto R$ 8.475,55",
+      "url": "https://www.debit.com.br/blog/tabela-inss-2026-teto-aliquotas"
+    },
+    {
+      "title": "Planilha de Fluxo — faixas INSS 2026",
+      "url": "https://www.planilhadefluxo.com.br/tabela-inss-2026"
+    }
+  ],
+  "notes": "INSS bands follow the minimum wage each January (portaria interministerial). IRRF reduction uses gross taxable income, per the gov.br examples.",
+  "data": {
+    "currency": "BRL",
+    "inss": [
+      [1621.0, 0.075],
+      [2902.84, 0.09],
+      [4354.27, 0.12],
+      [8475.55, 0.14]
+    ],
+    "irrf": [
+      {
+        "upTo": 2428.8,
+        "rate": 0,
+        "deduct": 0
+      },
+      {
+        "upTo": 2826.65,
+        "rate": 0.075,
+        "deduct": 182.16
+      },
+      {
+        "upTo": 3751.05,
+        "rate": 0.15,
+        "deduct": 394.16
+      },
+      {
+        "upTo": 4664.68,
+        "rate": 0.225,
+        "deduct": 675.49
+      },
+      {
+        "upTo": null,
+        "rate": 0.275,
+        "deduct": 908.73
+      }
+    ],
+    "dependent": 189.59,
+    "simplified": 607.2,
+    "reduction": {
+      "exemptUpTo": 5000,
+      "phaseOutUpTo": 7350,
+      "a": 978.62,
+      "b": 0.133145
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "mx-salary",
+  "tools": ["mexico-salary"],
+  "country": "MX",
+  "title": {
+    "ar": "ISR والـ IMSS على المرتبات في المكسيك",
+    "en": "Mexico payroll ISR and IMSS"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "effectiveFrom": "2026-02-01",
+  "sources": [
+    {
+      "title": "SAT — Anexo 8 RMF 2026 (DOF 28/12/2025), tarifa mensual art. 96",
+      "url": "https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/anexos/Anexo-8-RMF-2026_DOF-28122025.pdf"
+    },
+    {
+      "title": "DOF — Decreto subsidio para el empleo 2026 (límite $11,492.66)",
+      "url": "https://sidof.segob.gob.mx/notas/docFuente/5777649"
+    },
+    {
+      "title": "IDC — Subsidio 2026: 15.02% de la UMA mensual",
+      "url": "https://idconline.mx/fiscal-contable/2026/01/02/actualizacion-del-subsidio-al-empleo-para-2026"
+    },
+    {
+      "title": "INEGI — UMA 2026: $117.31 diario, $3,566.22 mensual",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/uma/uma2026.docx"
+    },
+    {
+      "title": "Praxium — cuotas obrero IMSS 2026 (LSS arts. 25, 106, 107, 147, 168)",
+      "url": "https://praxiumconsultores.com/blog/cuotas-imss-obrero-patronales-2026"
+    }
+  ],
+  "notes": "January uses 15.59% of the 2025 UMA for the subsidy; this models February onward. SBC is approximated by the monthly salary (no integration factor).",
+  "data": {
+    "currency": "MXN",
+    "umaDaily": 117.31,
+    "umaMonthly": 3566.22,
+    "monthDays": 30.4,
+    "isr": [
+      [0.01, 0, 0.0192],
+      [844.6, 16.22, 0.064],
+      [7168.52, 420.95, 0.1088],
+      [12598.03, 1011.68, 0.16],
+      [14644.65, 1339.14, 0.1792],
+      [17533.65, 1856.84, 0.2136],
+      [35362.84, 5665.16, 0.2352],
+      [55736.69, 10457.09, 0.3],
+      [106410.51, 25659.23, 0.32],
+      [141880.67, 37009.69, 0.34],
+      [425642.0, 133488.54, 0.35]
+    ],
+    "subsidy": {
+      "umaShare": 0.1502,
+      "incomeLimit": 11492.66
+    },
+    "imss": {
+      "sbcCapUma": 25,
+      "excessOverUma": 3,
+      "excessRate": 0.004,
+      "rates": {
+        "cashBenefits": 0.0025,
+        "pensionersMedical": 0.00375,
+        "disabilityLife": 0.00625,
+        "oldAge": 0.01125
+      }
+    }
+  }
+}

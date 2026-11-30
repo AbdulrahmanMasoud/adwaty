@@ -710,5 +710,17 @@
   "india-salary": {
     "name": "India income tax calculator",
     "desc": "New regime, FY 2026-27"
+  },
+  "saudi-salary": {
+    "name": "Saudi net salary calculator",
+    "desc": "GOSI deductions under the old and new systems"
+  },
+  "brazil-salary": {
+    "name": "Brazil net salary calculator",
+    "desc": "2026 INSS and IRRF with the R$ 5,000 exemption"
+  },
+  "mexico-salary": {
+    "name": "Mexico net salary calculator",
+    "desc": "2026 ISR, employment subsidy and IMSS"
   }
 }

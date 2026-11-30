@@ -1567,4 +1567,28 @@ export const TOOLS: readonly ToolDef[] = [
     engine: "browser",
     effort: "m",
   },
+  {
+    id: "saudi-salary",
+    category: "calc",
+    icon: "Wallet",
+    status: "live",
+    engine: "browser",
+    effort: "m",
+  },
+  {
+    id: "brazil-salary",
+    category: "calc",
+    icon: "Wallet",
+    status: "live",
+    engine: "browser",
+    effort: "m",
+  },
+  {
+    id: "mexico-salary",
+    category: "calc",
+    icon: "Wallet",
+    status: "live",
+    engine: "browser",
+    effort: "m",
+  },
 ];

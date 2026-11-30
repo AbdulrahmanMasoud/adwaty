@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Segmented } from "@/components/ui/choice";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { Choice, Segmented } from "@/components/ui/choice";
 import { Toggle } from "@/components/ui/fields";
 import { useTool } from "@/components/tools/tool-context";
 import { fill, formatDecimal } from "@/i18n/format";
@@ -9,7 +9,10 @@ import type { Locale } from "@/i18n/locales";
 import {
   egyptSalary,
   EG_SI,
+  brazilSalary,
   indiaSalary,
+  mexicoSalary,
+  saudiSalary,
   ukSalary,
 } from "@/tools/engine/salary";
 import { isNum, Layout, Stats } from "./calc-shared";
@@ -17,7 +20,9 @@ import { Empty, Num } from "./shared";
 
 const money = (l: Locale, x: number) => formatDecimal(l, x, 2);
 const pct = (l: Locale, x: number) =>
-  `${formatDecimal(l, x * 100, 1)}${l === "ar" ? "٪" : "%"}`;
+  `${formatDecimal(l, x * 100, 2)}${l === "ar" ? "٪" : "%"}`;
+
+const noop = () => () => {};
 
 function Note({ children }: { children: ReactNode }) {
   return <p className="text-sm text-stone-500">{children}</p>;
@@ -225,6 +230,175 @@ export function IndiaSalary() {
       inputs={
         <>
           <PayInputs pay={pay} label={c.gross} />
+          <Note>{c.note}</Note>
+        </>
+      }
+      results={results}
+    />
+  );
+}
+
+/* ================= Saudi Arabia ================= */
+
+export function SaudiSalary() {
+  const { t, locale } = useTool();
+  const c = t.saudiSalary;
+  const [basic, setBasic] = useState<number | "">(10000);
+  const [housing, setHousing] = useState<number | "">(2500);
+  const [other, setOther] = useState<number | "">(1000);
+  const [kind, setKind] = useState<"legacy" | "new" | "expat">("new");
+  const today = useSyncExternalStore(
+    noop,
+    () => new Date().toISOString().slice(0, 10),
+    () => "",
+  );
+  let results: ReactNode = <Empty text={t.calc.enterValues} />;
+  if (today && isNum(basic)) {
+    const r = saudiSalary(
+      basic,
+      isNum(housing) ? housing : 0,
+      isNum(other) ? other : 0,
+      kind,
+      today,
+    );
+    results = (
+      <Stats
+        items={[
+          { label: c.net, value: money(locale, r.net) },
+          {
+            label: c.gosi,
+            value: money(locale, r.gosi),
+            sub: fill(c.rates, {
+              p: pct(locale, r.pension),
+              s: pct(locale, r.saned),
+            }),
+          },
+          { label: c.wage, value: money(locale, r.wage) },
+          { label: c.gross, value: money(locale, r.gross) },
+        ]}
+      />
+    );
+  }
+  return (
+    <Layout
+      inputs={
+        <>
+          <Num label={c.basic} value={basic} onChange={setBasic} decimal />
+          <Num
+            label={c.housing}
+            value={housing}
+            onChange={setHousing}
+            decimal
+          />
+          <Num label={c.other} value={other} onChange={setOther} decimal />
+          <Choice
+            label={c.kind}
+            value={kind}
+            onChange={setKind}
+            options={[
+              { value: "new", label: c.kinds.new },
+              { value: "legacy", label: c.kinds.legacy },
+              { value: "expat", label: c.kinds.expat },
+            ]}
+          />
+          <Note>{c.note}</Note>
+        </>
+      }
+      results={results}
+    />
+  );
+}
+
+/* ================= Brazil ================= */
+
+export function BrazilSalary() {
+  const { t, locale } = useTool();
+  const c = t.brazilSalary;
+  const [gross, setGross] = useState<number | "">(6000);
+  const [deps, setDeps] = useState<number | "">(0);
+  let results: ReactNode = <Empty text={t.calc.enterValues} />;
+  if (isNum(gross)) {
+    const r = brazilSalary(gross, isNum(deps) ? deps : 0);
+    results = (
+      <Stats
+        items={[
+          { label: c.net, value: money(locale, r.net) },
+          { label: c.inss, value: money(locale, r.inss) },
+          {
+            label: c.irrf,
+            value: money(locale, r.irrf),
+            sub:
+              r.reduction > 0
+                ? fill(c.reduced, { x: money(locale, r.reduction) })
+                : undefined,
+          },
+          {
+            label: c.base,
+            value: money(locale, r.base),
+            sub: r.useSimple ? c.simple : c.legal,
+          },
+        ]}
+      />
+    );
+  }
+  return (
+    <Layout
+      inputs={
+        <>
+          <Num
+            label={c.gross}
+            value={gross}
+            onChange={setGross}
+            step={100}
+            decimal
+          />
+          <Num label={c.deps} value={deps} onChange={setDeps} max={20} />
+          <Note>{c.note}</Note>
+        </>
+      }
+      results={results}
+    />
+  );
+}
+
+/* ================= Mexico ================= */
+
+export function MexicoSalary() {
+  const { t, locale } = useTool();
+  const c = t.mexicoSalary;
+  const [gross, setGross] = useState<number | "">(15000);
+  let results: ReactNode = <Empty text={t.calc.enterValues} />;
+  if (isNum(gross)) {
+    const r = mexicoSalary(gross);
+    results = (
+      <Stats
+        items={[
+          { label: c.net, value: money(locale, r.net) },
+          {
+            label: c.isr,
+            value: money(locale, r.isrNet),
+            sub:
+              r.subsidy > 0
+                ? fill(c.subsidy, { x: money(locale, r.subsidy) })
+                : undefined,
+          },
+          { label: c.imss, value: money(locale, r.imss) },
+          { label: c.isrGross, value: money(locale, r.isr) },
+        ]}
+      />
+    );
+  }
+  return (
+    <Layout
+      inputs={
+        <>
+          <Num
+            label={c.gross}
+            value={gross}
+            onChange={setGross}
+            step={500}
+            decimal
+          />
           <Note>{c.note}</Note>
         </>
       }
