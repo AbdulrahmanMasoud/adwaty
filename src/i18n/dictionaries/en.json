@@ -1980,6 +1980,61 @@
       "guideHint": "Drag and zoom until the top of your head sits on the top line, your chin falls inside the shaded band, and your nose is on the centre line.",
       "hint": "Take the photo against a plain wall in the required background colour, with even light; the tool doesn't replace backgrounds yet. Print the sheet at actual size (100%), with no scaling. Sizes checked against each authority's site in November 2026; acceptance is always the authority's call.",
       "sheetNote": "{n} photos on {paper}"
+    },
+    "prayerTimes": {
+      "city": "City",
+      "date": "Date",
+      "method": "Calculation method",
+      "methods": {
+        "egypt": "Egyptian General Authority of Survey",
+        "ummalqura": "Umm al-Qura (Saudi Arabia)",
+        "dubai": "UAE (Dubai)",
+        "qatar": "Qatar",
+        "kuwait": "Kuwait",
+        "mwl": "Muslim World League",
+        "karachi": "University of Islamic Sciences, Karachi",
+        "isna": "Islamic Society of North America (ISNA)",
+        "moonsighting": "Moonsighting Committee",
+        "kemenag": "Indonesia's Ministry of Religious Affairs",
+        "jakim": "Malaysia & Singapore (JAKIM)",
+        "morocco": "Morocco's Ministry of Habous",
+        "turkey": "Turkey's Diyanet (approximation)",
+        "tehran": "University of Tehran"
+      },
+      "angles": "Fajr angle {fajr}°, Isha {isha}°.",
+      "anglesInterval": "Fajr angle {fajr}°, Isha {min} minutes after Maghrib.",
+      "ramadanIsha": "In Ramadan, Isha is two hours after Maghrib.",
+      "hanafi": "Hanafi Asr",
+      "names": {
+        "fajr": "Fajr",
+        "sunrise": "Sunrise",
+        "dhuhr": "Dhuhr",
+        "asr": "Asr",
+        "maghrib": "Maghrib",
+        "isha": "Isha"
+      },
+      "nextIn": "Time until {prayer}",
+      "month": "{month} timetable",
+      "day": "Day",
+      "loading": "Working out the times…",
+      "hint": "Times are calculated on your device using the official convention most common in each country, and may differ by a minute or two from your local timetable. Your local authority's announcement always comes first."
+    },
+    "ramadanCountdown": {
+      "loading": "Working it out…",
+      "until": "Time until Ramadan {year}",
+      "dayOf": "Today is day {n} of Ramadan",
+      "untilEid": "Time until Eid al-Fitr:",
+      "units": {
+        "d": "days",
+        "h": "hours",
+        "m": "minutes",
+        "s": "seconds"
+      },
+      "start": "First day of Ramadan",
+      "fitr": "Eid al-Fitr",
+      "adha": "Eid al-Adha",
+      "noteTitle": "These dates are expected",
+      "note": "Dates follow the Umm al-Qura calendar, which matches the published astronomical calculations. Each country confirms the start by sighting the crescent, so the official date can differ by a day. The countdown runs to the start of that day on your device; the fast itself begins at its Fajr."
     }
   }
 }

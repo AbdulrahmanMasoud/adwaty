@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
+    "adhan": "^4.4.6",
     "csso": "^5.0.5",
     "diff": "^9.0.0",
     "drizzle-orm": "^0.45.4",

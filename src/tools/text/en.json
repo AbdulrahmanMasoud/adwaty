@@ -545,7 +545,7 @@
   },
   "prayer-times": {
     "name": "Prayer times",
-    "desc": "For cities across the Arab world"
+    "desc": "Each country's official method, with a countdown to the next prayer"
   },
   "qibla": {
     "name": "Qibla direction",

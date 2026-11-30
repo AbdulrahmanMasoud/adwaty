@@ -29,6 +29,7 @@ const aud2 = () => import("@/tools/live/audio-more-tools");
 const idp = () => import("@/tools/live/id-pay-tools");
 const labor = () => import("@/tools/live/labor-tools");
 const passport = () => import("@/tools/live/passport-photo");
+const islamic = () => import("@/tools/live/islamic-tools");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -176,6 +177,8 @@ const COMPONENTS: Record<string, ComponentType> = {
   aguinaldo: dynamic(() => labor().then((m) => m.Aguinaldo)),
   "thr-calc": dynamic(() => labor().then((m) => m.ThrCalc)),
   "passport-photo": dynamic(() => passport().then((m) => m.PassportPhoto)),
+  "prayer-times": dynamic(() => islamic().then((m) => m.PrayerTimesTool)),
+  "ramadan-countdown": dynamic(() => islamic().then((m) => m.RamadanCountdown)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;
