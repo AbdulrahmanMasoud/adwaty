@@ -11,23 +11,26 @@ Go service for the tools that are too heavy for the browser. It does OCR (Tesser
 
 | Method | Path                               | Body                       | Response                                     |
 | ------ | ---------------------------------- | -------------------------- | -------------------------------------------- |
-| GET    | `/health`                          |                            | `{ok, running, waiting}`                     |
+| GET    | `/health`                          |                            | `{ok, running, waiting, removeBg}`           |
 | POST   | `/v1/ocr?lang=ara+eng&layout=auto` | JPEG or PNG, `Bearer` auth | `{text, ms}` or `{error}` (busy, too_big, …) |
+| POST   | `/v1/remove-bg`                    | JPEG or PNG ≤ 2048 px      | greyscale PNG mask, same size, or `{error}`  |
 
 - `lang` takes up to three of: `ara eng fra spa deu por tur ind`.
 - `layout` is `auto` or `block`.
 
 ## Settings
 
-| Variable                | Default | Meaning                                                  |
-| ----------------------- | ------- | -------------------------------------------------------- |
-| `WORKER_TOKEN`          | —       | Required; the same value goes in the app's env           |
-| `WORKER_CONCURRENCY`    | 1       | Jobs at once (2-core VPS: keep 1 so the site has a core) |
-| `WORKER_QUEUE`          | 8       | Jobs allowed to wait                                     |
-| `WORKER_WAIT_SECONDS`   | 45      | Longest wait in the queue                                |
-| `WORKER_JOB_SECONDS`    | 40      | Longest single job                                       |
-| `WORKER_MAX_MB`         | 10      | Upload limit                                             |
-| `WORKER_MAX_MEGAPIXELS` | 40      | Pixel limit, checked before decoding                     |
+| Variable                | Default          | Meaning                                                               |
+| ----------------------- | ---------------- | --------------------------------------------------------------------- |
+| `WORKER_TOKEN`          | —                | Required; the same value goes in the app's env                        |
+| `WORKER_CONCURRENCY`    | 1                | Jobs at once (2-core VPS: keep 1 so the site has a core)              |
+| `WORKER_QUEUE`          | 8                | Jobs allowed to wait                                                  |
+| `WORKER_WAIT_SECONDS`   | 45               | Longest wait in the queue                                             |
+| `WORKER_JOB_SECONDS`    | 40               | Longest single job                                                    |
+| `WORKER_MAX_MB`         | 10               | Upload limit                                                          |
+| `WORKER_MAX_MEGAPIXELS` | 40               | Pixel limit, checked before decoding                                  |
+| `WORKER_THREADS`        | 2                | Threads per background-removal run                                    |
+| `BG_MODEL`, `ORT_LIB`   | set in the image | Model and ONNX Runtime paths; unset → remove-bg answers `unavailable` |
 
 Wait plus job time stays under Cloudflare's 100-second limit.
 
