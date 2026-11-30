@@ -1,0 +1,45 @@
+{
+  "id": "in-salary",
+  "tools": ["india-salary"],
+  "country": "IN",
+  "title": {
+    "ar": "ضريبة الدخل في الهند (النظام الجديد)",
+    "en": "India income tax (new regime)"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "effectiveFrom": "2026-04-01",
+  "sources": [
+    {
+      "title": "Business Today — Tax slabs FY 2026-27 after Budget 2026",
+      "url": "https://www.businesstoday.in/personal-finance/tax/story/tax-slabs-fy-2026-27-what-budget-2026-changed-for-individual-taxpayers-and-which-regime-works-best-514044-2026-02-01"
+    },
+    {
+      "title": "ClearTax — New regime slabs and 87A rebate example",
+      "url": "https://cleartax.in/Guide/taxes"
+    },
+    {
+      "title": "Bajaj Finserv — Income-tax Act 2025 in force from 1 April 2026",
+      "url": "https://www.bajajfinserv.in/income-tax-changes-for-fy-2026-27"
+    }
+  ],
+  "notes": "Budget 2026 kept slabs, the ₹75,000 standard deduction and the ₹60,000 rebate. Surcharge above ₹50 lakh isn't modelled. Check the Feb 2027 Budget.",
+  "data": {
+    "currency": "INR",
+    "fy": "2026-27",
+    "standardDeduction": 75000,
+    "rebateIncomeLimit": 1200000,
+    "rebateMax": 60000,
+    "cess": 0.04,
+    "surchargeFrom": 5000000,
+    "slabs": [
+      [400000, 0],
+      [800000, 0.05],
+      [1200000, 0.1],
+      [1600000, 0.15],
+      [2000000, 0.2],
+      [2400000, 0.25],
+      [null, 0.3]
+    ]
+  }
+}

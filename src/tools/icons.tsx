@@ -126,10 +126,12 @@ import {
   PenLine,
   Briefcase,
   Gift,
+  Wallet,
   type LucideIcon,
 } from "lucide-react";
 
 const ICONS = {
+  Wallet,
   Briefcase,
   Gift,
   FileDown,

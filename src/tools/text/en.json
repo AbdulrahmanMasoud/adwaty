@@ -698,5 +698,17 @@
   "thr-calc": {
     "name": "THR calculator (Indonesia)",
     "desc": "Religious holiday allowance by service length"
+  },
+  "egypt-salary": {
+    "name": "Egypt net salary calculator",
+    "desc": "2026 salary tax and social insurance from gross"
+  },
+  "uk-salary": {
+    "name": "UK take-home pay calculator",
+    "desc": "Income Tax and National Insurance for 2026/27"
+  },
+  "india-salary": {
+    "name": "India income tax calculator",
+    "desc": "New regime, FY 2026-27"
   }
 }

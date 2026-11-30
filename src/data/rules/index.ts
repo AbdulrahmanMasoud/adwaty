@@ -7,13 +7,16 @@
  * and never hard-code these values.
  */
 import egNationalId from "./eg-national-id.json";
+import egSalary from "./eg-salary.json";
 import hijriDates from "./hijri-dates.json";
 import idThr from "./id-thr.json";
+import inSalary from "./in-salary.json";
 import ksaEndOfService from "./ksa-end-of-service.json";
 import mxAguinaldo from "./mx-aguinaldo.json";
 import passportPhotoSpecs from "./passport-photo-specs.json";
 import prayerMethods from "./prayer-methods.json";
 import uaeGratuity from "./uae-gratuity.json";
+import ukSalary from "./uk-salary.json";
 import vatRates from "./vat-rates.json";
 
 export type RuleSource = { title: string; url: string };
@@ -47,6 +50,9 @@ export const RULES = {
   "passport-photo-specs": passportPhotoSpecs,
   "prayer-methods": prayerMethods,
   "hijri-dates": hijriDates,
+  "eg-salary": egSalary,
+  "uk-salary": ukSalary,
+  "in-salary": inSalary,
 } satisfies Record<string, RuleSet>;
 
 export type RuleId = keyof typeof RULES;

@@ -2038,6 +2038,45 @@
       "adha": "Eid al-Adha",
       "noteTitle": "These dates are expected",
       "note": "Dates follow the Umm al-Qura calendar, which matches the published astronomical calculations. Each country confirms the start by sighting the crescent, so the official date can differ by a day. The countdown runs to the start of that day on your device; the fast itself begins at its Fajr."
+    },
+    "salaryShared": {
+      "per": "Salary",
+      "year": "Yearly",
+      "month": "Monthly",
+      "netMonth": "Take-home per month",
+      "perYear": "{x} a year",
+      "effective": "Total deductions as a share of pay"
+    },
+    "egyptSalary": {
+      "gross": "Gross monthly salary (EGP)",
+      "insured": "Covered by social insurance",
+      "wage": "Insured wage (if different from salary)",
+      "net": "Monthly take-home pay",
+      "tax": "Salary tax",
+      "effective": "{p} of pay",
+      "insurance": "Social insurance (your share)",
+      "onWage": "on an insured wage of {w}",
+      "martyrs": "Martyrs Fund",
+      "netYear": "Take-home per year",
+      "capped": "Insurance is worked out on the maximum insured wage (EGP {max}).",
+      "note": "Your share of social insurance is 11% of the insured wage, which runs from EGP {min} to {max} in 2026. Tax uses the brackets after insurance and the personal exemption (EGP 20,000 a year); at higher incomes the lower brackets fall away, as the law sets out. An estimate that doesn't include other benefits or exemptions."
+    },
+    "ukSalary": {
+      "gross": "Gross salary (£)",
+      "tax": "Income Tax per month",
+      "ni": "National Insurance per month",
+      "allowance": "Personal Allowance",
+      "note": "For England, Wales and Northern Ireland, tax year 2026/27 (from 6 April). Scotland has its own bands. Doesn't include pension or student loan."
+    },
+    "indiaSalary": {
+      "gross": "Gross salary (₹)",
+      "tax": "Tax per year",
+      "taxMonth": "{x} a month",
+      "taxable": "Taxable income",
+      "rebate": "Section 87A rebate",
+      "cess": "Health & education cess (4%)",
+      "surcharge": "Income above ₹50 lakh also pays a surcharge, which isn't included here.",
+      "note": "New tax regime, FY 2026-27, with the ₹75,000 standard deduction. Taxable income up to ₹12 lakh pays no tax thanks to the 87A rebate. Doesn't include PF or professional tax."
     }
   }
 }

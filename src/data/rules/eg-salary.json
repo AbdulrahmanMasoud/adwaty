@@ -1,0 +1,103 @@
+{
+  "id": "eg-salary",
+  "tools": ["egypt-salary"],
+  "country": "EG",
+  "title": {
+    "ar": "ضريبة المرتبات والتأمينات في مصر",
+    "en": "Egypt salary tax and social insurance"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "effectiveFrom": "2026-01-01",
+  "sources": [
+    {
+      "title": "قانون 7 لسنة 2024 بتعديل المادتين 8 و13 من قانون الضريبة على الدخل (نص القانون)",
+      "url": "https://alberonsy.com/?p=4703"
+    },
+    {
+      "title": "منشورات قانونية — القانون 7 لسنة 2024 (يعمل به من 1 مارس 2024)",
+      "url": "https://manshurat.org/node/76194"
+    },
+    {
+      "title": "PwC — Egypt: taxes on personal income",
+      "url": "https://taxsummaries.pwc.com/egypt/individual/taxes-on-personal-income"
+    },
+    {
+      "title": "PwC — Egypt: sample salary tax calculation",
+      "url": "https://taxsummaries.pwc.com/Egypt/Individual/Sample-personal-income-tax-calculation"
+    },
+    {
+      "title": "الهيئة القومية للتأمين الاجتماعي — حدود أجر الاشتراك من يناير 2026",
+      "url": "https://www.nosi.gov.eg/ar/news/Pages/2025-11-30.aspx"
+    },
+    {
+      "title": "إنتربرايز — الحد الأدنى 2700 والأقصى 16700 جنيه",
+      "url": "https://enterpriseam.com/egypt-ar/2025/12/01/التأمينات-الاجتماعية-ترفع-الحد-الأدن/"
+    }
+  ],
+  "notes": "Insurable wage limits rise every January (Law 148/2019) — update each year. Martyrs Fund 0.05% of gross matches PwC's sample (25 on 50,000).",
+  "data": {
+    "currency": "EGP",
+    "personalExemptionYear": 20000,
+    "socialInsurance": {
+      "employeeRate": 0.11,
+      "minWage": 2700,
+      "maxWage": 16700
+    },
+    "martyrsFundRate": 0.0005,
+    "taxTables": [
+      {
+        "incomeUpTo": 600000,
+        "brackets": [
+          [40000, 0],
+          [55000, 0.1],
+          [70000, 0.15],
+          [200000, 0.2],
+          [400000, 0.225],
+          [null, 0.25]
+        ]
+      },
+      {
+        "incomeUpTo": 700000,
+        "brackets": [
+          [55000, 0.1],
+          [70000, 0.15],
+          [200000, 0.2],
+          [400000, 0.225],
+          [null, 0.25]
+        ]
+      },
+      {
+        "incomeUpTo": 800000,
+        "brackets": [
+          [70000, 0.15],
+          [200000, 0.2],
+          [400000, 0.225],
+          [null, 0.25]
+        ]
+      },
+      {
+        "incomeUpTo": 900000,
+        "brackets": [
+          [200000, 0.2],
+          [400000, 0.225],
+          [null, 0.25]
+        ]
+      },
+      {
+        "incomeUpTo": 1200000,
+        "brackets": [
+          [400000, 0.225],
+          [null, 0.25]
+        ]
+      },
+      {
+        "incomeUpTo": null,
+        "brackets": [
+          [1200000, 0.25],
+          [null, 0.275]
+        ]
+      }
+    ]
+  }
+}
