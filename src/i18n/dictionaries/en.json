@@ -231,7 +231,9 @@
       "rateLimited": "Too many requests in a row. Wait a few minutes and try again.",
       "serverBusy": "The server is busy right now. Try again in a moment.",
       "serverTimeout": "This took longer than allowed. Try a smaller or clearer image.",
-      "serverDown": "We couldn't reach the server. Try again in a moment."
+      "serverDown": "We couldn't reach the server. Try again in a moment.",
+      "unreadable": "We couldn't open this file. It may be damaged, password-protected, or not really that format.",
+      "fileTooBig": "The file is bigger than the limit."
     },
     "compress": {
       "quality": "Quality",
@@ -2189,6 +2191,10 @@
       "color": "Colour",
       "pick": "Background colour",
       "hint": "We send a small copy to the server to find the outline of the subject, then cut the full-quality original on your device. Change the background after cutting and press the button again; nothing new is uploaded."
+    },
+    "officeToPdf": {
+      "formats": "Accepted: {list}. Up to 25 MB.",
+      "hint": "Converted with LibreOffice on our server. Most files come out like the original, but custom fonts we don't have are swapped for the closest match, so check the PDF before you send it."
     }
   }
 }

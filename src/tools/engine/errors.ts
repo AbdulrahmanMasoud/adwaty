@@ -30,6 +30,8 @@ export type ToolErrorCode =
   | "serverBusy"
   | "serverTimeout"
   | "serverDown"
+  | "unreadable"
+  | "fileTooBig"
   | "unknown";
 
 export class ToolError extends Error {

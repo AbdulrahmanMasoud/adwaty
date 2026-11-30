@@ -207,3 +207,62 @@ func TestRemoveBgModel(t *testing.T) {
 		t.Fatalf("centre %d corner %d", m.GrayAt(150, 100).Y, m.GrayAt(10, 10).Y)
 	}
 }
+
+// fakeGotenberg checks the multipart request the way Gotenberg reads it and
+// answers by file name: "bad" → 400, otherwise a tiny PDF.
+func fakeGotenberg(t *testing.T) *httptest.Server {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/forms/libreoffice/convert" {
+			http.NotFound(w, r)
+			return
+		}
+		f, h, err := r.FormFile("files")
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		b, _ := io.ReadAll(f)
+		if string(b) == "bad" {
+			http.Error(w, "corrupted", 400)
+			return
+		}
+		w.Header().Set("Content-Type", "application/pdf")
+		_, _ = w.Write([]byte("%PDF-1.7 " + h.Filename))
+	}))
+	t.Cleanup(srv.Close)
+	return srv
+}
+
+func TestOfficeToPDF(t *testing.T) {
+	g := fakeGotenberg(t)
+	cfg := loadConfig()
+	cfg.token = "secret"
+	cfg.gotenberg = g.URL
+	cfg.officeMaxBytes = 1 << 10
+	h := newServer(cfg, slog.New(slog.NewTextHandler(io.Discard, nil))).routes()
+	send := func(ext, body string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest("POST", "/v1/office-to-pdf?ext="+ext, bytes.NewReader([]byte(body)))
+		req.Header.Set("Authorization", "Bearer secret")
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		return rec
+	}
+	if rec := send("docx", "hello"); rec.Code != 200 || rec.Body.String() != "%PDF-1.7 document.docx" {
+		t.Fatalf("ok: %d %q", rec.Code, rec.Body.String())
+	}
+	if rec := send("exe", "hello"); rec.Code != 400 {
+		t.Fatalf("bad type: %d", rec.Code)
+	}
+	if rec := send("docx", "bad"); rec.Code != 422 {
+		t.Fatalf("unreadable: %d", rec.Code)
+	}
+	if rec := send("docx", string(bytes.Repeat([]byte("x"), 2<<10))); rec.Code != 413 {
+		t.Fatalf("too big: %d", rec.Code)
+	}
+	cfg.gotenberg = ""
+	h = newServer(cfg, slog.New(slog.NewTextHandler(io.Discard, nil))).routes()
+	if rec := send("docx", "hello"); rec.Code != 503 {
+		t.Fatalf("off: %d", rec.Code)
+	}
+}

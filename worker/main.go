@@ -31,8 +31,11 @@ type config struct {
 	jobLimit    time.Duration
 	tesseract   string
 	ortLib      string
-	bgModel     string
-	threads     int
+	gotenberg   string
+	// office files are often bigger than photos
+	officeMaxBytes int64
+	bgModel        string
+	threads        int
 }
 
 func env(k, def string) string {
@@ -63,7 +66,10 @@ func loadConfig() config {
 		jobLimit:  time.Duration(envInt("WORKER_JOB_SECONDS", 40)) * time.Second,
 		tesseract: env("TESSERACT_BIN", "tesseract"),
 		ortLib:    env("ORT_LIB", "/usr/local/lib/libonnxruntime.so"),
-		bgModel:   os.Getenv("BG_MODEL"),
+		// internal URL of the Gotenberg service; empty turns office-to-pdf off
+		gotenberg:      os.Getenv("GOTENBERG_URL"),
+		officeMaxBytes: int64(envInt("WORKER_OFFICE_MAX_MB", 25)) << 20,
+		bgModel:        os.Getenv("BG_MODEL"),
 		// threads per model run; the gate already limits runs
 		threads: envInt("WORKER_THREADS", 2),
 	}
@@ -85,6 +91,7 @@ func (s *server) routes() http.Handler {
 	mux.HandleFunc("GET /health", s.health)
 	mux.Handle("POST /v1/ocr", s.auth(http.HandlerFunc(s.ocr)))
 	mux.Handle("POST /v1/remove-bg", s.auth(http.HandlerFunc(s.removeBg)))
+	mux.Handle("POST /v1/office-to-pdf", s.auth(http.HandlerFunc(s.officeToPDF)))
 	return mux
 }
 
@@ -105,6 +112,7 @@ func (s *server) health(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok": true, "running": running, "waiting": waiting,
 		"removeBg": s.seg.Load() != nil,
+		"office":   s.cfg.gotenberg != "",
 	})
 }
 

@@ -24,6 +24,9 @@ const SHARED: Record<string, (keyof ToolUi)[]> = {
   "uk-salary": ["salaryShared"],
   "india-salary": ["salaryShared"],
   "spain-salary": ["salaryShared"],
+  "word-to-pdf": ["officeToPdf"],
+  "excel-to-pdf": ["officeToPdf"],
+  "ppt-to-pdf": ["officeToPdf"],
 };
 
 const camel = (id: string) =>

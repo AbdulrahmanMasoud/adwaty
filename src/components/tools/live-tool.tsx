@@ -31,6 +31,7 @@ const labor = () => import("@/tools/live/labor-tools");
 const passport = () => import("@/tools/live/passport-photo");
 const ocr = () => import("@/tools/live/ocr-tool");
 const removeBg = () => import("@/tools/live/remove-bg-tool");
+const office = () => import("@/tools/live/office-tools");
 const islamic = () => import("@/tools/live/islamic-tools");
 const salary = () => import("@/tools/live/salary-tools");
 
@@ -182,6 +183,9 @@ const COMPONENTS: Record<string, ComponentType> = {
   "passport-photo": dynamic(() => passport().then((m) => m.PassportPhoto)),
   ocr: dynamic(() => ocr().then((m) => m.OcrTool)),
   "remove-bg": dynamic(() => removeBg().then((m) => m.RemoveBg)),
+  "word-to-pdf": dynamic(() => office().then((m) => m.WordToPdf)),
+  "excel-to-pdf": dynamic(() => office().then((m) => m.ExcelToPdf)),
+  "ppt-to-pdf": dynamic(() => office().then((m) => m.PptToPdf)),
   "egypt-salary": dynamic(() => salary().then((m) => m.EgyptSalary)),
   "uk-salary": dynamic(() => salary().then((m) => m.UkSalary)),
   "india-salary": dynamic(() => salary().then((m) => m.IndiaSalary)),

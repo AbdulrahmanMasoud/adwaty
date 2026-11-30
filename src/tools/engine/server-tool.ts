@@ -5,8 +5,9 @@ const SERVER_ERRORS: Record<string, ToolErrorCode> = {
   rate_limited: "rateLimited",
   busy: "serverBusy",
   timeout: "serverTimeout",
-  too_big: "tooLarge",
+  too_big: "fileTooBig",
   too_many_pixels: "tooLarge",
+  unreadable: "unreadable",
 };
 
 /**
