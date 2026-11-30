@@ -67,21 +67,21 @@ jobs:
     needs: [check, worker]
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
-      - uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
         with:
           context: .
           push: false
           build-args: NEXT_PUBLIC_SITE_URL=https://example.com
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: worker
           push: false
           cache-from: type=gha,scope=worker
           cache-to: type=gha,scope=worker,mode=max
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: worker/gotenberg
           push: false
