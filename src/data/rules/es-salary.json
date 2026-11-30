@@ -1,0 +1,128 @@
+{
+  "id": "es-salary",
+  "tools": ["spain-salary"],
+  "country": "ES",
+  "title": {
+    "ar": "IRPF والضمان الاجتماعي على المرتبات في إسبانيا",
+    "en": "Spain IRPF and social security on salaries"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "effectiveFrom": "2026-01-01",
+  "sources": [
+    {
+      "title": "Orden PJC/297/2026 — bases y tipos de cotización 2026 (Unión de Mutuas)",
+      "url": "https://www.uniondemutuas.es/wp-content/uploads/2026/04/Bases-y-tipos-de-cotizacion-2026-DO-115-ES_2026-01.pdf"
+    },
+    {
+      "title": "Garrigues — base máxima 2026: 5.101,20 €/mes",
+      "url": "https://www.garrigues.com/es_ES/noticia/publica-orden-cotizacion-espana-2026"
+    },
+    {
+      "title": "Agencia Tributaria — reducción por rendimientos del trabajo (art. 20 LIRPF)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/en_gb/ayuda/manuales-videos-folletos/manuales-ayuda-presentacion/irpf-2025/7-cumplimentacion-irpf/7_1-rendimientos-trabajo-personal/7_1_6-reduccion-obtencion-rendimientos-trabajo.html"
+    },
+    {
+      "title": "Hacienda — Tributación autonómica 2026, capítulo I (escalas)",
+      "url": "https://www.hacienda.gob.es/sgfal/financiacionterritorial/autonomica/capitulo-i-tributacion-autonomica-2026.pdf"
+    },
+    {
+      "title": "Hacienda — deducción para rentas bajas 2026 (591 €)",
+      "url": "https://www.hacienda.gob.es/gl-ES/Prensa/Noticias/paginas/2026/20260217-np-cm-smi-deduccion-2026.aspx"
+    },
+    {
+      "title": "Raisin — tramos autonómicos Madrid, Cataluña y Andalucía 2025-2026",
+      "url": "https://www.raisin.com/es-es/tributacion/declaracion-de-la-renta/tramos-irpf/"
+    },
+    {
+      "title": "OIE — escala estatal y cuota acumulada 2026",
+      "url": "https://www.oie.es/tramos-irpf/"
+    }
+  ],
+  "notes": "Annual estimate, not the payroll withholding algorithm. Regional personal minimums (e.g. Andalucía 5,790) and regional deductions aren't modelled; the state minimums are used for both halves. Valencia changed its 2026 scale retroactively (8.8%–29.35%) — add once the table is published. Madrid cuts 0.5 pt from 2027.",
+  "data": {
+    "currency": "EUR",
+    "ss": {
+      "rates": {
+        "commonContingencies": 0.047,
+        "unemployment": 0.0155,
+        "training": 0.001,
+        "mei": 0.0015
+      },
+      "maxMonthlyBase": 5101.2
+    },
+    "otherExpenses": 2000,
+    "workReduction": [
+      {
+        "upTo": 14852,
+        "base": 7302,
+        "minus": 0,
+        "from": 14852
+      },
+      {
+        "upTo": 17673.52,
+        "base": 7302,
+        "rate": 1.75,
+        "from": 14852
+      },
+      {
+        "upTo": 19747.5,
+        "base": 2364.34,
+        "rate": 1.14,
+        "from": 17673.52
+      }
+    ],
+    "minimums": {
+      "personal": 5550,
+      "children": [2400, 2700, 4000, 4500],
+      "childShare": 0.5
+    },
+    "stateScale": [
+      [12450, 0.095],
+      [20200, 0.12],
+      [35200, 0.15],
+      [60000, 0.185],
+      [300000, 0.225],
+      [null, 0.245]
+    ],
+    "regions": {
+      "madrid": [
+        [13362.22, 0.085],
+        [19004.63, 0.107],
+        [35425.68, 0.128],
+        [57320.4, 0.174],
+        [null, 0.205]
+      ],
+      "cataluna": [
+        [12500, 0.095],
+        [22000, 0.125],
+        [33000, 0.16],
+        [53000, 0.19],
+        [90000, 0.215],
+        [120000, 0.235],
+        [175000, 0.245],
+        [null, 0.255]
+      ],
+      "andalucia": [
+        [13000, 0.095],
+        [21100, 0.12],
+        [35200, 0.15],
+        [60000, 0.185],
+        [null, 0.225]
+      ],
+      "reference": [
+        [12450, 0.095],
+        [20200, 0.12],
+        [35200, 0.15],
+        [60000, 0.185],
+        [null, 0.225]
+      ]
+    },
+    "lowIncomeDeduction": {
+      "max": 591,
+      "smiYear": 17094,
+      "rate": 0.2,
+      "incomeLimit": 20048.45
+    }
+  }
+}

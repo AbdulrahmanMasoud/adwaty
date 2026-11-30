@@ -230,3 +230,57 @@ export function indonesiaSalary(gross: number, status: string) {
     healthBase * em.health;
   return { cat, bruto, rate: row[1], pph, bpjs, net: gross - pph - bpjs };
 }
+
+/* ---------- Spain (annual IRPF estimate) ---------- */
+
+const ES = RULES["es-salary"].data;
+export type EsRegion = keyof typeof ES.regions;
+export const ES_REGIONS = Object.keys(ES.regions) as EsRegion[];
+
+function esWorkReduction(net: number) {
+  for (const b of ES.workReduction) {
+    if (net <= b.upTo)
+      return Math.max(0, b.base - (b.rate ?? 0) * (net - b.from));
+  }
+  return 0;
+}
+
+export function spainSalary(gross: number, region: EsRegion, children: number) {
+  const r = ES.ss.rates;
+  const ssBase = Math.min(gross, ES.ss.maxMonthlyBase * 12);
+  const ss =
+    ssBase * (r.commonContingencies + r.unemployment + r.training + r.mei);
+  const net = gross - ss;
+  const reduction = esWorkReduction(net);
+  const base = Math.max(0, net - reduction - ES.otherExpenses);
+  const m = ES.minimums;
+  let minimum = m.personal;
+  for (let i = 0; i < children; i++)
+    minimum += m.children[Math.min(i, m.children.length - 1)] * m.childShare;
+  // the minimum is taxed at the bottom of each scale and that tax is taken off
+  const half = (scale: Bracket[]) =>
+    Math.max(
+      0,
+      progressive(base, scale) - progressive(Math.min(minimum, base), scale),
+    );
+  const state = half(ES.stateScale as Bracket[]);
+  const regional = half(ES.regions[region] as Bracket[]);
+  const d = ES.lowIncomeDeduction;
+  const lowIncome =
+    gross <= d.incomeLimit
+      ? Math.max(0, d.max - d.rate * Math.max(0, gross - d.smiYear))
+      : 0;
+  const irpf = Math.max(0, state + regional - lowIncome);
+  return {
+    ss,
+    reduction,
+    base,
+    minimum,
+    state,
+    regional,
+    lowIncome: Math.min(lowIncome, state + regional),
+    irpf,
+    net: gross - ss - irpf,
+    effective: gross > 0 ? irpf / gross : 0,
+  };
+}

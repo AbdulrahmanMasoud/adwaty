@@ -23,6 +23,7 @@ const SHARED: Record<string, (keyof ToolUi)[]> = {
   "ksa-end-of-service": ["labor"],
   "uk-salary": ["salaryShared"],
   "india-salary": ["salaryShared"],
+  "spain-salary": ["salaryShared"],
 };
 
 const camel = (id: string) =>

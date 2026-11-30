@@ -8,6 +8,9 @@ import { fill, formatDecimal } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
 import {
   egyptSalary,
+  ES_REGIONS,
+  spainSalary,
+  type EsRegion,
   EG_SI,
   brazilSalary,
   ID_STATUSES,
@@ -453,6 +456,86 @@ export function IndonesiaSalary() {
               value: s,
               label: `${s} · ${fill(s.startsWith("K") ? c.married : c.single, { n: formatDecimal(locale, Number(s.split("/")[1])) })}`,
             }))}
+          />
+          <Note>{c.note}</Note>
+        </>
+      }
+      results={results}
+    />
+  );
+}
+
+/* ================= Spain ================= */
+
+export function SpainSalary() {
+  const { t, locale } = useTool();
+  const c = t.spainSalary;
+  const s = t.salaryShared;
+  const [gross, setGross] = useState<number | "">(30000);
+  const [region, setRegion] = useState<EsRegion>("madrid");
+  const [kids, setKids] = useState<number | "">(0);
+  const [pays, setPays] = useState<"12" | "14">("14");
+  let results: ReactNode = <Empty text={t.calc.enterValues} />;
+  if (isNum(gross)) {
+    const r = spainSalary(gross, region, isNum(kids) ? kids : 0);
+    const n = Number(pays);
+    results = (
+      <div className="space-y-3">
+        <Stats
+          items={[
+            {
+              label: fill(c.perPay, { n: formatDecimal(locale, n) }),
+              value: money(locale, r.net / n),
+              sub: fill(s.perYear, { x: money(locale, r.net) }),
+            },
+            {
+              label: c.irpf,
+              value: money(locale, r.irpf),
+              sub: fill(c.effective, { p: pct(locale, r.effective) }),
+            },
+            { label: c.ss, value: money(locale, r.ss) },
+            {
+              label: c.split,
+              value: `${money(locale, r.state)} + ${money(locale, r.regional)}`,
+            },
+            { label: c.base, value: money(locale, r.base) },
+          ]}
+        />
+        {r.lowIncome > 0 && (
+          <Note>{fill(c.lowIncome, { x: money(locale, r.lowIncome) })}</Note>
+        )}
+      </div>
+    );
+  }
+  return (
+    <Layout
+      inputs={
+        <>
+          <Num
+            label={c.gross}
+            value={gross}
+            onChange={setGross}
+            step={1000}
+            decimal
+          />
+          <Choice
+            label={c.region}
+            value={region}
+            onChange={setRegion}
+            options={ES_REGIONS.map((x) => ({
+              value: x,
+              label: c.regions[x],
+            }))}
+          />
+          <Num label={c.kids} value={kids} onChange={setKids} max={10} />
+          <Segmented
+            label={c.pays}
+            value={pays}
+            onChange={setPays}
+            options={[
+              { value: "14", label: c.pays14 },
+              { value: "12", label: c.pays12 },
+            ]}
           />
           <Note>{c.note}</Note>
         </>

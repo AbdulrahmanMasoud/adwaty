@@ -9,6 +9,7 @@
 import egNationalId from "./eg-national-id.json";
 import brSalary from "./br-salary.json";
 import egSalary from "./eg-salary.json";
+import esSalary from "./es-salary.json";
 import hijriDates from "./hijri-dates.json";
 import idSalary from "./id-salary.json";
 import idThr from "./id-thr.json";
@@ -61,6 +62,7 @@ export const RULES = {
   "br-salary": brSalary,
   "mx-salary": mxSalary,
   "id-salary": idSalary,
+  "es-salary": esSalary,
 } satisfies Record<string, RuleSet>;
 
 export type RuleId = keyof typeof RULES;

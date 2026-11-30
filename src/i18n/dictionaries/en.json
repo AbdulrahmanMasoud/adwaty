@@ -2127,6 +2127,28 @@
       "bpjs": "BPJS (your share)",
       "bruto": "Gross subject to TER",
       "note": "Uses the monthly TER rates (PP 58/2023) for January–November; December is settled with the annual rates. Gross includes the premiums your employer pays for you: JKK (lowest class), JKM and health. Your share: JHT 2%, JP 1% up to 11,086,300 and health 1% up to 12 million."
+    },
+    "spainSalary": {
+      "gross": "Gross annual salary (€)",
+      "region": "Region",
+      "regions": {
+        "madrid": "Madrid",
+        "cataluna": "Catalonia",
+        "andalucia": "Andalusia",
+        "reference": "Other region (reference scale, approximate)"
+      },
+      "kids": "Children",
+      "pays": "Payments a year",
+      "pays14": "14 (with two extra payments)",
+      "pays12": "12",
+      "perPay": "Take-home per payment (of {n})",
+      "irpf": "IRPF per year",
+      "effective": "{p} of gross",
+      "ss": "Social security per year",
+      "split": "State + regional share",
+      "base": "Taxable base",
+      "lowIncome": "Includes a €{x} low-income deduction (2026).",
+      "note": "Annual estimate for a permanent contract: 6.5% social security up to €5,101.20 a month, then the work-income reduction and €2,000 expenses, and the €5,550 personal minimum (plus half of each child's minimum, assuming two parents share it). Regional deductions aren't included, and actual monthly withholding can differ a little."
     }
   }
 }
