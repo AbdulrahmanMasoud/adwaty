@@ -2115,6 +2115,18 @@
       "imss": "IMSS (your share)",
       "isrGross": "ISR before subsidy",
       "note": "Uses the 2026 Article 96 table and the employment subsidy (15.02% of the UMA) for monthly income up to 11,492.66. IMSS uses the salary as an approximate contribution base. For a regular month from February."
+    },
+    "indonesiaSalary": {
+      "gross": "Gross monthly salary (IDR)",
+      "status": "Tax status (PTKP)",
+      "single": "single, dependants: {n}",
+      "married": "married, dependants: {n}",
+      "net": "Take-home per month",
+      "pph": "PPh 21",
+      "ter": "TER category {cat}, rate {p}",
+      "bpjs": "BPJS (your share)",
+      "bruto": "Gross subject to TER",
+      "note": "Uses the monthly TER rates (PP 58/2023) for January–November; December is settled with the annual rates. Gross includes the premiums your employer pays for you: JKK (lowest class), JKM and health. Your share: JHT 2%, JP 1% up to 11,086,300 and health 1% up to 12 million."
     }
   }
 }

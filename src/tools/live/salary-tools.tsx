@@ -10,7 +10,9 @@ import {
   egyptSalary,
   EG_SI,
   brazilSalary,
+  ID_STATUSES,
   indiaSalary,
+  indonesiaSalary,
   mexicoSalary,
   saudiSalary,
   ukSalary,
@@ -398,6 +400,59 @@ export function MexicoSalary() {
             onChange={setGross}
             step={500}
             decimal
+          />
+          <Note>{c.note}</Note>
+        </>
+      }
+      results={results}
+    />
+  );
+}
+
+/* ================= Indonesia ================= */
+
+export function IndonesiaSalary() {
+  const { t, locale } = useTool();
+  const c = t.indonesiaSalary;
+  const [gross, setGross] = useState<number | "">(10000000);
+  const [status, setStatus] = useState("TK/0");
+  let results: ReactNode = <Empty text={t.calc.enterValues} />;
+  if (isNum(gross)) {
+    const r = indonesiaSalary(gross, status);
+    results = (
+      <Stats
+        items={[
+          { label: c.net, value: money(locale, r.net) },
+          {
+            label: c.pph,
+            value: money(locale, r.pph),
+            sub: fill(c.ter, { cat: r.cat, p: pct(locale, r.rate) }),
+          },
+          { label: c.bpjs, value: money(locale, r.bpjs) },
+          { label: c.bruto, value: money(locale, r.bruto) },
+        ]}
+      />
+    );
+  }
+  return (
+    <Layout
+      inputs={
+        <>
+          <Num
+            label={c.gross}
+            value={gross}
+            onChange={setGross}
+            step={500000}
+            decimal
+          />
+          <Choice
+            label={c.status}
+            value={status}
+            onChange={setStatus}
+            options={ID_STATUSES.map((s) => ({
+              value: s,
+              label: `${s} · ${fill(s.startsWith("K") ? c.married : c.single, { n: formatDecimal(locale, Number(s.split("/")[1])) })}`,
+            }))}
           />
           <Note>{c.note}</Note>
         </>

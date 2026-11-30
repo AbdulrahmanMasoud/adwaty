@@ -205,3 +205,28 @@ export function mexicoSalary(gross: number) {
     sbc * (r.cashBenefits + r.pensionersMedical + r.disabilityLife + r.oldAge);
   return { isr, subsidy, isrNet, imss, net: gross - isrNet - imss };
 }
+
+/* ---------- Indonesia (PPh 21 TER + BPJS) ---------- */
+
+const ID = RULES["id-salary"].data;
+export const ID_STATUSES = Object.values(ID.categories).flat();
+
+export function indonesiaSalary(gross: number, status: string) {
+  const cat = (Object.entries(ID.categories).find(([, list]) =>
+    list.includes(status),
+  )?.[0] ?? "A") as keyof typeof ID.ter;
+  const e = ID.employerInGross;
+  const healthBase = Math.min(gross, ID.employee.healthWageCap);
+  // TER is applied to gross pay plus the premiums the employer pays for you
+  const bruto = gross + gross * (e.jkkLowest + e.jkm) + healthBase * e.health;
+  const row = (ID.ter[cat] as [number | null, number][]).find(
+    ([upper]) => upper === null || bruto <= upper,
+  )!;
+  const pph = bruto * row[1];
+  const em = ID.employee;
+  const bpjs =
+    gross * em.jht +
+    Math.min(gross, em.jpWageCap) * em.jp +
+    healthBase * em.health;
+  return { cat, bruto, rate: row[1], pph, bpjs, net: gross - pph - bpjs };
+}

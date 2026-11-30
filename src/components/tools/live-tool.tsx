@@ -184,6 +184,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   "saudi-salary": dynamic(() => salary().then((m) => m.SaudiSalary)),
   "brazil-salary": dynamic(() => salary().then((m) => m.BrazilSalary)),
   "mexico-salary": dynamic(() => salary().then((m) => m.MexicoSalary)),
+  "indonesia-salary": dynamic(() => salary().then((m) => m.IndonesiaSalary)),
   "prayer-times": dynamic(() => islamic().then((m) => m.PrayerTimesTool)),
   "ramadan-countdown": dynamic(() => islamic().then((m) => m.RamadanCountdown)),
 };

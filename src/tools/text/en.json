@@ -722,5 +722,9 @@
   "mexico-salary": {
     "name": "Mexico net salary calculator",
     "desc": "2026 ISR, employment subsidy and IMSS"
+  },
+  "indonesia-salary": {
+    "name": "Indonesia net salary calculator",
+    "desc": "PPh 21 with TER rates and BPJS contributions"
   }
 }
