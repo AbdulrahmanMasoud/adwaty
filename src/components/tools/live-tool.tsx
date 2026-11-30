@@ -28,6 +28,7 @@ const txt2 = () => import("@/tools/live/text-more-tools");
 const aud2 = () => import("@/tools/live/audio-more-tools");
 const idp = () => import("@/tools/live/id-pay-tools");
 const labor = () => import("@/tools/live/labor-tools");
+const passport = () => import("@/tools/live/passport-photo");
 
 /** Each tool's UI is its own chunk, loaded only on its page. */
 const COMPONENTS: Record<string, ComponentType> = {
@@ -174,6 +175,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   "ksa-end-of-service": dynamic(() => labor().then((m) => m.SaudiEndOfService)),
   aguinaldo: dynamic(() => labor().then((m) => m.Aguinaldo)),
   "thr-calc": dynamic(() => labor().then((m) => m.ThrCalc)),
+  "passport-photo": dynamic(() => passport().then((m) => m.PassportPhoto)),
 };
 
 export const hasLiveComponent = (id: string) => id in COMPONENTS;

@@ -185,7 +185,7 @@
   },
   "passport-photo": {
     "name": "Passport photo",
-    "desc": "Sizes for passports and visas"
+    "desc": "US, UK, Schengen, Canada, India, China, Gulf and Egypt sizes, plus a print sheet"
   },
   "upscale": {
     "name": "AI upscaler",

@@ -439,10 +439,9 @@ export const TOOLS: readonly ToolDef[] = [
     id: "passport-photo",
     category: "image",
     icon: "Contact",
-    status: "soon",
+    status: "live",
     engine: "browser",
     effort: "m",
-    lib: "canvas + \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629",
   },
   {
     id: "upscale",
