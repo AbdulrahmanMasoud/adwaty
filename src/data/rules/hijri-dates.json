@@ -17,6 +17,18 @@
       "url": "https://www.awras.com/?p=519033"
     }
   ],
+  "method": {
+    "ar": [
+      "التواريخ بتتحسب بتقويم أم القرى المدمج في المتصفح.",
+      "العداد بيعد لحد بداية اليوم على ساعة جهازك.",
+      "البداية الرسمية بتتحدد برؤية الهلال في كل دولة، فممكن تفرق يوم."
+    ],
+    "en": [
+      "Dates come from the Umm al-Qura calendar built into the browser.",
+      "The countdown runs to the start of that day on your device's clock.",
+      "Each country confirms the start by sighting the crescent, so it can differ by a day."
+    ]
+  },
   "notes": "Dates are computed with the Umm al-Qura calendar (Intl). Review before each Ramadan against the published forecast.",
   "data": {
     "calendar": "islamic-umalqura",

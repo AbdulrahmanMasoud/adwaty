@@ -18,6 +18,16 @@
       "url": "https://www.gob.mx/cms/uploads/attachment/file/874276/PROFEDET_Preguntas_Frecuentes_Aguinaldo_2023.pdf"
     }
   ],
+  "method": {
+    "ar": [
+      "الأجر اليومي = الراتب الشهري ÷ ٣٠ (أو الأجر اليومي اللي كتبته).",
+      "الأجينالدو = الأجر اليومي × أيام الأجينالدو (١٥ على الأقل) × أيام الشغل ÷ ٣٦٥."
+    ],
+    "en": [
+      "Daily wage = monthly salary ÷ 30 (or the daily wage you entered).",
+      "Aguinaldo = daily wage × aguinaldo days (at least 15) × days worked ÷ 365."
+    ]
+  },
   "notes": "Bills to raise the minimum to 20 or 30 days have been proposed; check on review.",
   "data": {
     "minDays": 15,

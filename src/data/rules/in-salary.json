@@ -23,6 +23,20 @@
       "url": "https://www.bajajfinserv.in/income-tax-changes-for-fy-2026-27"
     }
   ],
+  "method": {
+    "ar": [
+      "الدخل الخاضع = الإجمالي − الخصم القياسي ٧٥٬٠٠٠.",
+      "الضريبة بشرائح النظام الجديد (صفر لحد ٤ لاك، وبعدها ٥٪ لـ٣٠٪).",
+      "لو الدخل الخاضع لحد ١٢ لاك: خصم 87A لحد ٦٠ ألف (يعني ضريبة صفر)؛ وفوقه بشوية الضريبة متعديش الزيادة عن ١٢ لاك.",
+      "يضاف ٤٪ رسم صحة وتعليم."
+    ],
+    "en": [
+      "Taxable income = gross − the ₹75,000 standard deduction.",
+      "Tax uses the new-regime slabs (nil up to ₹4 lakh, then 5% to 30%).",
+      "Taxable income up to ₹12 lakh gets the 87A rebate up to ₹60,000 (no tax); just above, tax can't exceed the income over ₹12 lakh.",
+      "A 4% health and education cess is added."
+    ]
+  },
   "notes": "Budget 2026 kept slabs, the ₹75,000 standard deduction and the ₹60,000 rebate. Surcharge above ₹50 lakh isn't modelled. Check the Feb 2027 Budget.",
   "data": {
     "currency": "INR",

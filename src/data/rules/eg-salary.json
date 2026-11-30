@@ -35,6 +35,20 @@
       "url": "https://enterpriseam.com/egypt-ar/2025/12/01/التأمينات-الاجتماعية-ترفع-الحد-الأدن/"
     }
   ],
+  "method": {
+    "ar": [
+      "التأمينات = ١١٪ × أجر الاشتراك (بين الحد الأدنى والأقصى للسنة).",
+      "الدخل الخاضع في السنة = (الإجمالي − التأمينات) × ١٢ − الإعفاء الشخصي ٢٠٬٠٠٠.",
+      "الضريبة بالشرائح؛ ولو الدخل فوق ٦٠٠ ألف بتسقط الشرائح الأقل حسب جدول القانون. الضريبة الشهرية = السنوية ÷ ١٢.",
+      "صندوق الشهداء = ٠٫٠٥٪ من الإجمالي. الصافي = الإجمالي − التأمينات − الضريبة − الصندوق."
+    ],
+    "en": [
+      "Social insurance = 11% × insured wage (between the year's minimum and maximum).",
+      "Taxable income a year = (gross − insurance) × 12 − the EGP 20,000 personal exemption.",
+      "Tax uses the brackets; above EGP 600,000 the lower brackets fall away per the law's table. Monthly tax = yearly ÷ 12.",
+      "Martyrs Fund = 0.05% of gross. Net = gross − insurance − tax − fund."
+    ]
+  },
   "notes": "Insurable wage limits rise every January (Law 148/2019) — update each year. Martyrs Fund 0.05% of gross matches PwC's sample (25 on 50,000).",
   "data": {
     "currency": "EGP",

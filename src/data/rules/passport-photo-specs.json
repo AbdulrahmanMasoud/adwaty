@@ -49,6 +49,18 @@
       "url": "https://visafoto.com/saudi-arabia/passport-and-id-photo-sizes"
     }
   ],
+  "method": {
+    "ar": [
+      "الصورة بتتقص بمقاس الدولة بالمليمتر، وبتتحفظ بدقة ٦٠٠ نقطة في البوصة (أو بالبكسل اللي الجهة طالباه).",
+      "الخط العلوي = أعلى الراس، والشريط الملوّن = مكان الدقن حسب أقل وأكبر طول راس مسموح.",
+      "ورقة الطباعة بتترص عليها أكبر عدد نسخ بدقة ٣٠٠ نقطة، والملف شايل الدقة عشان يتطبع بالمقاس الحقيقي."
+    ],
+    "en": [
+      "The photo is cropped to the country's size in mm and saved at 600 dpi (or the pixel size the authority asks for).",
+      "Top line = crown; the shaded band = where the chin goes for the smallest and largest allowed head.",
+      "The print sheet fits as many copies as possible at 300 dpi, and the file carries its dpi so it prints at true size."
+    ]
+  },
   "notes": "Egypt and Saudi sizes come from secondary sources; head ranges for in/sa/eg are guides, not official.",
   "data": {
     "specs": [

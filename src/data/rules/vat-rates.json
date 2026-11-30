@@ -21,6 +21,18 @@
       "url": "https://cleartax.in/s/gst-rates"
     }
   ],
+  "method": {
+    "ar": [
+      "السعر قبل الضريبة × نسبة الضريبة = قيمة الضريبة، والإجمالي = السعر + الضريبة.",
+      "لو بتشيل الضريبة من سعر شامل: السعر قبل الضريبة = الإجمالي ÷ (١ + النسبة).",
+      "النسب هي النسبة الأساسية لكل دولة؛ بعض السلع ليها نسبة مخفّضة أو صفر أو معفاة."
+    ],
+    "en": [
+      "Tax = price before tax × rate; total = price + tax.",
+      "To remove tax from a gross price: net = gross ÷ (1 + rate).",
+      "Rates are each country's standard rate; some goods have reduced, zero or exempt rates."
+    ]
+  },
   "notes": "Standard rates only. Indonesia: 12% statutory, 11/12 base for non-luxury = 11% effective. India: GST 2.0 slabs since 22 Sep 2025.",
   "data": {
     "presets": [

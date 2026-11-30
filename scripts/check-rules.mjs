@@ -35,6 +35,15 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith(".json"))) {
     if (!s.title || !/^https:\/\//.test(s.url ?? ""))
       bad(`bad source ${JSON.stringify(s)}`);
   if (r.data === undefined) bad("data is missing");
+  for (const l of ["ar", "en"])
+    if (
+      !Array.isArray(r.method?.[l]) ||
+      !r.method[l].length ||
+      r.method[l].some((x) => typeof x !== "string" || !x.trim())
+    )
+      bad(`method.${l} must list the calculation steps`);
+  if (r.method?.ar?.length !== r.method?.en?.length)
+    bad("method.ar and method.en must have the same number of steps");
 
   const [y, m, d] = r.reviewedAt.split("-").map(Number);
   const due = new Date(Date.UTC(y, m - 1 + r.reviewEveryMonths, d))

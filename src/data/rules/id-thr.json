@@ -18,6 +18,18 @@
       "url": "https://peraturan.bpk.go.id/Details/146101/permenaker-no-6-tahun-2016"
     }
   ],
+  "method": {
+    "ar": [
+      "أقل من شهر خدمة: مفيش THR.",
+      "من شهر لأقل من ١٢: الأجر الشهري × الشهور ÷ ١٢.",
+      "١٢ شهر أو أكتر: أجر شهر كامل (أساسي + بدلات ثابتة)."
+    ],
+    "en": [
+      "Under one month of service: no THR.",
+      "1 to under 12 months: monthly wage × months ÷ 12.",
+      "12 months or more: one full month's wage (base + fixed allowances)."
+    ]
+  },
   "data": {
     "minMonths": 1,
     "fullMonths": 12

@@ -18,6 +18,20 @@
       "url": "https://beta.government.ae/information-and-services/jobs/end-of-service-benefits-for-employees-in-the-private-sector"
     }
   ],
+  "method": {
+    "ar": [
+      "مدة الخدمة بالسنين = السنين + الشهور ÷ ١٢ + الأيام ÷ ٣٦٥، ناقص أيام الإجازة بدون أجر.",
+      "لو المدة أقل من سنة: مفيش مكافأة.",
+      "أيام المكافأة = ٢١ يوم × أول ٥ سنين + ٣٠ يوم × كل سنة بعدهم (وأجزاء السنة بنسبتها).",
+      "المكافأة = أيام المكافأة × (الراتب الأساسي ÷ ٣٠)، بحد أقصى راتب أساسي سنتين."
+    ],
+    "en": [
+      "Service in years = years + months ÷ 12 + days ÷ 365, minus unpaid leave.",
+      "Under one year: no gratuity.",
+      "Gratuity days = 21 × each of the first 5 years + 30 × each year after (parts pro rata).",
+      "Gratuity = days × (basic salary ÷ 30), capped at two years' basic salary."
+    ]
+  },
   "data": {
     "minYears": 1,
     "firstYears": 5,

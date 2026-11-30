@@ -31,6 +31,18 @@
       "url": "https://finance.detik.com/moneter/d-6367267/iuran-bpjs-kesehatan-yang-berlaku-25-oktober-2022"
     }
   ],
+  "method": {
+    "ar": [
+      "الإجمالي الخاضع لـ TER = الراتب + اللي صاحب العمل بيدفعه عنك (JKK أقل فئة ٠٫٢٤٪، JKM ٠٫٣٪، صحي ٤٪ لحد ١٢ مليون).",
+      "PPh 21 = الإجمالي الخاضع × نسبة TER من جدول فئتك (A أو B أو C حسب الحالة).",
+      "BPJS عليك: ٢٪ JHT + ١٪ JP (لحد سقف الأجر) + ١٪ صحي (لحد ١٢ مليون)."
+    ],
+    "en": [
+      "Gross for TER = salary + premiums your employer pays for you (JKK lowest 0.24%, JKM 0.3%, health 4% up to 12 million).",
+      "PPh 21 = that gross × the TER rate from your category's table (A, B or C by status).",
+      "Your BPJS: JHT 2% + JP 1% (up to the wage cap) + health 1% (up to 12 million)."
+    ]
+  },
   "notes": "TER applies January–November; December is reconciled with the annual Article 17 rates (not modelled). JP wage cap changes every 1 March. Gross for TER includes employer-paid JKK, JKM and BPJS Kesehatan premiums.",
   "data": {
     "currency": "IDR",

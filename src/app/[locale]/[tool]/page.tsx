@@ -18,6 +18,7 @@ import { ClockAnim } from "@/components/ui/animated-icons";
 import { ToolCard } from "@/components/tools/tool-card";
 import { NotifyForm } from "@/components/tools/notify-form";
 import { LiveTool } from "@/components/tools/live-tool";
+import { CalcReport } from "@/components/tools/calc-report";
 import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 import { rulesFor } from "@/data/rules";
@@ -155,13 +156,15 @@ export default async function ToolPage({
           <NotifyForm toolId={tool.id} locale={locale} labels={t.tool} />
         </section>
       ) : (
-        <LiveTool
-          id={tool.id}
-          t={uiFor(t.toolUi, tool.id, tool.category)}
-          ui={t.ui}
-          locale={locale}
-          rtl={dirOf(locale) === "rtl"}
-        />
+        <div data-tool-root>
+          <LiveTool
+            id={tool.id}
+            t={uiFor(t.toolUi, tool.id, tool.category)}
+            ui={t.ui}
+            locale={locale}
+            rtl={dirOf(locale) === "rtl"}
+          />
+        </div>
       )}
 
       <section className="mt-12 grid gap-4 md:grid-cols-2">
@@ -194,13 +197,21 @@ export default async function ToolPage({
       </section>
 
       {tool.status !== "soon" && rulesFor(tool.id).length > 0 && (
-        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6">
+        <section
+          id="method"
+          className="mt-6 rounded-3xl border border-stone-200 bg-white p-6"
+        >
           <h2 className="font-display text-xl font-black">
-            {t.tool.reviewedTitle}
+            {t.tool.methodTitle}
           </h2>
           {rulesFor(tool.id).map((r) => (
-            <div key={r.id} className="mt-3">
-              <p className="text-stone-600">
+            <div key={r.id} className="mt-4">
+              <ol className="list-decimal space-y-2 ps-5 leading-7 text-stone-700">
+                {r.method[locale === "ar" ? "ar" : "en"].map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              <p className="mt-4 text-sm text-stone-500">
                 {fill(t.tool.reviewedOn, {
                   date: new Intl.DateTimeFormat(intlLocale(locale), {
                     day: "numeric",
@@ -210,7 +221,8 @@ export default async function ToolPage({
                   }).format(new Date(`${r.reviewedAt}T00:00:00Z`)),
                 })}
               </p>
-              <ul className="mt-2 space-y-1 text-sm">
+              <p className="mt-2 text-sm font-bold">{t.tool.sourcesLabel}</p>
+              <ul className="mt-1 space-y-1 text-sm">
                 {r.sources.map((src) => (
                   <li key={src.url}>
                     <a
@@ -227,6 +239,8 @@ export default async function ToolPage({
               </ul>
             </div>
           ))}
+          <p className="mt-5 text-stone-600">{t.tool.reportLead}</p>
+          <CalcReport toolId={tool.id} locale={locale} t={t.tool} />
         </section>
       )}
 

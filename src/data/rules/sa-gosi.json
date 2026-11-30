@@ -27,6 +27,18 @@
       "url": "https://www.qoyod.com/en/glossary/annuities-branch/"
     }
   ],
+  "method": {
+    "ar": [
+      "أجر الاشتراك = الأساسي + السكن، بحد أقصى ٤٥٬٠٠٠ ريال.",
+      "سعودي قديم: ٩٪ معاشات + ٠٫٧٥٪ ساند؛ سعودي جديد: نسبة المعاشات حسب التاريخ من الجدول (١٠٪ من يوليو ٢٠٢٦) + ساند؛ غير سعودي: صفر.",
+      "الصافي = الإجمالي (كل البدلات) − الاشتراك. مفيش ضريبة دخل على الرواتب."
+    ],
+    "en": [
+      "Contribution wage = basic + housing, capped at SAR 45,000.",
+      "Saudi (legacy): 9% pension + 0.75% SANED; Saudi (new): pension rate by date from the schedule (10% from July 2026) + SANED; non-Saudi: none.",
+      "Net = gross (all allowances) − contribution. No income tax on salaries."
+    ]
+  },
   "notes": "New-system pension rate steps up every 1 July until 11% in 2028; the schedule below covers it. Saudi Arabia has no personal income tax on salaries.",
   "data": {
     "currency": "SAR",

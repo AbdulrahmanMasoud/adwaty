@@ -31,6 +31,20 @@
       "url": "https://www.planilhadefluxo.com.br/tabela-inss-2026"
     }
   ],
+  "method": {
+    "ar": [
+      "INSS بالشرائح التصاعدية (٧٫٥٪ لـ١٤٪) لحد السقف.",
+      "وعاء الضريبة = الأقل ضريبة بين: (الإجمالي − INSS − المُعالين) أو (الإجمالي − الخصم المبسّط).",
+      "IRRF = الوعاء × النسبة − الخصم الثابت للشريحة.",
+      "التخفيض: لحد ٥٬٠٠٠ إجمالي الضريبة بتتصفر؛ من ٥٬٠٠٠ لـ٧٬٣٥٠ التخفيض = ٩٧٨٫٦٢ − ٠٫١٣٣١٤٥ × الإجمالي."
+    ],
+    "en": [
+      "INSS uses the progressive bands (7.5% to 14%) up to the ceiling.",
+      "Tax base = whichever gives less tax: (gross − INSS − dependants) or (gross − the simplified discount).",
+      "IRRF = base × rate − the band's fixed deduction.",
+      "Reduction: up to R$ 5,000 gross the tax goes to zero; from 5,000 to 7,350 it's 978.62 − 0.133145 × gross."
+    ]
+  },
   "notes": "INSS bands follow the minimum wage each January (portaria interministerial). IRRF reduction uses gross taxable income, per the gov.br examples.",
   "data": {
     "currency": "BRL",

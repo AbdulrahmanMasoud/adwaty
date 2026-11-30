@@ -31,6 +31,18 @@
       "url": "https://praxiumconsultores.com/blog/cuotas-imss-obrero-patronales-2026"
     }
   ],
+  "method": {
+    "ar": [
+      "ISR = الحصة الثابتة للشريحة + (الدخل − الحد الأدنى للشريحة) × النسبة (جدول المادة ٩٦).",
+      "دعم التوظيف = ١٥٫٠٢٪ × UMA الشهرية، للي دخله لحد ١١٬٤٩٢٫٦٦، وبيتخصم من الـ ISR (مش أقل من صفر).",
+      "IMSS: ٠٫٢٥٪ + ٠٫٣٧٥٪ + ٠٫٦٢٥٪ + ١٫١٢٥٪ من الأجر، و٠٫٤٠٪ على اللي فوق ٣ UMA، والأجر بحد أقصى ٢٥ UMA."
+    ],
+    "en": [
+      "ISR = the band's fixed fee + (income − band floor) × rate (Article 96 table).",
+      "Employment subsidy = 15.02% × monthly UMA for income up to 11,492.66, taken off ISR (not below zero).",
+      "IMSS: 0.25% + 0.375% + 0.625% + 1.125% of salary, plus 0.40% on the part above 3 UMA, with the base capped at 25 UMA."
+    ]
+  },
   "notes": "January uses 15.59% of the 2025 UMA for the subsidy; this models February onward. SBC is approximated by the monthly salary (no integration factor).",
   "data": {
     "currency": "MXN",

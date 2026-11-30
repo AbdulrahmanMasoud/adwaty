@@ -118,9 +118,25 @@
       "Pause or stop whenever you like",
       "Play it back and download"
     ],
-    "reviewedTitle": "Sources and last review",
     "reviewedOn": "We last checked these values against their sources on {date}.",
-    "sourcesLabel": "Sources"
+    "sourcesLabel": "Sources",
+    "methodTitle": "How we calculate it",
+    "reportLead": "If you think something's off in the calculation, or a value has changed, tell us and we'll check it.",
+    "reportOpen": "Spotted a mistake? Tell us",
+    "reportTitle": "Report a calculation mistake",
+    "reportHelp": "We'll attach the inputs and result on screen now, plus the rule versions used, so we can check it exactly.",
+    "reportMessage": "What looks wrong?",
+    "reportMessagePh": "e.g. the rate changed this month, or the result doesn't match my payslip…",
+    "reportEmail": "Your email (optional, if you'd like a reply)",
+    "reportAttached": "What we'll send with the report",
+    "reportSend": "Send report",
+    "reportCancel": "Cancel",
+    "reportDone": "Report received",
+    "reportDoneMsg": "Thanks, we'll check the calculation against the sources.",
+    "reportFail": "Report not sent",
+    "reportFailMsg": "Something went wrong; please try again shortly.",
+    "reportSlow": "Too many reports in a row",
+    "reportSlowMsg": "Wait a little and try again."
   },
   "homeSections": {
     "chooseFile": "Choose files",

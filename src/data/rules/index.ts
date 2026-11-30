@@ -40,6 +40,8 @@ export type RuleSet<T = unknown> = {
   /** YYYY-MM-DD the values took effect, when the source says */
   effectiveFrom?: string;
   sources: RuleSource[];
+  /** plain-language steps shown on the tool page under "how we calculate it" */
+  method: { ar: string[]; en: string[] };
   /** for the reviewer: caveats, pending changes to watch */
   notes?: string;
   data: T;

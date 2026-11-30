@@ -18,6 +18,20 @@
       "url": "https://www.hrsd.gov.sa/ar/ministry-services/services/end-service-benefit-calculator"
     }
   ],
+  "method": {
+    "ar": [
+      "مدة الخدمة بالسنين = السنين + الشهور ÷ ١٢ + الأيام ÷ ٣٦٥.",
+      "المكافأة الكاملة = نص أجر شهر × أول ٥ سنين + أجر شهر كامل × كل سنة بعدهم.",
+      "انتهاء العقد أو الإنهاء من صاحب العمل: المكافأة كاملة.",
+      "الاستقالة: لا شيء قبل سنتين، والثلث من ٢ لـ٥، والثلثين من ٥ لـ١٠، وكاملة بعد ١٠ سنين."
+    ],
+    "en": [
+      "Service in years = years + months ÷ 12 + days ÷ 365.",
+      "Full award = half a month's wage × each of the first 5 years + a full month × each year after.",
+      "Contract end or termination by the employer: full award.",
+      "Resignation: nothing under 2 years, one third for 2–5, two thirds for 5–10, full after 10."
+    ]
+  },
   "data": {
     "firstYears": 5,
     "firstYearsMonths": 0.5,

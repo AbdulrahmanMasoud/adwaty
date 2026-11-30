@@ -18,6 +18,20 @@
       "url": "https://www.egypttelegraph.com/89893"
     }
   ],
+  "method": {
+    "ar": [
+      "أول رقم: القرن (٢ = ١٩٠٠s، ٣ = ٢٠٠٠s).",
+      "الـ٦ أرقام بعده: تاريخ الميلاد (سنة، شهر، يوم)، وبنتأكد إن التاريخ موجود ومش في المستقبل.",
+      "الرقمين بعدهم: كود محافظة الميلاد.",
+      "الرقم الـ١٣: فردي = ذكر، زوجي = أنثى. رقم التحقق الأخير مش بيتراجع لأن طريقته مش منشورة."
+    ],
+    "en": [
+      "First digit: century (2 = 1900s, 3 = 2000s).",
+      "Next 6 digits: birth date (year, month, day), checked to exist and not be in the future.",
+      "Next 2 digits: governorate of birth.",
+      "13th digit: odd = male, even = female. The final check digit isn't verified because its method isn't published."
+    ]
+  },
   "notes": "No official public spec; the check-digit algorithm isn't published, so it isn't validated.",
   "data": {
     "centuries": {

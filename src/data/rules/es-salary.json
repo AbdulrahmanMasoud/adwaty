@@ -39,6 +39,20 @@
       "url": "https://www.oie.es/tramos-irpf/"
     }
   ],
+  "method": {
+    "ar": [
+      "الضمان الاجتماعي = ٦٫٥٪ من الإجمالي، بحد أقصى ٥٬١٠١٫٢٠ في الشهر.",
+      "صافي دخل العمل = الإجمالي − الضمان؛ بيتخصم منه تخفيض دخل العمل (لحد ٧٬٣٠٢) و٢٬٠٠٠ مصاريف = الوعاء.",
+      "الضريبة = (شرايح الدولة + شرايح الإقليم على الوعاء) − (نفس الشرايح على الحد الأدنى الشخصي والعائلي).",
+      "يتخصم بعدها خصم الدخل المنخفض لو الإجمالي لحد ٢٠٬٠٤٨٫٤٥."
+    ],
+    "en": [
+      "Social security = 6.5% of gross, capped at €5,101.20 a month.",
+      "Net work income = gross − social security; minus the work-income reduction (up to €7,302) and €2,000 expenses = taxable base.",
+      "Tax = (state + regional scale on the base) − (the same scales on the personal and family minimum).",
+      "Then the low-income deduction applies if gross is up to €20,048.45."
+    ]
+  },
   "notes": "Annual estimate, not the payroll withholding algorithm. Regional personal minimums (e.g. Andalucía 5,790) and regional deductions aren't modelled; the state minimums are used for both halves. Valencia changed its 2026 scale retroactively (8.8%–29.35%) — add once the table is published. Madrid cuts 0.5 pt from 2027.",
   "data": {
     "currency": "EUR",

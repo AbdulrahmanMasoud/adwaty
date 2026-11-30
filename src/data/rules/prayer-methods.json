@@ -25,6 +25,20 @@
       "url": "https://github.com/batoulapps/adhan-js/blob/master/METHODS.md"
     }
   ],
+  "method": {
+    "ar": [
+      "المواقيت بتتحسب فلكياً من خط العرض والطول والتاريخ.",
+      "الفجر والعشاء = لما الشمس تبقى تحت الأفق بزاوية طريقة الحساب (مثلاً مصر ١٩٫٥° و١٧٫٥°)، وأم القرى العشاء بعد المغرب بـ٩٠ دقيقة و١٢٠ في رمضان.",
+      "العصر = لما ظل الشيء يساوي طوله + ظل الزوال (أو ضعفه على المذهب الحنفي).",
+      "الطريقة الافتراضية لكل مدينة هي الأشهر في دولتها، وتقدر تغيّرها."
+    ],
+    "en": [
+      "Times are calculated astronomically from latitude, longitude and date.",
+      "Fajr and Isha = when the sun is below the horizon by the method's angle (e.g. Egypt 19.5° and 17.5°); Umm al-Qura sets Isha 90 minutes after Maghrib, 120 in Ramadan.",
+      "Asr = when an object's shadow equals its length plus its noon shadow (twice, for Hanafi).",
+      "Each city defaults to its country's usual method; you can change it."
+    ]
+  },
   "notes": "UAE 'Dubai' parameters aren't an official publication. Turkey is an approximation of Diyanet.",
   "data": {
     "byTimeZone": {

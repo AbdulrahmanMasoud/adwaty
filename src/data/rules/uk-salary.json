@@ -27,6 +27,20 @@
       "url": "https://www.cipp.org.uk/resources/news/frozen-thresholds-continue-to-drive-fiscal-drag.html"
     }
   ],
+  "method": {
+    "ar": [
+      "الإعفاء الشخصي ١٢٬٥٧٠، وبيقل جنيه لكل ٢ جنيه فوق ١٠٠ ألف.",
+      "الضريبة على (الإجمالي − الإعفاء): ٢٠٪ لأول ٣٧٬٧٠٠، و٤٠٪ لحد ١٢٥٬١٤٠، و٤٥٪ فوقه.",
+      "التأمين الوطني: ٨٪ بين ١٢٬٥٧٠ و٥٠٬٢٧٠، و٢٪ فوقه.",
+      "الصافي = الإجمالي − الضريبة − التأمين الوطني، والشهري = السنوي ÷ ١٢."
+    ],
+    "en": [
+      "Personal Allowance £12,570, reduced by £1 for every £2 over £100,000.",
+      "Tax on (gross − allowance): 20% on the first £37,700, 40% up to £125,140, 45% above.",
+      "National Insurance: 8% between £12,570 and £50,270, 2% above.",
+      "Net = gross − tax − NI; monthly = yearly ÷ 12."
+    ]
+  },
   "notes": "England, Wales and Northern Ireland only; Scotland has its own bands. Tax year runs 6 April to 5 April.",
   "data": {
     "currency": "GBP",
