@@ -46,7 +46,7 @@ Wait plus job time stays under Cloudflare's 100-second limit.
 
 ### Gotenberg (Office → PDF)
 
-1. **New Application.** Use the same repo with build path `worker/gotenberg`. It is `gotenberg/gotenberg:8.30-libreoffice` plus Arabic fonts (Noto, Amiri, KACST). Give it no domain.
+1. **New Application.** Use the same repo with build path `worker/gotenberg`. It is `gotenberg/gotenberg:8.30-libreoffice` plus Arabic fonts (Noto, Amiri). Give it no domain.
 2. **Resources.** Set the memory limit to `1G`. LibreOffice restarts every 10 files to give memory back.
 3. **On the worker.** Set `GOTENBERG_URL=http://<gotenberg service name>:3000`.
 

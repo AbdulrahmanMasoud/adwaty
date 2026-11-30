@@ -7,7 +7,7 @@ FROM gotenberg/gotenberg:8.30-libreoffice
 USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      fonts-noto-core fonts-hosny-amiri fonts-kacst \
+      fonts-noto-core fonts-hosny-amiri \
  && rm -rf /var/lib/apt/lists/* \
  && fc-cache -f
 USER gotenberg
