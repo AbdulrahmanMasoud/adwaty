@@ -297,10 +297,10 @@ export const TOOLS: readonly ToolDef[] = [
     id: "remove-bg",
     category: "image",
     icon: "WandSparkles",
-    status: "soon",
-    engine: "browser",
+    status: "live",
+    engine: "server",
     effort: "m",
-    lib: "@imgly/background-removal (\u0641\u064a \u0627\u0644\u0645\u062a\u0635\u0641\u062d)",
+    lib: "IS-Net (DIS) + ONNX Runtime (Go worker)",
   },
   {
     id: "compress-to-size",

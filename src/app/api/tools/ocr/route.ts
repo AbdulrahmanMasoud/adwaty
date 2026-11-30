@@ -1,5 +1,5 @@
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { callWorker } from "@/lib/worker";
+import { callWorker, uploadedImage } from "@/lib/worker";
 import { OCR_LANGS, OCR_MAX_BYTES } from "@/tools/engine/ocr";
 
 const LAYOUTS = new Set(["auto", "block"]);
@@ -13,22 +13,11 @@ export async function POST(request: Request) {
   const { ok } = await rateLimit(`ocr:${clientIp(request.headers)}`, 30, 600);
   if (!ok) return Response.json({ error: "rate_limited" }, { status: 429 });
 
-  let form: FormData;
-  try {
-    form = await request.formData();
-  } catch {
-    return Response.json({ error: "bad_body" }, { status: 400 });
-  }
-  const file = form.get("file");
-  const lang = String(form.get("lang") ?? "");
-  const layout = String(form.get("layout") ?? "auto");
+  const up = await uploadedImage(request, OCR_MAX_BYTES);
+  if (!up.ok) return Response.json({ error: up.error }, { status: up.status });
+  const lang = String(up.form.get("lang") ?? "");
+  const layout = String(up.form.get("layout") ?? "auto");
 
-  if (!(file instanceof Blob))
-    return Response.json({ error: "bad_body" }, { status: 400 });
-  if (file.size > OCR_MAX_BYTES)
-    return Response.json({ error: "too_big" }, { status: 413 });
-  if (!["image/jpeg", "image/png"].includes(file.type))
-    return Response.json({ error: "unsupported" }, { status: 415 });
   const parts = lang.split("+");
   if (
     parts.length > 3 ||
@@ -38,7 +27,7 @@ export async function POST(request: Request) {
   if (!LAYOUTS.has(layout))
     return Response.json({ error: "bad_layout" }, { status: 400 });
 
-  const res = await callWorker<{ text: string }>("/v1/ocr", file, {
+  const res = await callWorker<{ text: string }>("/v1/ocr", up.file, {
     lang,
     layout,
   });

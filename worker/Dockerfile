@@ -1,12 +1,24 @@
 # syntax=docker/dockerfile:1.7
-# Heavy-tools worker (OCR). Internal service: deploy it in Dokploy on the same
+# Heavy-tools worker (OCR, background removal). Internal service: deploy it in Dokploy on the same
 # network as the app, without a public domain. See worker/README.md.
 
 FROM golang:1.24-bookworm AS build
 WORKDIR /src
-COPY go.mod ./
+COPY go.mod go.sum ./
+RUN go mod download
 COPY *.go ./
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /worker .
+# cgo: onnxruntime_go loads libonnxruntime at runtime through its C API
+RUN CGO_ENABLED=1 go build -trimpath -ldflags="-s -w" -o /worker .
+
+# ONNX Runtime 1.31.1 (MIT). Taken from the onnxruntime-node npm package,
+# which ships the same official shared library; pinned by checksum.
+FROM debian:bookworm-slim AS ort
+ARG TARGETARCH
+ADD --checksum=sha256:d7a3de2b1bba92614abc74af909cc0ba4f4dd5347735418794edeb58cfef2d22 \
+  https://registry.npmjs.org/onnxruntime-node/-/onnxruntime-node-1.31.1.tgz /tmp/ort.tgz
+RUN arch=$([ "$TARGETARCH" = "arm64" ] && echo arm64 || echo x64) \
+ && tar -xzf /tmp/ort.tgz -C /tmp package/bin/napi-v6/linux/$arch/libonnxruntime.so.1 \
+ && mv /tmp/package/bin/napi-v6/linux/$arch/libonnxruntime.so.1 /libonnxruntime.so
 
 FROM debian:bookworm-slim
 RUN apt-get update \
@@ -27,6 +39,13 @@ ADD --checksum=sha256:e0c3338dc17503dc7d335a507c9ae01b2b46cfd07561171e1e1ac55d85
 ADD --checksum=sha256:1f6596041ffb4cd5094e5f98764db43cfde04edb8f02b988f90ebc1353ac73b8 $TESSDATA/ind.traineddata $TESSDATA_PREFIX/
 RUN chmod 644 $TESSDATA_PREFIX/*.traineddata
 
+# IS-Net general-use (DIS, Apache-2.0), the ONNX export distributed by rembg
+ADD --checksum=sha256:60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a \
+  https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx /models/isnet-general-use.onnx
+RUN chmod 644 /models/*.onnx
+ENV BG_MODEL=/models/isnet-general-use.onnx ORT_LIB=/usr/local/lib/libonnxruntime.so
+
+COPY --from=ort /libonnxruntime.so /usr/local/lib/libonnxruntime.so
 COPY --from=build /worker /usr/local/bin/worker
 USER nobody
 ENV PORT=8080

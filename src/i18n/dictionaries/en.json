@@ -2178,6 +2178,14 @@
       "hint": "A clearer photo gives better text: shoot the page flat and well lit. Eastern Arabic digits (١٢٣) and handwriting are less accurate.",
       "result": "Extracted text",
       "review": "Check the text before you use it; you can edit it here."
+    },
+    "removeBg": {
+      "background": "Background",
+      "transparent": "Transparent",
+      "white": "White",
+      "color": "Colour",
+      "pick": "Background colour",
+      "hint": "We send a small copy to the server to find the outline of the subject, then cut the full-quality original on your device. Change the background after cutting and press the button again; nothing new is uploaded."
     }
   }
 }

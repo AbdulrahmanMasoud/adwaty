@@ -15,6 +15,7 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
+	"sync/atomic"
 	"syscall"
 	"time"
 )
@@ -29,6 +30,9 @@ type config struct {
 	waitLimit   time.Duration
 	jobLimit    time.Duration
 	tesseract   string
+	ortLib      string
+	bgModel     string
+	threads     int
 }
 
 func env(k, def string) string {
@@ -58,12 +62,17 @@ func loadConfig() config {
 		waitLimit: time.Duration(envInt("WORKER_WAIT_SECONDS", 45)) * time.Second,
 		jobLimit:  time.Duration(envInt("WORKER_JOB_SECONDS", 40)) * time.Second,
 		tesseract: env("TESSERACT_BIN", "tesseract"),
+		ortLib:    env("ORT_LIB", "/usr/local/lib/libonnxruntime.so"),
+		bgModel:   os.Getenv("BG_MODEL"),
+		// threads per model run; the gate already limits runs
+		threads: envInt("WORKER_THREADS", 2),
 	}
 }
 
 type server struct {
 	cfg  config
 	gate *Gate
+	seg  atomic.Pointer[Segmenter] // nil until the model has loaded
 	log  *slog.Logger
 }
 
@@ -75,6 +84,7 @@ func (s *server) routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /health", s.health)
 	mux.Handle("POST /v1/ocr", s.auth(http.HandlerFunc(s.ocr)))
+	mux.Handle("POST /v1/remove-bg", s.auth(http.HandlerFunc(s.removeBg)))
 	return mux
 }
 
@@ -94,6 +104,7 @@ func (s *server) health(w http.ResponseWriter, _ *http.Request) {
 	running, waiting := s.gate.Stats()
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok": true, "running": running, "waiting": waiting,
+		"removeBg": s.seg.Load() != nil,
 	})
 }
 
@@ -123,9 +134,23 @@ func main() {
 		log.Error("WORKER_TOKEN is required")
 		os.Exit(1)
 	}
+	app := newServer(cfg, log)
+	if cfg.bgModel != "" {
+		// loading takes several seconds; serve OCR meanwhile
+		go func() {
+			started := time.Now()
+			seg, err := NewSegmenter(cfg.ortLib, cfg.bgModel, cfg.threads)
+			if err != nil {
+				log.Error("remove-bg model", "err", err) // remove-bg stays "unavailable"
+				return
+			}
+			app.seg.Store(seg)
+			log.Info("remove-bg model loaded", "ms", time.Since(started).Milliseconds())
+		}()
+	}
 	srv := &http.Server{
 		Addr:              cfg.addr,
-		Handler:           newServer(cfg, log).routes(),
+		Handler:           app.routes(),
 		ReadHeaderTimeout: 10 * time.Second,
 		ReadTimeout:       60 * time.Second,
 		WriteTimeout:      cfg.waitLimit + cfg.jobLimit + 15*time.Second,

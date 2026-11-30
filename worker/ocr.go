@@ -80,13 +80,8 @@ func (s *server) ocr(w http.ResponseWriter, r *http.Request) {
 	}
 
 	queued := time.Now()
-	waitCtx, cancelWait := context.WithTimeout(r.Context(), s.cfg.waitLimit)
-	release, err := s.gate.Acquire(waitCtx)
-	cancelWait()
-	if err != nil {
-		if r.Context().Err() == nil {
-			writeErr(w, http.StatusServiceUnavailable, "busy")
-		}
+	release, ok := s.acquire(w, r)
+	if !ok {
 		return
 	}
 	defer release()

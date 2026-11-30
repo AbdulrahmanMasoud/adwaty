@@ -6,7 +6,7 @@ import { TextArea } from "@/components/ui/fields";
 import { FileTool } from "@/components/tools/file-tool";
 import { useTool } from "@/components/tools/tool-context";
 import { intlLocale } from "@/i18n/format";
-import { ToolError, type ToolErrorCode } from "@/tools/engine/errors";
+import { ToolError } from "@/tools/engine/errors";
 import { baseName, isImage } from "@/tools/engine/files";
 import { canvas, decode, toBlob } from "@/tools/engine/image-edit";
 import {
@@ -16,16 +16,8 @@ import {
   ocrScale,
   type OcrLang,
 } from "@/tools/engine/ocr";
+import { postTool } from "@/tools/engine/server-tool";
 import { CopyButton, Panel } from "./shared";
-
-/** Server error codes → messages the tool already knows how to show. */
-const SERVER_ERRORS: Record<string, ToolErrorCode> = {
-  rate_limited: "rateLimited",
-  busy: "serverBusy",
-  timeout: "serverTimeout",
-  too_big: "tooLarge",
-  too_many_pixels: "tooLarge",
-};
 
 /**
  * Decode in the browser (so any format the browser opens works), fit the
@@ -55,18 +47,8 @@ async function recognise(file: File, lang: string, layout: string) {
   form.set("file", await prepare(file), "image.jpg");
   form.set("lang", lang);
   form.set("layout", layout);
-  let res: Response;
-  try {
-    res = await fetch("/api/tools/ocr", { method: "POST", body: form });
-  } catch {
-    throw new ToolError("serverDown");
-  }
-  const json = (await res.json().catch(() => ({}))) as {
-    text?: string;
-    error?: string;
-  };
-  if (!res.ok)
-    throw new ToolError(SERVER_ERRORS[json.error ?? ""] ?? "serverDown");
+  const res = await postTool("/api/tools/ocr", form);
+  const json = (await res.json()) as { text?: string };
   return json.text ?? "";
 }
 

@@ -137,3 +137,73 @@ func TestOCRHandler(t *testing.T) {
 		t.Fatalf("ok: %d %q", rec.Code, rec.Body.String())
 	}
 }
+
+func TestTensorNormalises(t *testing.T) {
+	src := image.NewNRGBA(image.Rect(0, 0, 3, 2))
+	for i := range src.Pix {
+		src.Pix[i] = 255
+	}
+	out := tensor(src, 4)
+	if len(out) != 3*4*4 {
+		t.Fatalf("len %d", len(out))
+	}
+	// white → (1 - mean) / std in every channel plane
+	for c := 0; c < 3; c++ {
+		want := (1 - bgMean[c]) / bgStd[c]
+		if got := out[c*16+5]; got < want-1e-5 || got > want+1e-5 {
+			t.Errorf("channel %d = %v, want %v", c, got, want)
+		}
+	}
+}
+
+func TestMaskImageStretchesAndScales(t *testing.T) {
+	// left half 0.2, right half 0.6 → stretched to 0 and 255
+	prob := []float32{0.2, 0.6, 0.2, 0.6}
+	m := maskImage(prob, 2, 4, 2)
+	if m.Bounds().Dx() != 4 || m.Bounds().Dy() != 2 {
+		t.Fatalf("size %v", m.Bounds())
+	}
+	if m.GrayAt(0, 0).Y != 0 || m.GrayAt(3, 1).Y != 255 {
+		t.Fatalf("edges %d %d", m.GrayAt(0, 0).Y, m.GrayAt(3, 1).Y)
+	}
+}
+
+func TestRemoveBgWithoutModel(t *testing.T) {
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("POST", "/v1/remove-bg", bytes.NewReader(pngBytes(4, 4)))
+	req.Header.Set("Authorization", "Bearer secret")
+	testServer(t).ServeHTTP(rec, req)
+	if rec.Code != 503 {
+		t.Fatalf("got %d", rec.Code)
+	}
+}
+
+// Runs the real model when BG_MODEL and ORT_LIB point at it.
+func TestRemoveBgModel(t *testing.T) {
+	model, lib := os.Getenv("BG_MODEL"), os.Getenv("ORT_LIB")
+	if model == "" || lib == "" {
+		t.Skip("BG_MODEL / ORT_LIB not set")
+	}
+	seg, err := NewSegmenter(lib, model, 2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// dark square on white: the square is the subject
+	img := image.NewNRGBA(image.Rect(0, 0, 300, 200))
+	for i := range img.Pix {
+		img.Pix[i] = 255
+	}
+	for y := 60; y < 140; y++ {
+		for x := 110; x < 190; x++ {
+			o := img.PixOffset(x, y)
+			img.Pix[o], img.Pix[o+1], img.Pix[o+2] = 200, 30, 30
+		}
+	}
+	m, err := seg.Mask(context.Background(), img)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if m.GrayAt(150, 100).Y < 200 || m.GrayAt(10, 10).Y > 50 {
+		t.Fatalf("centre %d corner %d", m.GrayAt(150, 100).Y, m.GrayAt(10, 10).Y)
+	}
+}
