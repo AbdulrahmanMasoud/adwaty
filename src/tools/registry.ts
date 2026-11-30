@@ -153,10 +153,10 @@ export const TOOLS: readonly ToolDef[] = [
     id: "ocr",
     category: "pdf",
     icon: "ScanText",
-    status: "soon",
-    engine: "browser",
+    status: "live",
+    engine: "server",
     effort: "m",
-    lib: "tesseract.js (\u064a\u062f\u0639\u0645 \u0627\u0644\u0639\u0631\u0628\u064a\u0629)",
+    lib: "Tesseract 5 + tessdata_best (Go worker)",
   },
   {
     id: "protect-pdf",

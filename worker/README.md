@@ -1,0 +1,46 @@
+# adwaty-worker
+
+Go service for the tools that are too heavy for the browser. It does OCR now (Tesseract 5 + `tessdata_best`). Background removal and Office conversion will be added to the same queue next.
+
+- **Internal only.** The Next.js app is its only client, through `/api/tools/*` with `WORKER_TOKEN`. Don't give it a public domain.
+- **One queue for all heavy jobs.** `WORKER_CONCURRENCY` jobs run at a time and `WORKER_QUEUE` more may wait. Anything beyond that gets `503 busy` at once.
+- **Nothing is stored.** Images go to Tesseract on stdin, and the text comes back on stdout.
+
+## API
+
+| Method | Path                               | Body                       | Response                                     |
+| ------ | ---------------------------------- | -------------------------- | -------------------------------------------- |
+| GET    | `/health`                          |                            | `{ok, running, waiting}`                     |
+| POST   | `/v1/ocr?lang=ara+eng&layout=auto` | JPEG or PNG, `Bearer` auth | `{text, ms}` or `{error}` (busy, too_big, …) |
+
+- `lang` takes up to three of: `ara eng fra spa deu por tur ind`.
+- `layout` is `auto` or `block`.
+
+## Settings
+
+| Variable                | Default | Meaning                                                  |
+| ----------------------- | ------- | -------------------------------------------------------- |
+| `WORKER_TOKEN`          | —       | Required; the same value goes in the app's env           |
+| `WORKER_CONCURRENCY`    | 1       | Jobs at once (2-core VPS: keep 1 so the site has a core) |
+| `WORKER_QUEUE`          | 8       | Jobs allowed to wait                                     |
+| `WORKER_WAIT_SECONDS`   | 45      | Longest wait in the queue                                |
+| `WORKER_JOB_SECONDS`    | 40      | Longest single job                                       |
+| `WORKER_MAX_MB`         | 10      | Upload limit                                             |
+| `WORKER_MAX_MEGAPIXELS` | 40      | Pixel limit, checked before decoding                     |
+
+Wait plus job time stays under Cloudflare's 100-second limit.
+
+## Dokploy
+
+1. **New Application.** Use this repo with build path `worker` and the `Dockerfile` in that folder. Give it no domain.
+2. **Environment.** Set `WORKER_TOKEN` to a long random value, for example from `openssl rand -hex 32`.
+3. **Advanced → Resources.** Set the memory limit to `1536M` and the CPU limit to `1`.
+4. **The app's environment.** Set `WORKER_URL=http://<worker service name>:8080` and the same `WORKER_TOKEN`.
+
+## Local
+
+```sh
+cd worker && go test ./...
+WORKER_TOKEN=dev go run .        # needs tesseract + traineddata installed
+# app: WORKER_URL=http://localhost:8080 WORKER_TOKEN=dev npm run dev
+```

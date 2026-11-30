@@ -29,6 +29,7 @@ const aud2 = () => import("@/tools/live/audio-more-tools");
 const idp = () => import("@/tools/live/id-pay-tools");
 const labor = () => import("@/tools/live/labor-tools");
 const passport = () => import("@/tools/live/passport-photo");
+const ocr = () => import("@/tools/live/ocr-tool");
 const islamic = () => import("@/tools/live/islamic-tools");
 const salary = () => import("@/tools/live/salary-tools");
 
@@ -178,6 +179,7 @@ const COMPONENTS: Record<string, ComponentType> = {
   aguinaldo: dynamic(() => labor().then((m) => m.Aguinaldo)),
   "thr-calc": dynamic(() => labor().then((m) => m.ThrCalc)),
   "passport-photo": dynamic(() => passport().then((m) => m.PassportPhoto)),
+  ocr: dynamic(() => ocr().then((m) => m.OcrTool)),
   "egypt-salary": dynamic(() => salary().then((m) => m.EgyptSalary)),
   "uk-salary": dynamic(() => salary().then((m) => m.UkSalary)),
   "india-salary": dynamic(() => salary().then((m) => m.IndiaSalary)),

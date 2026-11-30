@@ -26,6 +26,10 @@ export type ToolErrorCode =
   | "noFields"
   | "emptyText"
   | "needTwo"
+  | "rateLimited"
+  | "serverBusy"
+  | "serverTimeout"
+  | "serverDown"
   | "unknown";
 
 export class ToolError extends Error {

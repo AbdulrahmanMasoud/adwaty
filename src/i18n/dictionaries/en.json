@@ -99,7 +99,7 @@
     ],
     "privacyTitle": "Your files never leave your device",
     "privacyBody": "Processing happens inside your browser, so nothing is uploaded to our servers. It's faster, more private and free without limits.",
-    "privacyServer": "This tool runs on our servers. Files are encrypted and deleted automatically after one hour.",
+    "privacyServer": "This tool runs on our server: the file is sent encrypted, processed in memory, and never stored or logged.",
     "related": "Related tools",
     "soonBadge": "In development",
     "soonTitle": "This tool is on the way",
@@ -108,7 +108,7 @@
     "notify": "Notify me",
     "notifyDone": "You're on the list",
     "notifyDoneMsg": "We'll email you when it launches",
-    "privacyServerTitle": "Encrypted and deleted after an hour",
+    "privacyServerTitle": "Processed, then gone",
     "notifyFail": "Couldn't sign you up",
     "notifyFailMsg": "Something went wrong on our side. Try again in a minute.",
     "notifySlow": "Too many tries",
@@ -227,7 +227,11 @@
       "badRange": "The smallest size must be below the largest",
       "noFields": "This file has no fillable fields",
       "emptyText": "Type some text first",
-      "needTwo": "Pick exactly two files"
+      "needTwo": "Pick exactly two files",
+      "rateLimited": "Too many requests in a row. Wait a few minutes and try again.",
+      "serverBusy": "The server is busy right now. Try again in a moment.",
+      "serverTimeout": "This took longer than allowed. Try a smaller or clearer image.",
+      "serverDown": "We couldn't reach the server. Try again in a moment."
     },
     "compress": {
       "quality": "Quality",
@@ -2165,6 +2169,15 @@
       "base": "Taxable base",
       "lowIncome": "Includes a €{x} low-income deduction (2026).",
       "note": "Annual estimate for a permanent contract: 6.5% social security up to €5,101.20 a month, then the work-income reduction and €2,000 expenses, and the €5,550 personal minimum (plus half of each child's minimum, assuming two parents share it). Regional deductions aren't included, and actual monthly withholding can differ a little."
+    },
+    "ocr": {
+      "lang": "Text language",
+      "layout": "Page layout",
+      "layoutAuto": "Automatic (columns, paragraphs)",
+      "layoutBlock": "Single block (receipt, screenshot)",
+      "hint": "A clearer photo gives better text: shoot the page flat and well lit. Eastern Arabic digits (١٢٣) and handwriting are less accurate.",
+      "result": "Extracted text",
+      "review": "Check the text before you use it; you can edit it here."
     }
   }
 }
