@@ -1,12 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Choice, Segmented } from "@/components/ui/choice";
-import { RangeField } from "@/components/ui/fields";
+import { RangeField, Toggle } from "@/components/ui/fields";
+import { AlertBox } from "@/components/ui/toast";
+import { errorMessage } from "@/components/tools/tool-context";
 import { FileTool } from "@/components/tools/file-tool";
 import { useTool } from "@/components/tools/tool-context";
 import { fill, formatDecimal, formatNumber, intlLocale } from "@/i18n/format";
 import { baseName, isImage } from "@/tools/engine/files";
+import { cutout, fetchMask } from "@/tools/engine/cutout";
+import { ToolError, toToolError } from "@/tools/engine/errors";
 import { decode } from "@/tools/engine/image-edit";
 import {
   drawGuides,
@@ -21,6 +25,66 @@ import { Stage, useBitmap, useFirstFile } from "./image-stage";
 
 const IMG = { kind: "image" as const, accept: isImage, acceptAttr: "image/*" };
 const PRINT_DPI = 600;
+/** what "white" and "light" backgrounds are filled with */
+const BG_FILL = { white: "#ffffff", light: "#eeeeee" } as const;
+
+/**
+ * The photo with its background swapped for the spec's colour. The mask is
+ * fetched once per file; switching country only re-composes on the device.
+ */
+function useCleanBackground(
+  file: File | undefined,
+  bmp: ImageBitmap | null,
+  on: boolean,
+  fill: string,
+) {
+  const [mask, setMask] = useState<{ file: File; bmp: ImageBitmap } | null>(
+    null,
+  );
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  const [clean, setClean] = useState<ImageBitmap | null>(null);
+  const ready = mask && mask.file === file ? mask.bmp : null;
+
+  useEffect(() => {
+    if (!on || !bmp || !file || ready) return;
+    let cancelled = false;
+    // a request starts here; its result arrives later
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setBusy(true);
+    setError(null);
+    fetchMask(bmp)
+      .then((m) => {
+        if (cancelled) return m.close();
+        setMask((old) => (old?.bmp.close(), { file, bmp: m }));
+      })
+      .catch((e) => !cancelled && setError(e))
+      .finally(() => !cancelled && setBusy(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [on, bmp, file, ready]);
+
+  useEffect(() => {
+    if (!on || !bmp || !ready) return;
+    let made: ImageBitmap | null = null;
+    let cancelled = false;
+    const c = cutout(bmp, ready, fill);
+    createImageBitmap(c).then((b) => {
+      c.width = c.height = 0;
+      if (cancelled) return b.close();
+      made = b;
+      setClean(b);
+    });
+    return () => {
+      cancelled = true;
+      setClean(null);
+      made?.close();
+    };
+  }, [on, bmp, ready, fill]);
+
+  return { clean: on ? clean : null, busy: on && busy, error: on && error };
+}
 
 export function PassportPhoto() {
   const { t, locale } = useTool();
@@ -28,6 +92,7 @@ export function PassportPhoto() {
   const [file, onFilesChange] = useFirstFile();
   const bmp = useBitmap(file);
   const [id, setId] = useState(locale === "ar" ? "eg" : "us");
+  const [swapBg, setSwapBg] = useState(false);
   const [paper, setPaper] = useState<keyof typeof PAPERS>("4x6");
   const [v, setV] = useState<View>({ zoom: 1, ox: 0, oy: -0.3, rotate: 0 });
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(
@@ -42,6 +107,9 @@ export function PassportPhoto() {
       ? p.schengen
       : `${regions.of(sid.toUpperCase()) ?? sid} · ${p.docs[sid as "us"]}`;
   const mm = (n: number) => formatDecimal(locale, n, 1);
+  const bg = useCleanBackground(file, bmp, swapBg, BG_FILL[spec.bg]);
+  // the photo every frame is cut from: cleaned when asked and ready
+  const source = bg.clean ?? bmp;
 
   return (
     <FileTool
@@ -49,11 +117,15 @@ export function PassportPhoto() {
       multiple={false}
       onFilesChange={onFilesChange}
       run={async ([f]) => {
-        const src = await decode(f);
+        // still cutting (a second or two) or it failed: don't print the old background
+        if (swapBg && !bg.clean)
+          throw bg.error ? toToolError(bg.error) : new ToolError("serverBusy");
+        const own = bg.clean ? null : await decode(f);
+        const src = bg.clean ?? own!;
         const k = PRINT_DPI / 25.4;
         const photo = framePhoto(src, spec, v, k);
         const digital = spec.px ? framePhoto(src, spec, v, 0, spec.px) : null;
-        src.close();
+        own?.close();
         const sheet = photoSheet(photo, spec, paper);
         const name = baseName(f.name);
         const out = digital ?? photo;
@@ -78,13 +150,14 @@ export function PassportPhoto() {
         return results;
       }}
       preview={
-        bmp && (
+        bmp &&
+        source && (
           <div className="space-y-2">
             <Stage
               cursor="move"
-              deps={[bmp, v, id]}
+              deps={[source, v, id]}
               draw={() => {
-                const c = framePhoto(bmp, spec, v, 360 / spec.h);
+                const c = framePhoto(source, spec, v, 360 / spec.h);
                 drawGuides(c, spec);
                 return c;
               }}
@@ -150,6 +223,19 @@ export function PassportPhoto() {
               </>
             )}
           </dl>
+          <Toggle label={p.swapBg} checked={swapBg} onChange={setSwapBg} />
+          {bg.busy && (
+            <p role="status" className="text-sm text-stone-500">
+              {p.swapBgBusy}
+            </p>
+          )}
+          {bg.error && (
+            <AlertBox
+              kind="warn"
+              title={p.swapBgFail}
+              message={errorMessage(t, toToolError(bg.error))}
+            />
+          )}
           <RangeField
             label={p.zoom}
             value={Math.round(v.zoom * 100)}

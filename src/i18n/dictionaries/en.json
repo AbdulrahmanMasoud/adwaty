@@ -2002,7 +2002,10 @@
       },
       "guideHint": "Drag and zoom until the top of your head sits on the top line, your chin falls inside the shaded band, and your nose is on the centre line.",
       "hint": "Take the photo against a plain wall in the required background colour, with even light; the tool doesn't replace backgrounds yet. Print the sheet at actual size (100%), with no scaling. Sizes checked against each authority's site in November 2026; acceptance is always the authority's call.",
-      "sheetNote": "{n} photos on {paper}"
+      "sheetNote": "{n} photos on {paper}",
+      "swapBg": "Replace the background with the required colour",
+      "swapBgBusy": "Removing the background… a second or two.",
+      "swapBgFail": "Couldn't replace the background"
     },
     "prayerTimes": {
       "city": "City",
