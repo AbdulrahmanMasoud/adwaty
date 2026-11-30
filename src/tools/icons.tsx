@@ -124,10 +124,14 @@ import {
   FileStack,
   IdCard,
   PenLine,
+  Briefcase,
+  Gift,
   type LucideIcon,
 } from "lucide-react";
 
 const ICONS = {
+  Briefcase,
+  Gift,
   FileDown,
   FileStack,
   IdCard,

@@ -417,7 +417,7 @@
   },
   "vat": {
     "name": "VAT calculator",
-    "desc": "Egypt 14% and Saudi Arabia 15%"
+    "desc": "Rates for Egypt, the Gulf, Europe, Mexico, Indonesia and India"
   },
   "loan": {
     "name": "Loan calculator",
@@ -678,5 +678,25 @@
   "upi-qr": {
     "name": "UPI QR code",
     "desc": "A payment QR for any UPI app in India"
+  },
+  "egypt-national-id": {
+    "name": "Egyptian national ID reader",
+    "desc": "Birth date, governorate and sex from the number"
+  },
+  "uae-gratuity": {
+    "name": "UAE gratuity calculator",
+    "desc": "End-of-service pay under Article 51"
+  },
+  "ksa-end-of-service": {
+    "name": "Saudi end-of-service calculator",
+    "desc": "Including resignation shares (Article 85)"
+  },
+  "aguinaldo": {
+    "name": "Aguinaldo calculator (Mexico)",
+    "desc": "December bonus under Article 87 LFT"
+  },
+  "thr-calc": {
+    "name": "THR calculator (Indonesia)",
+    "desc": "Religious holiday allowance by service length"
   }
 }

@@ -391,14 +391,15 @@
       "amountNet": "Amount before VAT",
       "amountGross": "Amount including VAT",
       "rate": "VAT rate",
-      "egypt": "Egypt · 14%",
-      "saudi": "Saudi Arabia · 15%",
-      "uae": "UAE · 5%",
       "custom": "Other rate",
       "customRate": "Rate",
       "net": "Before VAT",
       "tax": "VAT",
-      "total": "Total with VAT"
+      "total": "Total with VAT",
+      "luxury": "luxury goods",
+      "indonesiaNote": "Indonesia's statutory rate is 12%, but for ordinary goods it applies to 11/12 of the price, so the effective rate is 11%. The full 12% applies to luxury goods subject to luxury tax.",
+      "indiaNote": "India has three main GST slabs since September 2025: 5%, 18% and 40%. Check your item's slab before invoicing.",
+      "checked": "Standard rates checked in November 2026. Some goods have a reduced, zero or exempt rate."
     },
     "loan": {
       "amount": "Loan amount",
@@ -1864,6 +1865,87 @@
       "screen": "Screen size",
       "agent": "User agent",
       "hint": "This is the address websites see. With a VPN you'll see the VPN's address. We don't store it."
+    },
+    "labor": {
+      "start": "Start date",
+      "end": "End date",
+      "service": "Service (years)",
+      "ymd": "{y} years, {m} months, {d} days",
+      "badRange": "The end date has to be after the start date"
+    },
+    "uaeGratuity": {
+      "basic": "Basic monthly salary (AED)",
+      "unpaid": "Unpaid leave days",
+      "gratuity": "End-of-service gratuity",
+      "days": "Days of pay earned",
+      "notEligible": "No gratuity yet",
+      "notEligibleMsg": "Gratuity is due after at least one year of continuous service, not counting unpaid leave.",
+      "capped": "The gratuity hit the legal cap: two years of basic salary.",
+      "note": "Based on Article 51 of Federal Decree-Law 33 of 2021: 21 days of basic pay per year for the first 5 years, 30 days per year after that, with a day's pay = basic salary ÷ 30. An estimate; your contract or employer may offer better terms."
+    },
+    "ksaEndOfService": {
+      "wage": "Last monthly wage (SAR)",
+      "reason": "How the job ended",
+      "reasons": {
+        "end": "Contract ended or employer terminated",
+        "resign": "Resignation"
+      },
+      "award": "End-of-service award",
+      "share": "Share you get",
+      "shares": {
+        "0": "None",
+        "1": "One third",
+        "2": "Two thirds",
+        "3": "Full"
+      },
+      "full": "Full award before the share",
+      "under2": "Resigning before 2 years of service earns no award.",
+      "note": "Based on Articles 84 and 85 of the Saudi Labor Law: half a month's wage per year for the first 5 years, a full month per year after that, with parts of a year pro rata. On resignation: one third for 2–5 years, two thirds for 5–10, full after 10. Wage means the last actual wage including fixed allowances. An estimate."
+    },
+    "aguinaldo": {
+      "per": "Salary",
+      "month": "Monthly",
+      "day": "Daily",
+      "monthly": "Monthly salary (MXN)",
+      "dailyIn": "Daily wage (MXN)",
+      "days": "Aguinaldo days",
+      "worked": "Days worked this year",
+      "amount": "Your aguinaldo",
+      "daily": "Daily wage",
+      "full": "For a full year",
+      "min": "The law sets at least 15 days.",
+      "note": "Based on Article 87 of Mexico's Federal Labor Law: at least 15 days' pay, paid before December 20, pro rata for part of a year. Daily wage = monthly ÷ 30. Amount before tax."
+    },
+    "thrCalc": {
+      "wage": "Monthly wage (base + fixed allowances)",
+      "months": "Months of continuous service",
+      "amount": "Holiday allowance (THR)",
+      "share": "Share",
+      "none": "No THR yet",
+      "noneMsg": "THR is due after at least one month of continuous service.",
+      "note": "Based on Indonesian Manpower Regulation 6 of 2016: 12 months or more = one full month's wage; less than that = months ÷ 12 × a month's wage. Amount before tax."
+    },
+    "egyptNationalId": {
+      "number": "National ID number (14 digits)",
+      "invalid": "Not a valid number",
+      "reasons": {
+        "length": "An Egyptian national ID has exactly 14 digits",
+        "century": "The first digit has to be 2 (born 1900s) or 3 (born 2000s)",
+        "date": "The birth date inside the number doesn't exist",
+        "future": "The birth date inside the number is in the future",
+        "gov": "Unknown governorate code"
+      },
+      "birth": "Date of birth",
+      "age": "Age",
+      "years": "{n} years",
+      "gov": "Governorate of birth",
+      "gender": "Sex",
+      "male": "Male",
+      "female": "Female",
+      "hint": "The number is read on your device; nothing is sent anywhere.",
+      "caveat": "This only reads what's encoded in the number. It doesn't prove the number was issued; only the Civil Status Organization can confirm that.",
+      "layoutTitle": "What the digits mean",
+      "layout": "The first digit is the century (2 = 1900–1999, 3 = 2000–2099), then 6 digits for the birth date (year, month, day), then 2 digits for the governorate of birth (88 for births abroad), then 4 serial digits, where the 13th digit gives the sex (odd = male, even = female), and a final check digit."
     }
   }
 }

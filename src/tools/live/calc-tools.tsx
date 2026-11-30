@@ -358,38 +358,74 @@ export function DiscountCalc() {
 
 /* ================= VAT ================= */
 
+/** Standard rates, checked against PwC tax summaries (Nov 2026). */
+const VAT_PRESETS = [
+  { id: "eg", region: "EG", rate: 14 },
+  { id: "sa", region: "SA", rate: 15 },
+  { id: "ae", region: "AE", rate: 5 },
+  { id: "om", region: "OM", rate: 5 },
+  { id: "bh", region: "BH", rate: 10 },
+  { id: "jo", region: "JO", rate: 16 },
+  { id: "ma", region: "MA", rate: 20 },
+  { id: "gb", region: "GB", rate: 20 },
+  { id: "es", region: "ES", rate: 21 },
+  { id: "mx", region: "MX", rate: 16 },
+  { id: "id", region: "ID", rate: 11 },
+  { id: "id-lux", region: "ID", rate: 12, luxury: true },
+  { id: "in-5", region: "IN", rate: 5 },
+  { id: "in-18", region: "IN", rate: 18 },
+  { id: "in-40", region: "IN", rate: 40 },
+] as const;
+
+type VatPreset = (typeof VAT_PRESETS)[number]["id"] | "custom";
+
 export function VatCalc() {
   const { t, locale } = useTool();
   const v = t.vat;
   const [amount, setAmount] = useState<number | "">(1000);
-  const [preset, setPreset] = useState<"14" | "15" | "5" | "custom">("14");
+  const [preset, setPreset] = useState<VatPreset>(
+    locale === "ar" ? "eg" : "gb",
+  );
   const [custom, setCustom] = useState<number | "">(10);
   const [mode, setMode] = useState<"add" | "remove">("add");
-  const rate = preset === "custom" ? custom : Number(preset);
+  const chosen = VAT_PRESETS.find((p) => p.id === preset);
+  const rate = chosen ? chosen.rate : custom;
   const f = (x: number) => formatDecimal(locale, x, 2);
+  const pct = locale === "ar" ? "٪" : "%";
+  const regions = new Intl.DisplayNames([intlLocale(locale)], {
+    type: "region",
+  });
 
   let results: ReactNode = <Empty text={t.calc.enterValues} />;
   if (isNum(amount) && isNum(rate)) {
     const net = mode === "add" ? amount : amount / (1 + rate / 100);
     const tax = net * (rate / 100);
     results = (
-      <Stats
-        items={[
-          {
-            label: mode === "add" ? v.total : v.net,
-            value: f(mode === "add" ? net + tax : net),
-          },
-          {
-            label: v.tax,
-            value: f(tax),
-            sub: `${formatDecimal(locale, rate)}%`,
-          },
-          {
-            label: mode === "add" ? v.net : v.total,
-            value: f(mode === "add" ? net : net + tax),
-          },
-        ]}
-      />
+      <div className="space-y-3">
+        <Stats
+          items={[
+            {
+              label: mode === "add" ? v.total : v.net,
+              value: f(mode === "add" ? net + tax : net),
+            },
+            {
+              label: v.tax,
+              value: f(tax),
+              sub: `${formatDecimal(locale, rate)}${pct}`,
+            },
+            {
+              label: mode === "add" ? v.net : v.total,
+              value: f(mode === "add" ? net : net + tax),
+            },
+          ]}
+        />
+        {chosen?.region === "ID" && (
+          <p className="text-sm text-stone-500">{v.indonesiaNote}</p>
+        )}
+        {chosen?.region === "IN" && (
+          <p className="text-sm text-stone-500">{v.indiaNote}</p>
+        )}
+      </div>
     );
   }
 
@@ -417,10 +453,11 @@ export function VatCalc() {
             value={preset}
             onChange={setPreset}
             options={[
-              { value: "14", label: v.egypt },
-              { value: "15", label: v.saudi },
-              { value: "5", label: v.uae },
-              { value: "custom", label: v.custom },
+              ...VAT_PRESETS.map((p) => ({
+                value: p.id as VatPreset,
+                label: `${regions.of(p.region) ?? p.region} · ${formatDecimal(locale, p.rate)}${pct}${"luxury" in p ? ` (${v.luxury})` : ""}`,
+              })),
+              { value: "custom" as const, label: v.custom },
             ]}
           />
           {preset === "custom" && (
@@ -433,6 +470,7 @@ export function VatCalc() {
               unit="%"
             />
           )}
+          <p className="text-sm text-stone-500">{v.checked}</p>
         </>
       }
       results={results}

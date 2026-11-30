@@ -19,6 +19,8 @@ const SHARED: Record<string, (keyof ToolUi)[]> = {
   "dni-nie": ["idCheck"],
   "pix-qr": ["payQr"],
   "upi-qr": ["payQr"],
+  "uae-gratuity": ["labor"],
+  "ksa-end-of-service": ["labor"],
 };
 
 const camel = (id: string) =>

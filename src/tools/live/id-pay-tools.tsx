@@ -24,6 +24,7 @@ import {
   makeCpf,
   makeDni,
 } from "@/tools/engine/ids";
+import { EG_GOVS, readEgyptId } from "@/tools/engine/labor";
 import {
   isVpa,
   normalizePixKey,
@@ -677,6 +678,92 @@ export function MyIp() {
         )}
         <p className="text-sm text-stone-500">{m.hint}</p>
       </Panel>
+    </div>
+  );
+}
+
+/* ================= Egyptian national ID ================= */
+
+export function EgyptNationalId() {
+  const { t, locale } = useTool();
+  const c = t.egyptNationalId;
+  const [value, setValue] = useState("");
+  const today = useSyncExternalStore(
+    noop,
+    () => new Date().toISOString().slice(0, 10),
+    () => "",
+  );
+  const r = value.trim() ? readEgyptId(value, today || undefined) : null;
+  let details: ReactNode = null;
+  if (r?.ok) {
+    const { y, m, d } = r.birth;
+    const born = Date.UTC(y, m - 1, d);
+    const birth = new Intl.DateTimeFormat(intlLocale(locale), {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(born);
+    let age: number | null = null;
+    if (today) {
+      const [ty, tm, td] = today.split("-").map(Number);
+      age = ty - y - (tm < m || (tm === m && td < d) ? 1 : 0);
+    }
+    details = (
+      <>
+        <OutputRow label={c.birth} value={birth} dir="auto" />
+        {age !== null && (
+          <OutputRow
+            label={c.age}
+            value={fill(c.years, { n: formatDecimal(locale, age) })}
+            dir="auto"
+          />
+        )}
+        <OutputRow
+          label={c.gov}
+          value={EG_GOVS[r.gov][locale === "ar" ? "ar" : "en"]}
+          dir="auto"
+        />
+        <OutputRow
+          label={c.gender}
+          value={r.male ? c.male : c.female}
+          dir="auto"
+        />
+      </>
+    );
+  }
+  return (
+    <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-2">
+      <Panel>
+        <TextField
+          label={c.number}
+          dir="ltr"
+          inputMode="numeric"
+          placeholder="29001011234567"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+        {r && !r.ok && (
+          <AlertBox
+            kind="error"
+            title={c.invalid}
+            message={c.reasons[r.reason]}
+          />
+        )}
+        <p className="text-sm text-stone-500">{c.hint}</p>
+      </Panel>
+      <div aria-live="polite" className="space-y-4">
+        {r?.ok && (
+          <Panel>
+            {details}
+            <p className="text-sm text-stone-500">{c.caveat}</p>
+          </Panel>
+        )}
+        <Panel>
+          <p className="font-bold">{c.layoutTitle}</p>
+          <p className="text-sm leading-7 text-stone-600">{c.layout}</p>
+        </Panel>
+      </div>
     </div>
   );
 }
