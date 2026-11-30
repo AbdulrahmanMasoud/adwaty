@@ -12,6 +12,9 @@ import {
   Madhab,
   PrayerTimes,
 } from "adhan";
+import { RULES } from "@/data/rules";
+
+const PR = RULES["prayer-methods"].data;
 
 export const METHODS = [
   "egypt",
@@ -56,8 +59,8 @@ function params(m: Method): CalculationParameters {
       return CalculationMethod.Singapore(); // 20° / 18°
     case "morocco": {
       const p = CalculationMethod.Other();
-      p.fajrAngle = 19;
-      p.ishaAngle = 17;
+      p.fajrAngle = PR.morocco.fajr;
+      p.ishaAngle = PR.morocco.isha;
       return p;
     }
     case "turkey":
@@ -74,36 +77,11 @@ export function describe(m: Method) {
 }
 
 /** The convention most people in a time zone's country follow. */
-export function defaultMethod(tz: string): Method {
-  const map: Record<string, Method> = {
-    "Africa/Cairo": "egypt",
-    "Asia/Riyadh": "ummalqura",
-    "Asia/Dubai": "dubai",
-    "Asia/Qatar": "qatar",
-    "Asia/Kuwait": "kuwait",
-    "Asia/Jakarta": "kemenag",
-    "Asia/Kuala_Lumpur": "jakim",
-    "Asia/Singapore": "jakim",
-    "Africa/Casablanca": "morocco",
-    "Europe/Istanbul": "turkey",
-    "Asia/Tehran": "tehran",
-    "Asia/Karachi": "karachi",
-    "Asia/Kolkata": "karachi",
-    "Asia/Dhaka": "karachi",
-    "America/New_York": "isna",
-    "America/Chicago": "isna",
-    "America/Los_Angeles": "isna",
-    "America/Toronto": "isna",
-    "Europe/London": "moonsighting",
-  };
-  return map[tz] ?? "mwl";
-}
+export const defaultMethod = (tz: string): Method =>
+  ((PR.byTimeZone as Record<string, string>)[tz] ?? PR.fallback) as Method;
 
 /** Hanafi Asr is the norm in South Asia and Turkey. */
-export const defaultHanafi = (tz: string) =>
-  ["Asia/Karachi", "Asia/Kolkata", "Asia/Dhaka", "Europe/Istanbul"].includes(
-    tz,
-  );
+export const defaultHanafi = (tz: string) => PR.hanafiTimeZones.includes(tz);
 
 export const PRAYERS = [
   "fajr",
@@ -139,7 +117,7 @@ export function prayerDay(
     method === "ummalqura" &&
     hijriMonth.format(Date.UTC(y, m - 1, d)) === "9"
   )
-    p.ishaInterval = 120;
+    p.ishaInterval = PR.ummAlQuraRamadanIshaMinutes;
   // adhan reads the date's local y/m/d parts
   const t = new PrayerTimes(coords, new Date(y, m - 1, d), p);
   return {

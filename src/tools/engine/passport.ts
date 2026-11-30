@@ -5,6 +5,7 @@
  * the right height, then lay copies out on photo paper for printing.
  * Sizes were checked once against each authority's own page (Nov 2026).
  */
+import { RULES } from "@/data/rules";
 import { canvas, toBlob } from "./image-edit";
 
 export type PhotoSpec = {
@@ -23,98 +24,8 @@ export type PhotoSpec = {
   bg: "white" | "light";
 };
 
-export const PHOTO_SPECS: PhotoSpec[] = [
-  // travel.state.gov: 2×2 in, head 1–1⅜ in, digital 600–1200 px square
-  {
-    id: "us",
-    w: 50.8,
-    h: 50.8,
-    head: [25, 35],
-    headOfficial: true,
-    top: 7,
-    px: [1200, 1200],
-    bg: "white",
-  },
-  // gov.uk: 45×35 mm, crown to chin 29–34 mm
-  {
-    id: "gb",
-    w: 35,
-    h: 45,
-    head: [29, 34],
-    headOfficial: true,
-    top: 5,
-    bg: "light",
-  },
-  // Schengen (e.g. German missions' template): 35×45 mm, 32–36 mm
-  {
-    id: "schengen",
-    w: 35,
-    h: 45,
-    head: [32, 36],
-    headOfficial: true,
-    top: 4,
-    bg: "light",
-  },
-  // canada.ca: 50×70 mm, chin to crown 31–36 mm
-  {
-    id: "ca",
-    w: 50,
-    h: 70,
-    head: [31, 36],
-    headOfficial: true,
-    top: 12,
-    bg: "white",
-  },
-  // Passport Seva: 4.5×3.5 cm, white background
-  {
-    id: "in",
-    w: 35,
-    h: 45,
-    head: [32, 36],
-    headOfficial: false,
-    top: 4,
-    bg: "white",
-  },
-  // Chinese visa centres: 48×33 mm, head 28–33 mm, 3–5 mm above the head
-  {
-    id: "cn",
-    w: 33,
-    h: 48,
-    head: [28, 33],
-    headOfficial: true,
-    top: 4,
-    bg: "white",
-  },
-  // ICP: 35×40 mm, white, face 70–80% of the photo
-  {
-    id: "ae",
-    w: 35,
-    h: 40,
-    head: [28, 32],
-    headOfficial: true,
-    top: 3.5,
-    bg: "white",
-  },
-  // Saudi and Egyptian passport forms: 4×6 cm, white background
-  {
-    id: "sa",
-    w: 40,
-    h: 60,
-    head: [36, 42],
-    headOfficial: false,
-    top: 6,
-    bg: "white",
-  },
-  {
-    id: "eg",
-    w: 40,
-    h: 60,
-    head: [36, 42],
-    headOfficial: false,
-    top: 6,
-    bg: "white",
-  },
-];
+export const PHOTO_SPECS = RULES["passport-photo-specs"].data
+  .specs as PhotoSpec[];
 
 export type View = {
   /** 1 = the photo just covers the frame */

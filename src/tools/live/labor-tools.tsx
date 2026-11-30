@@ -9,6 +9,8 @@ import { fill, formatDecimal } from "@/i18n/format";
 import type { Locale } from "@/i18n/locales";
 import {
   aguinaldo,
+  AGUINALDO_MIN_DAYS,
+  MONTH_DAYS,
   saudiEos,
   serviceYears,
   thr,
@@ -207,11 +209,11 @@ export function Aguinaldo() {
   const c = t.aguinaldo;
   const [salary, setSalary] = useState<number | "">(12000);
   const [per, setPer] = useState<"month" | "day">("month");
-  const [days, setDays] = useState<number | "">(15);
+  const [days, setDays] = useState<number | "">(AGUINALDO_MIN_DAYS);
   const [worked, setWorked] = useState<number | "">(365);
   let results: ReactNode = <Empty text={t.calc.enterValues} />;
   if (isNum(salary) && isNum(days) && isNum(worked)) {
-    const daily = per === "month" ? salary / 30 : salary;
+    const daily = per === "month" ? salary / MONTH_DAYS : salary;
     results = (
       <div className="space-y-3">
         <Stats
@@ -227,7 +229,7 @@ export function Aguinaldo() {
             },
           ]}
         />
-        {days < 15 && <Note>{c.min}</Note>}
+        {days < AGUINALDO_MIN_DAYS && <Note>{c.min}</Note>}
       </div>
     );
   }

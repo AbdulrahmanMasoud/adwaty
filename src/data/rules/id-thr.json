@@ -1,0 +1,25 @@
+{
+  "id": "id-thr",
+  "tools": ["thr-calc"],
+  "country": "ID",
+  "title": {
+    "ar": "بدل العيد (THR) في إندونيسيا",
+    "en": "Indonesia THR"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "sources": [
+    {
+      "title": "Permenaker 6/2016 (JDIH Kemnaker)",
+      "url": "https://jdih.kemnaker.go.id/peraturan/detail/1207/peraturan-menteri-nomor-6-tahun-2016"
+    },
+    {
+      "title": "Permenaker 6/2016 (BPK)",
+      "url": "https://peraturan.bpk.go.id/Details/146101/permenaker-no-6-tahun-2016"
+    }
+  ],
+  "data": {
+    "minMonths": 1,
+    "fullMonths": 12
+  }
+}

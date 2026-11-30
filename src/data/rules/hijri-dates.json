@@ -1,0 +1,29 @@
+{
+  "id": "hijri-dates",
+  "tools": ["ramadan-countdown", "hijri-calendar"],
+  "title": {
+    "ar": "تواريخ رمضان والأعياد",
+    "en": "Ramadan and Eid dates"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 6,
+  "sources": [
+    {
+      "title": "الوطن — المعهد القومي للبحوث الفلكية: رمضان 1448 يبدأ 8 فبراير 2027",
+      "url": "https://elwatannews.com/news/details/8355721"
+    },
+    {
+      "title": "أوراس — عيد الفطر 1448: 9 أو 10 مارس 2027",
+      "url": "https://www.awras.com/?p=519033"
+    }
+  ],
+  "notes": "Dates are computed with the Umm al-Qura calendar (Intl). Review before each Ramadan against the published forecast.",
+  "data": {
+    "calendar": "islamic-umalqura",
+    "checked": {
+      "ramadan1448": "2027-02-08",
+      "fitr1448": "2027-03-09",
+      "adha1448": "2027-05-16"
+    }
+  }
+}

@@ -117,7 +117,10 @@
       "Press record and allow access",
       "Pause or stop whenever you like",
       "Play it back and download"
-    ]
+    ],
+    "reviewedTitle": "Sources and last review",
+    "reviewedOn": "We last checked these values against their sources on {date}.",
+    "sourcesLabel": "Sources"
   },
   "homeSections": {
     "chooseFile": "Choose files",

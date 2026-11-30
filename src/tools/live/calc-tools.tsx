@@ -28,6 +28,7 @@ import {
 } from "./calc-shared";
 import { fill, formatDecimal, formatNumber, intlLocale } from "@/i18n/format";
 import { cn } from "@/lib/cn";
+import { RULES } from "@/data/rules";
 
 /* ================= Age ================= */
 
@@ -358,26 +359,15 @@ export function DiscountCalc() {
 
 /* ================= VAT ================= */
 
-/** Standard rates, checked against PwC tax summaries (Nov 2026). */
-const VAT_PRESETS = [
-  { id: "eg", region: "EG", rate: 14 },
-  { id: "sa", region: "SA", rate: 15 },
-  { id: "ae", region: "AE", rate: 5 },
-  { id: "om", region: "OM", rate: 5 },
-  { id: "bh", region: "BH", rate: 10 },
-  { id: "jo", region: "JO", rate: 16 },
-  { id: "ma", region: "MA", rate: 20 },
-  { id: "gb", region: "GB", rate: 20 },
-  { id: "es", region: "ES", rate: 21 },
-  { id: "mx", region: "MX", rate: 16 },
-  { id: "id", region: "ID", rate: 11 },
-  { id: "id-lux", region: "ID", rate: 12, luxury: true },
-  { id: "in-5", region: "IN", rate: 5 },
-  { id: "in-18", region: "IN", rate: 18 },
-  { id: "in-40", region: "IN", rate: 40 },
-] as const;
+/** Standard rates; values and review date live in the rules registry. */
+const VAT_PRESETS = RULES["vat-rates"].data.presets as {
+  id: string;
+  region: string;
+  rate: number;
+  luxury?: boolean;
+}[];
 
-type VatPreset = (typeof VAT_PRESETS)[number]["id"] | "custom";
+type VatPreset = string;
 
 export function VatCalc() {
   const { t, locale } = useTool();
@@ -454,8 +444,8 @@ export function VatCalc() {
             onChange={setPreset}
             options={[
               ...VAT_PRESETS.map((p) => ({
-                value: p.id as VatPreset,
-                label: `${regions.of(p.region) ?? p.region} · ${formatDecimal(locale, p.rate)}${pct}${"luxury" in p ? ` (${v.luxury})` : ""}`,
+                value: p.id,
+                label: `${regions.of(p.region) ?? p.region} · ${formatDecimal(locale, p.rate)}${pct}${p.luxury ? ` (${v.luxury})` : ""}`,
               })),
               { value: "custom" as const, label: v.custom },
             ]}

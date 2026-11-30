@@ -1,0 +1,27 @@
+{
+  "id": "mx-aguinaldo",
+  "tools": ["aguinaldo"],
+  "country": "MX",
+  "title": {
+    "ar": "الأجينالدو في المكسيك",
+    "en": "Mexico aguinaldo"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "sources": [
+    {
+      "title": "Ley Federal del Trabajo, Art. 87 (Cámara de Diputados)",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm"
+    },
+    {
+      "title": "PROFEDET — Preguntas frecuentes aguinaldo",
+      "url": "https://www.gob.mx/cms/uploads/attachment/file/874276/PROFEDET_Preguntas_Frecuentes_Aguinaldo_2023.pdf"
+    }
+  ],
+  "notes": "Bills to raise the minimum to 20 or 30 days have been proposed; check on review.",
+  "data": {
+    "minDays": 15,
+    "monthDays": 30,
+    "yearDays": 365
+  }
+}

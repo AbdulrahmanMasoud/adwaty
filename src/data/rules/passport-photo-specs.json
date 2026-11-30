@@ -1,0 +1,139 @@
+{
+  "id": "passport-photo-specs",
+  "tools": ["passport-photo"],
+  "title": {
+    "ar": "مقاسات صور الجوازات والتأشيرات",
+    "en": "Passport and visa photo sizes"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "sources": [
+    {
+      "title": "US — travel.state.gov passport photos",
+      "url": "https://www.travel.state.gov/content/travel/en/passports/how-apply/photos.html"
+    },
+    {
+      "title": "US — digital image requirements",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html"
+    },
+    {
+      "title": "UK — GOV.UK photo requirements",
+      "url": "https://gov.uk/photos-for-passports/photo-requirements"
+    },
+    {
+      "title": "Schengen — German missions' photo template",
+      "url": "https://pakistan.diplo.de/resource/blob/1673152/c393eabfec3c202ce1016a50d3d841d9/passbildschablone-data.pdf"
+    },
+    {
+      "title": "Canada — canada.ca passport photos",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos"
+    },
+    {
+      "title": "China visa — visaforchina.cn photo notice",
+      "url": "https://www.visaforchina.cn/ADL2_EN/generalinformation/news/282920.shtml"
+    },
+    {
+      "title": "UAE — ICP criteria (Arabian Business)",
+      "url": "https://www.arabianbusiness.com/gcc/uae/uae-updates-passport-emirates-id-photograph-rules"
+    },
+    {
+      "title": "India — Indian missions' ICAO photo guidelines",
+      "url": "https://www.cgiauckland.gov.in/page/specifications-for-the-passport-photos/"
+    },
+    {
+      "title": "Egypt — أخبار اليوم: أوراق استخراج جواز السفر (4×6)",
+      "url": "https://m.akhbarelyom.com/news/NewDetails/4113514/1/"
+    },
+    {
+      "title": "Saudi Arabia — Visafoto summary of MOI form (4×6)",
+      "url": "https://visafoto.com/saudi-arabia/passport-and-id-photo-sizes"
+    }
+  ],
+  "notes": "Egypt and Saudi sizes come from secondary sources; head ranges for in/sa/eg are guides, not official.",
+  "data": {
+    "specs": [
+      {
+        "id": "us",
+        "w": 50.8,
+        "h": 50.8,
+        "head": [25, 35],
+        "headOfficial": true,
+        "top": 7,
+        "px": [1200, 1200],
+        "bg": "white"
+      },
+      {
+        "id": "gb",
+        "w": 35,
+        "h": 45,
+        "head": [29, 34],
+        "headOfficial": true,
+        "top": 5,
+        "bg": "light"
+      },
+      {
+        "id": "schengen",
+        "w": 35,
+        "h": 45,
+        "head": [32, 36],
+        "headOfficial": true,
+        "top": 4,
+        "bg": "light"
+      },
+      {
+        "id": "ca",
+        "w": 50,
+        "h": 70,
+        "head": [31, 36],
+        "headOfficial": true,
+        "top": 12,
+        "bg": "white"
+      },
+      {
+        "id": "in",
+        "w": 35,
+        "h": 45,
+        "head": [32, 36],
+        "headOfficial": false,
+        "top": 4,
+        "bg": "white"
+      },
+      {
+        "id": "cn",
+        "w": 33,
+        "h": 48,
+        "head": [28, 33],
+        "headOfficial": true,
+        "top": 4,
+        "bg": "white"
+      },
+      {
+        "id": "ae",
+        "w": 35,
+        "h": 40,
+        "head": [28, 32],
+        "headOfficial": true,
+        "top": 3.5,
+        "bg": "white"
+      },
+      {
+        "id": "sa",
+        "w": 40,
+        "h": 60,
+        "head": [36, 42],
+        "headOfficial": false,
+        "top": 6,
+        "bg": "white"
+      },
+      {
+        "id": "eg",
+        "w": 40,
+        "h": 60,
+        "head": [36, 42],
+        "headOfficial": false,
+        "top": 6,
+        "bg": "white"
+      }
+    ]
+  }
+}

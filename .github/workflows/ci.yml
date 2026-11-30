@@ -35,6 +35,7 @@ jobs:
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run rules:check
 
       # every migration must apply, roll back cleanly and re-apply
       - name: Migrations up / rollback / up

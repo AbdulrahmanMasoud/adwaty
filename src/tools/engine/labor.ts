@@ -6,6 +6,14 @@
  * - Indonesia: Permenaker 6/2016 (THR).
  */
 
+import { RULES } from "@/data/rules";
+
+const UAE = RULES["uae-gratuity"].data;
+const KSA = RULES["ksa-end-of-service"].data;
+const AGU = RULES["mx-aguinaldo"].data;
+const THR = RULES["id-thr"].data;
+const EGID = RULES["eg-national-id"].data;
+
 export type Service = { y: number; m: number; d: number };
 
 /** Service length in years, with months as twelfths and days as 1/365. */
@@ -14,10 +22,13 @@ export const serviceYears = (s: Service, unpaidDays = 0) =>
 
 /** UAE: 21 days' basic pay a year for the first five years, 30 after. */
 export function uaeGratuity(basicMonthly: number, years: number) {
-  if (years < 1) return { eligible: false as const, days: 0, amount: 0 };
-  const days = 21 * Math.min(years, 5) + 30 * Math.max(years - 5, 0);
-  const raw = (days * basicMonthly) / 30;
-  const cap = 24 * basicMonthly;
+  if (years < UAE.minYears)
+    return { eligible: false as const, days: 0, amount: 0 };
+  const days =
+    UAE.firstYearsDays * Math.min(years, UAE.firstYears) +
+    UAE.laterDays * Math.max(years - UAE.firstYears, 0);
+  const raw = (days * basicMonthly) / UAE.dayDivisor;
+  const cap = UAE.capMonths * basicMonthly;
   return {
     eligible: true as const,
     days,
@@ -32,60 +43,36 @@ export function saudiEos(
   years: number,
   reason: "end" | "resign",
 ) {
-  const full = (wage / 2) * Math.min(years, 5) + wage * Math.max(years - 5, 0);
+  const full =
+    wage * KSA.firstYearsMonths * Math.min(years, KSA.firstYears) +
+    wage * KSA.laterMonths * Math.max(years - KSA.firstYears, 0);
   const share =
     reason === "end"
       ? 1
-      : years < 2
-        ? 0
-        : years < 5
-          ? 1 / 3
-          : years < 10
-            ? 2 / 3
-            : 1;
+      : KSA.resignShares.reduce(
+          (s, b) => (years >= b.fromYears ? b.share[0] / b.share[1] : s),
+          0,
+        );
   return { full, share, amount: full * share };
 }
 
 /** Mexico: at least 15 days' pay, pro rata for part of the year. */
 export const aguinaldo = (daily: number, days: number, worked: number) =>
-  (daily * days * Math.min(worked, 365)) / 365;
+  (daily * days * Math.min(worked, AGU.yearDays)) / AGU.yearDays;
+export const AGUINALDO_MIN_DAYS = AGU.minDays;
+export const MONTH_DAYS = AGU.monthDays;
 
 /** Indonesia: one month's wage after 12 months, months/12 before that. */
 export const thr = (wage: number, months: number) =>
-  months < 1 ? 0 : months >= 12 ? wage : (wage * months) / 12;
+  months < THR.minMonths
+    ? 0
+    : months >= THR.fullMonths
+      ? wage
+      : (wage * months) / THR.fullMonths;
 
 /* ---------- Egyptian national ID ---------- */
 
-export const EG_GOVS: Record<string, { ar: string; en: string }> = {
-  "01": { ar: "القاهرة", en: "Cairo" },
-  "02": { ar: "الإسكندرية", en: "Alexandria" },
-  "03": { ar: "بورسعيد", en: "Port Said" },
-  "04": { ar: "السويس", en: "Suez" },
-  "11": { ar: "دمياط", en: "Damietta" },
-  "12": { ar: "الدقهلية", en: "Dakahlia" },
-  "13": { ar: "الشرقية", en: "Sharqia" },
-  "14": { ar: "القليوبية", en: "Qalyubia" },
-  "15": { ar: "كفر الشيخ", en: "Kafr El Sheikh" },
-  "16": { ar: "الغربية", en: "Gharbia" },
-  "17": { ar: "المنوفية", en: "Monufia" },
-  "18": { ar: "البحيرة", en: "Beheira" },
-  "19": { ar: "الإسماعيلية", en: "Ismailia" },
-  "21": { ar: "الجيزة", en: "Giza" },
-  "22": { ar: "بني سويف", en: "Beni Suef" },
-  "23": { ar: "الفيوم", en: "Faiyum" },
-  "24": { ar: "المنيا", en: "Minya" },
-  "25": { ar: "أسيوط", en: "Asyut" },
-  "26": { ar: "سوهاج", en: "Sohag" },
-  "27": { ar: "قنا", en: "Qena" },
-  "28": { ar: "أسوان", en: "Aswan" },
-  "29": { ar: "الأقصر", en: "Luxor" },
-  "31": { ar: "البحر الأحمر", en: "Red Sea" },
-  "32": { ar: "الوادي الجديد", en: "New Valley" },
-  "33": { ar: "مطروح", en: "Matrouh" },
-  "34": { ar: "شمال سيناء", en: "North Sinai" },
-  "35": { ar: "جنوب سيناء", en: "South Sinai" },
-  "88": { ar: "مواليد خارج مصر", en: "Born outside Egypt" },
-};
+export const EG_GOVS: Record<string, { ar: string; en: string }> = EGID.govs;
 
 export type EgIdResult =
   | {
@@ -106,7 +93,7 @@ const toAscii = (s: string) =>
 export function readEgyptId(input: string, today?: string): EgIdResult {
   const n = toAscii(input);
   if (n.length !== 14) return { ok: false, reason: "length" };
-  const century = { "2": 1900, "3": 2000 }[n[0]];
+  const century = (EGID.centuries as Record<string, number>)[n[0]];
   if (!century) return { ok: false, reason: "century" };
   const y = century + Number(n.slice(1, 3));
   const m = Number(n.slice(3, 5));

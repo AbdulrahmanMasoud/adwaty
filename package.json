@@ -13,7 +13,8 @@
     "db:new": "dbmate new",
     "db:migrate": "dbmate --wait up",
     "db:rollback": "dbmate rollback",
-    "db:status": "dbmate status"
+    "db:status": "dbmate status",
+    "rules:check": "node scripts/check-rules.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",

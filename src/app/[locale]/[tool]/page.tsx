@@ -3,7 +3,7 @@ import { SITE_URL, pageMeta, pageUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
-import { formatNumber } from "@/i18n/format";
+import { fill, formatNumber, intlLocale } from "@/i18n/format";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { cn } from "@/lib/cn";
 import {
@@ -20,6 +20,7 @@ import { NotifyForm } from "@/components/tools/notify-form";
 import { LiveTool } from "@/components/tools/live-tool";
 import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
+import { rulesFor } from "@/data/rules";
 
 const RECORDERS = new Set([
   "voice-recorder",
@@ -191,6 +192,43 @@ export default async function ToolPage({
           </p>
         </div>
       </section>
+
+      {tool.status !== "soon" && rulesFor(tool.id).length > 0 && (
+        <section className="mt-6 rounded-3xl border border-stone-200 bg-white p-6">
+          <h2 className="font-display text-xl font-black">
+            {t.tool.reviewedTitle}
+          </h2>
+          {rulesFor(tool.id).map((r) => (
+            <div key={r.id} className="mt-3">
+              <p className="text-stone-600">
+                {fill(t.tool.reviewedOn, {
+                  date: new Intl.DateTimeFormat(intlLocale(locale), {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${r.reviewedAt}T00:00:00Z`)),
+                })}
+              </p>
+              <ul className="mt-2 space-y-1 text-sm">
+                {r.sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      dir="auto"
+                      className="text-teal-700 underline underline-offset-2 hover:text-teal-900"
+                    >
+                      {src.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section className="mt-12">
         <h2 className="font-display text-2xl font-black">{t.tool.related}</h2>

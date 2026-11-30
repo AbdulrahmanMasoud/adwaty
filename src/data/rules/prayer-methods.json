@@ -1,0 +1,64 @@
+{
+  "id": "prayer-methods",
+  "tools": ["prayer-times"],
+  "title": {
+    "ar": "طرق حساب مواقيت الصلاة لكل دولة",
+    "en": "Prayer time conventions by country"
+  },
+  "reviewedAt": "2026-11-30",
+  "reviewEveryMonths": 12,
+  "sources": [
+    {
+      "title": "دار الإفتاء المصرية — توقيت الفجر عند 19.5°",
+      "url": "https://www.dar-alifta.org/ar/fatwa/details/13816"
+    },
+    {
+      "title": "Kemenag: Subuh -20° (NU Online)",
+      "url": "https://www.nu.or.id/nasional/kemenag-kriteria-waktu-subuh-20-derajat-benar-secara-fiqih-dan-sains-fDnQZ"
+    },
+    {
+      "title": "Bibliotheca Alexandrina — prayer time calculation (Morocco 19°)",
+      "url": "https://www.bibalex.org/SCIplanet/en/Article/Details?id=13709"
+    },
+    {
+      "title": "adhan-js calculation methods",
+      "url": "https://github.com/batoulapps/adhan-js/blob/master/METHODS.md"
+    }
+  ],
+  "notes": "UAE 'Dubai' parameters aren't an official publication. Turkey is an approximation of Diyanet.",
+  "data": {
+    "byTimeZone": {
+      "Africa/Cairo": "egypt",
+      "Asia/Riyadh": "ummalqura",
+      "Asia/Dubai": "dubai",
+      "Asia/Qatar": "qatar",
+      "Asia/Kuwait": "kuwait",
+      "Asia/Jakarta": "kemenag",
+      "Asia/Kuala_Lumpur": "jakim",
+      "Asia/Singapore": "jakim",
+      "Africa/Casablanca": "morocco",
+      "Europe/Istanbul": "turkey",
+      "Asia/Tehran": "tehran",
+      "Asia/Karachi": "karachi",
+      "Asia/Kolkata": "karachi",
+      "Asia/Dhaka": "karachi",
+      "America/New_York": "isna",
+      "America/Chicago": "isna",
+      "America/Los_Angeles": "isna",
+      "America/Toronto": "isna",
+      "Europe/London": "moonsighting"
+    },
+    "fallback": "mwl",
+    "hanafiTimeZones": [
+      "Asia/Karachi",
+      "Asia/Kolkata",
+      "Asia/Dhaka",
+      "Europe/Istanbul"
+    ],
+    "morocco": {
+      "fajr": 19,
+      "isha": 17
+    },
+    "ummAlQuraRamadanIshaMinutes": 120
+  }
+}
