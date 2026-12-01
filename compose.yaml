@@ -9,7 +9,8 @@ services:
       POSTGRES_USER: adwaty
       POSTGRES_PASSWORD: adwaty
       POSTGRES_DB: adwaty
-    ports: ["5432:5432"]
+    # host ports can be moved when other projects use the defaults
+    ports: ["${PG_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U adwaty"]
@@ -18,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    ports: ["6379:6379"]
+    ports: ["${REDIS_PORT:-6379}:6379"]
     command: ["redis-server", "--save", "", "--appendonly", "no"]
 
   worker:
@@ -27,7 +28,7 @@ services:
     environment:
       WORKER_TOKEN: dev-token
       GOTENBERG_URL: http://gotenberg:3000
-    ports: ["8080:8080"]
+    ports: ["${WORKER_PORT:-8080}:8080"]
 
   gotenberg:
     profiles: [tools]

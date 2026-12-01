@@ -43,3 +43,7 @@ next-env.d.ts
 
 # local redis snapshots
 dump.rdb
+
+# local run script output
+.dev-run.log
+.dev-ports

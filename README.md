@@ -27,6 +27,8 @@ npm run dev
 
 Open http://localhost:3000.
 
+**macOS shortcut:** double-click `scripts/dev-mac.command` (or `bash scripts/dev-mac.command`). It picks free ports when other projects use 3000, 5432 or 6379, starts Docker services, installs, migrates, offers to create an admin account and runs `next dev`. What it did is in `.dev-run.log`.
+
 ## Scripts
 
 | Script                  | What it does                      |
