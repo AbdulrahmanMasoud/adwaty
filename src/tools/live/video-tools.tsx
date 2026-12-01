@@ -147,6 +147,10 @@ export function CompressVideo() {
             audio: { bitrate: 96_000 },
             onProgress: setProgress,
           });
+          // already lean: re-encoding only made it bigger, so hand back the original
+          if (blob.size >= f.size && keepFormat(f) === "mp4") {
+            return [{ blob: f, name: f.name, before: f.size, kept: true }];
+          }
           return [
             { blob, name: `${baseName(f.name)}-small.mp4`, before: f.size },
           ];

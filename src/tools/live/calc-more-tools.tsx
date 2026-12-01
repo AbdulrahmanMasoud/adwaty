@@ -1379,7 +1379,8 @@ export function PregnancyCalc() {
       results = <AlertBox kind="warn" title={c.checkDate} />;
     else {
       const w = Math.floor(along / 7);
-      const tri = w < 13 ? c.tri1 : w < 27 ? c.tri2 : c.tri3;
+      // ACOG: 1st to 13w6d, 2nd from 14w0d to 27w6d, 3rd from 28w0d
+      const tri = w < 14 ? c.tri1 : w < 28 ? c.tri2 : c.tri3;
       results = (
         <div className="space-y-3">
           <Stats
