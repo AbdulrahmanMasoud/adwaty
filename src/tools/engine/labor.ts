@@ -6,13 +6,13 @@
  * - Indonesia: Permenaker 6/2016 (THR).
  */
 
-import { RULES } from "@/data/rules";
+import { liveData } from "@/data/rules";
 
-const UAE = RULES["uae-gratuity"].data;
-const KSA = RULES["ksa-end-of-service"].data;
-const AGU = RULES["mx-aguinaldo"].data;
-const THR = RULES["id-thr"].data;
-const EGID = RULES["eg-national-id"].data;
+const UAE = liveData("uae-gratuity");
+const KSA = liveData("ksa-end-of-service");
+const AGU = liveData("mx-aguinaldo");
+const THR = liveData("id-thr");
+const EGID = liveData("eg-national-id");
 
 export type Service = { y: number; m: number; d: number };
 

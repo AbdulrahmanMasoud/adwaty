@@ -1,26 +1,12 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { body, display } from "@/lib/fonts";
 import { LOCALE_CODES, dirOf } from "@/i18n/locales";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { ToastProvider } from "@/components/ui/toast";
 import "../globals.css";
-
-const display = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["700", "800", "900"],
-  variable: "--font-display-face",
-  display: "swap",
-});
-
-const body = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
 
 export async function generateStaticParams() {
   return LOCALE_CODES.map((locale) => ({ locale }));

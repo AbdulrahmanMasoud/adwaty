@@ -1,5 +1,6 @@
 import {
   bigint,
+  boolean,
   index,
   jsonb,
   pgTable,
@@ -51,7 +52,7 @@ export const calcReports = pgTable(
       .default([]),
     results: text("results").notNull().default(""),
     rules: jsonb("rules")
-      .$type<{ id: string; reviewedAt: string }[]>()
+      .$type<{ id: string; reviewedAt: string; edited?: boolean }[]>()
       .notNull()
       .default([]),
     status: text("status").notNull().default("new"),
@@ -60,6 +61,7 @@ export const calcReports = pgTable(
       .notNull()
       .defaultNow(),
     resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    handledBy: bigint("handled_by", { mode: "number" }),
   },
   (t) => [
     index("calc_reports_open_idx")
@@ -67,4 +69,67 @@ export const calcReports = pgTable(
       .where(sql`${t.status} IN ('new', 'checking')`),
     index("calc_reports_tool_idx").on(t.toolId, t.createdAt.desc()),
   ],
+);
+
+export const adminUsers = pgTable("admin_users", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  email: text("email").notNull().unique(),
+  name: text("name").notNull().default(""),
+  passwordHash: text("password_hash").notNull(),
+  totpSecret: text("totp_secret"),
+  totpEnabled: boolean("totp_enabled").notNull().default(false),
+  totpLastStep: bigint("totp_last_step", { mode: "number" }),
+  disabled: boolean("disabled").notNull().default(false),
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
+});
+
+export const adminSessions = pgTable(
+  "admin_sessions",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    userId: bigint("user_id", { mode: "number" }).notNull(),
+    verified: boolean("verified").notNull().default(false),
+    ip: text("ip"),
+    userAgent: text("user_agent"),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index("admin_sessions_user_idx").on(t.userId),
+    index("admin_sessions_expiry_idx").on(t.expiresAt),
+  ],
+);
+
+export const ruleOverrides = pgTable("rule_overrides", {
+  ruleId: text("rule_id").primaryKey(),
+  rule: jsonb("rule").$type<Record<string, unknown>>().notNull(),
+  updatedBy: bigint("updated_by", { mode: "number" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+export const ruleHistory = pgTable(
+  "rule_history",
+  {
+    id: bigint("id", { mode: "number" })
+      .primaryKey()
+      .generatedAlwaysAsIdentity(),
+    ruleId: text("rule_id").notNull(),
+    rule: jsonb("rule").$type<Record<string, unknown>>(),
+    action: text("action")
+      .$type<"edit" | "reviewed" | "restore" | "reset">()
+      .notNull(),
+    note: text("note"),
+    userId: bigint("user_id", { mode: "number" }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index("rule_history_rule_idx").on(t.ruleId, t.createdAt.desc())],
 );

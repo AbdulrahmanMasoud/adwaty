@@ -2,7 +2,7 @@
  * Salary maths shared by the country calculators. Rates, limits and
  * brackets come from src/data/rules, never from here.
  */
-import { RULES } from "@/data/rules";
+import { liveData } from "@/data/rules";
 
 /** [upper limit or null for "and above", marginal rate] */
 export type Bracket = [number | null, number];
@@ -21,7 +21,7 @@ export function progressive(income: number, brackets: Bracket[]) {
   return tax;
 }
 
-const EG = RULES["eg-salary"].data;
+const EG = liveData("eg-salary");
 
 /** Egypt: monthly payroll from a gross monthly salary. */
 export function egyptSalary(gross: number, insuredWage: number | null) {
@@ -58,7 +58,7 @@ export const EG_SI = EG.socialInsurance;
 
 /* ---------- United Kingdom (England, Wales, NI) ---------- */
 
-const UK = RULES["uk-salary"].data;
+const UK = liveData("uk-salary");
 
 /** Yearly income tax and employee NI on a yearly salary. */
 export function ukSalary(gross: number) {
@@ -81,7 +81,7 @@ export function ukSalary(gross: number) {
 
 /* ---------- India (new regime) ---------- */
 
-const IN = RULES["in-salary"].data;
+const IN = liveData("in-salary");
 
 export function indiaSalary(gross: number) {
   const taxable = Math.max(0, gross - IN.standardDeduction);
@@ -106,7 +106,7 @@ export function indiaSalary(gross: number) {
 
 /* ---------- Saudi Arabia (GOSI) ---------- */
 
-const SA = RULES["sa-gosi"].data;
+const SA = liveData("sa-gosi");
 
 /** Employee's GOSI share. Saudi Arabia has no salary income tax. */
 export function saudiSalary(
@@ -134,7 +134,7 @@ export function saudiSalary(
 
 /* ---------- Brazil (CLT) ---------- */
 
-const BR = RULES["br-salary"].data;
+const BR = liveData("br-salary");
 
 export function brazilInss(gross: number) {
   let lower = 0;
@@ -183,7 +183,7 @@ export function brazilSalary(gross: number, dependents: number) {
 
 /* ---------- Mexico ---------- */
 
-const MX = RULES["mx-salary"].data;
+const MX = liveData("mx-salary");
 
 export function mexicoSalary(gross: number) {
   const row =
@@ -208,7 +208,7 @@ export function mexicoSalary(gross: number) {
 
 /* ---------- Indonesia (PPh 21 TER + BPJS) ---------- */
 
-const ID = RULES["id-salary"].data;
+const ID = liveData("id-salary");
 export const ID_STATUSES = Object.values(ID.categories).flat();
 
 export function indonesiaSalary(gross: number, status: string) {
@@ -233,7 +233,7 @@ export function indonesiaSalary(gross: number, status: string) {
 
 /* ---------- Spain (annual IRPF estimate) ---------- */
 
-const ES = RULES["es-salary"].data;
+const ES = liveData("es-salary");
 export type EsRegion = keyof typeof ES.regions;
 export const ES_REGIONS = Object.keys(ES.regions) as EsRegion[];
 

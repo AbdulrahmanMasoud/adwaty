@@ -26,6 +26,10 @@ COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 COPY --chown=node:node db/migrations ./db/migrations
 COPY --chown=node:node docker-entrypoint.sh ./
+# dashboard accounts: node scripts/admin-user.mjs add you@example.com
+# (the app bundles its DB client, so the script gets its own copy; no deps)
+COPY --chown=node:node scripts/admin-user.mjs ./scripts/admin-user.mjs
+COPY --from=deps --chown=node:node /app/node_modules/postgres ./node_modules/postgres
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \

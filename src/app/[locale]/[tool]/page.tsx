@@ -21,7 +21,8 @@ import { LiveTool } from "@/components/tools/live-tool";
 import { CalcReport } from "@/components/tools/calc-report";
 import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
-import { rulesFor } from "@/data/rules";
+import { effectiveRulesFor } from "@/lib/rules-store";
+import { RulesProvider } from "@/components/tools/rules-provider";
 
 const RECORDERS = new Set([
   "voice-recorder",
@@ -61,7 +62,11 @@ export default async function ToolPage({
   const tool = getTool(id);
   if (!tool) notFound();
 
-  const [t, locale] = await Promise.all([getDictionary(), getLocale()]);
+  const [t, locale, rules] = await Promise.all([
+    getDictionary(),
+    getLocale(),
+    effectiveRulesFor(id),
+  ]);
   const text = toolText(locale, tool.id);
   const style = CATEGORY_STYLE[tool.category];
   const steps = RECORDERS.has(tool.id)
@@ -157,13 +162,16 @@ export default async function ToolPage({
         </section>
       ) : (
         <div data-tool-root>
-          <LiveTool
-            id={tool.id}
-            t={uiFor(t.toolUi, tool.id, tool.category)}
-            ui={t.ui}
-            locale={locale}
-            rtl={dirOf(locale) === "rtl"}
-          />
+          {/* only the values travel to the browser, not the page text */}
+          <RulesProvider rules={rules.map((r) => ({ id: r.id, data: r.data }))}>
+            <LiveTool
+              id={tool.id}
+              t={uiFor(t.toolUi, tool.id, tool.category)}
+              ui={t.ui}
+              locale={locale}
+              rtl={dirOf(locale) === "rtl"}
+            />
+          </RulesProvider>
         </div>
       )}
 
@@ -196,7 +204,7 @@ export default async function ToolPage({
         </div>
       </section>
 
-      {tool.status !== "soon" && rulesFor(tool.id).length > 0 && (
+      {tool.status !== "soon" && rules.length > 0 && (
         <section
           id="method"
           className="mt-6 rounded-3xl border border-stone-200 bg-white p-6"
@@ -204,7 +212,7 @@ export default async function ToolPage({
           <h2 className="font-display text-xl font-black">
             {t.tool.methodTitle}
           </h2>
-          {rulesFor(tool.id).map((r) => (
+          {rules.map((r) => (
             <div key={r.id} className="mt-4">
               <ol className="list-decimal space-y-2 ps-5 leading-7 text-stone-700">
                 {r.method[locale === "ar" ? "ar" : "en"].map((step) => (

@@ -12,9 +12,9 @@ import {
   Madhab,
   PrayerTimes,
 } from "adhan";
-import { RULES } from "@/data/rules";
+import { liveData } from "@/data/rules";
 
-const PR = RULES["prayer-methods"].data;
+const PR = liveData("prayer-methods");
 
 export const METHODS = [
   "egypt",

@@ -69,7 +69,45 @@ export const RULES = {
 
 export type RuleId = keyof typeof RULES;
 
+/** The JSON files, i.e. the defaults before any dashboard edit. */
 export const ALL_RULES: RuleSet[] = Object.values(RULES);
+
+export const isRuleId = (id: string): id is RuleId => Object.hasOwn(RULES, id);
+
+/*
+ * The values tools actually use. They start as the files and are replaced by
+ * the dashboard's edits on each tool page (applyRules), so code must read
+ * through liveData()/currentRule() and never keep a copy of a value.
+ */
+const current: Record<string, RuleSet> = { ...RULES };
+
+export function currentRule<K extends RuleId>(id: K): (typeof RULES)[K] {
+  return current[id] as (typeof RULES)[K];
+}
+
+/** Replaces the rule sets in use (from the server's effective rules). */
+export function applyRules(rules: Pick<RuleSet, "id" | "data">[]) {
+  for (const r of rules)
+    if (isRuleId(r.id)) current[r.id] = { ...RULES[r.id], ...r } as RuleSet;
+}
+
+/**
+ * A stand-in for `currentRule(id).data` that always reads the version in
+ * use, so a module can hold it in a constant at load time.
+ */
+export function liveData<K extends RuleId>(id: K): (typeof RULES)[K]["data"] {
+  const now = () => current[id].data as object;
+  const target = Array.isArray(RULES[id].data) ? [] : {};
+  return new Proxy(target, {
+    get: (_, p) => Reflect.get(now(), p),
+    has: (_, p) => Reflect.has(now(), p),
+    ownKeys: () => Reflect.ownKeys(now()),
+    getOwnPropertyDescriptor: (_, p) => {
+      const d = Reflect.getOwnPropertyDescriptor(now(), p);
+      return d && { ...d, configurable: true };
+    },
+  }) as (typeof RULES)[K]["data"];
+}
 
 /** Rule sets a tool's page should credit. */
 export const rulesFor = (toolId: string) =>

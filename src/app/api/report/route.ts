@@ -1,6 +1,6 @@
 import { getDb, schema } from "@/lib/db";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { rulesFor } from "@/data/rules";
+import { effectiveRulesFor } from "@/lib/rules-store";
 import { isLocale } from "@/i18n/locales";
 import { getTool } from "@/tools";
 
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   const message = str(body.message, 2000);
   const emailRaw = str(body.email, 254).toLowerCase();
   const tool = getTool(toolId);
-  const rules = rulesFor(toolId);
+  const rules = await effectiveRulesFor(toolId);
 
   if (!tool || tool.status !== "live" || rules.length === 0)
     return Response.json({ error: "bad_tool" }, { status: 400 });
@@ -60,7 +60,11 @@ export async function POST(request: Request) {
         email: emailRaw || null,
         inputs,
         results: str(body.results, 4000),
-        rules: rules.map((r) => ({ id: r.id, reviewedAt: r.reviewedAt })),
+        rules: rules.map((r) => ({
+          id: r.id,
+          reviewedAt: r.reviewedAt,
+          edited: r.edited,
+        })),
       });
   } catch (e) {
     console.error("[report]", e);

@@ -58,6 +58,19 @@ schema, update `src/lib/db/schema.ts` (the Drizzle mirror used for queries).
 5. Pending migrations run on container start; set `SKIP_MIGRATIONS=1` to run them separately.
 6. Cloudflare: proxy the domain, SSL mode **Full (strict)**.
 
+## Admin dashboard (`/admin`)
+
+Arabic only and not indexed. Every account must use a password and a 6-digit code from an authenticator app (2FA).
+
+- **Add an account.** Open a terminal in the app container on Dokploy and run `node scripts/admin-user.mjs add you@example.com`. It asks for a password of 12+ characters. 2FA is set up with a QR code on the first sign-in.
+- **Lost phone or forgotten password.** Use `reset-2fa` or `password` with the same email. Either one signs the account out everywhere. `disable` blocks the account.
+- **Reports** (`calc_reports`) can be filtered by status and tool. Each report shows the inputs, the result and the rule versions the visitor saw. Its status and an internal note are kept in the table.
+- **Rules.** The JSON files in `src/data/rules` are the defaults.
+  - An edit in the dashboard is stored in `rule_overrides` and used by the tools within a second, with no deploy.
+  - `data` must keep the file's shape: same keys and types, and arrays can grow. `src/data/rules/validate.ts` checks this.
+  - Every change goes to `rule_history`. Any version can be restored, and "reset" goes back to the file.
+  - When a file's shape changes in code, older dashboard versions that no longer fit are refused on restore.
+
 ## SEO
 
 - One URL per language (`/ar/...`, `/en/...`); `/` redirects by `Accept-Language`, nothing else does.

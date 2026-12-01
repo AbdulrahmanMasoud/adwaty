@@ -5,7 +5,7 @@
  * the right height, then lay copies out on photo paper for printing.
  * Sizes were checked once against each authority's own page (Nov 2026).
  */
-import { RULES } from "@/data/rules";
+import { liveData } from "@/data/rules";
 import { canvas, toBlob } from "./image-edit";
 
 export type PhotoSpec = {
@@ -24,8 +24,9 @@ export type PhotoSpec = {
   bg: "white" | "light";
 };
 
-export const PHOTO_SPECS = RULES["passport-photo-specs"].data
-  .specs as PhotoSpec[];
+const SPECS = liveData("passport-photo-specs");
+/** The specs in use (read on each call: the dashboard can edit them). */
+export const photoSpecs = () => SPECS.specs as PhotoSpec[];
 
 export type View = {
   /** 1 = the photo just covers the frame */

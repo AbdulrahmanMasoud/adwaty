@@ -28,7 +28,7 @@ import {
 } from "./calc-shared";
 import { fill, formatDecimal, formatNumber, intlLocale } from "@/i18n/format";
 import { cn } from "@/lib/cn";
-import { RULES } from "@/data/rules";
+import { liveData } from "@/data/rules";
 
 /* ================= Age ================= */
 
@@ -360,12 +360,14 @@ export function DiscountCalc() {
 /* ================= VAT ================= */
 
 /** Standard rates; values and review date live in the rules registry. */
-const VAT_PRESETS = RULES["vat-rates"].data.presets as {
+const VAT = liveData("vat-rates");
+type VatPresetRow = {
   id: string;
   region: string;
   rate: number;
   luxury?: boolean;
-}[];
+};
+const vatPresets = () => VAT.presets as VatPresetRow[];
 
 type VatPreset = string;
 
@@ -378,7 +380,7 @@ export function VatCalc() {
   );
   const [custom, setCustom] = useState<number | "">(10);
   const [mode, setMode] = useState<"add" | "remove">("add");
-  const chosen = VAT_PRESETS.find((p) => p.id === preset);
+  const chosen = vatPresets().find((p) => p.id === preset);
   const rate = chosen ? chosen.rate : custom;
   const f = (x: number) => formatDecimal(locale, x, 2);
   const pct = locale === "ar" ? "٪" : "%";
@@ -443,7 +445,7 @@ export function VatCalc() {
             value={preset}
             onChange={setPreset}
             options={[
-              ...VAT_PRESETS.map((p) => ({
+              ...vatPresets().map((p) => ({
                 value: p.id,
                 label: `${regions.of(p.region) ?? p.region} · ${formatDecimal(locale, p.rate)}${pct}${p.luxury ? ` (${v.luxury})` : ""}`,
               })),

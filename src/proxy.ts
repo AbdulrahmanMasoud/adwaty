@@ -50,7 +50,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Everything except API routes, Next internals and files with an extension
-    "/((?!api|_next/static|_next/image|.*\\..*).*)",
+    // Everything except API routes, the admin dashboard, Next internals and files with an extension
+    "/((?!api|admin|_next/static|_next/image|.*\\..*).*)",
   ],
 };

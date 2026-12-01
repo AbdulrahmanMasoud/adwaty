@@ -17,7 +17,7 @@ import {
   framePhoto,
   jpegAtDpi,
   PAPERS,
-  PHOTO_SPECS,
+  photoSpecs,
   photoSheet,
   type View,
 } from "@/tools/engine/passport";
@@ -98,7 +98,8 @@ export function PassportPhoto() {
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(
     null,
   );
-  const spec = PHOTO_SPECS.find((s) => s.id === id) ?? PHOTO_SPECS[0];
+  const specs = photoSpecs();
+  const spec = specs.find((s) => s.id === id) ?? specs[0];
   const regions = new Intl.DisplayNames([intlLocale(locale)], {
     type: "region",
   });
@@ -191,7 +192,7 @@ export function PassportPhoto() {
             label={p.country}
             value={id}
             onChange={setId}
-            options={PHOTO_SPECS.map((s) => ({
+            options={specs.map((s) => ({
               value: s.id,
               label: label(s.id),
             }))}
