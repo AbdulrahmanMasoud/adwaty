@@ -2,10 +2,12 @@ import "server-only";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { clientIp } from "@/lib/rate-limit";
 import { newToken, sha256 } from "./crypto";
+import { can, type Perm, type Role } from "./roles";
 
 const COOKIE = "adwaty_admin";
 const DAYS = 7;
@@ -14,6 +16,8 @@ export type Admin = {
   id: number;
   email: string;
   name: string;
+  role: Role;
+  mustChangePassword: boolean;
   totpEnabled: boolean;
   /** passed the second factor in this session */
   verified: boolean;
@@ -53,6 +57,8 @@ async function tokenHash() {
 
 /** The signed-in admin for this request, or null. */
 export const currentAdmin = cache(async (): Promise<Admin | null> => {
+  // dashboard pages are per request: read the clock, the DB, etc. freely
+  await connection();
   const th = await tokenHash();
   if (!th) return null;
   const { db } = getDb();
@@ -61,6 +67,8 @@ export const currentAdmin = cache(async (): Promise<Admin | null> => {
       id: schema.adminUsers.id,
       email: schema.adminUsers.email,
       name: schema.adminUsers.name,
+      role: schema.adminUsers.role,
+      mustChangePassword: schema.adminUsers.mustChangePassword,
       totpEnabled: schema.adminUsers.totpEnabled,
       disabled: schema.adminUsers.disabled,
       verified: schema.adminSessions.verified,
@@ -112,4 +120,16 @@ export async function requireAdmin(): Promise<Admin> {
   if (!a.verified)
     redirect(a.totpEnabled ? "/admin/login/verify" : "/admin/setup-2fa");
   return a;
+}
+
+/** requireAdmin + a permission; others go back to the overview. */
+export async function requirePerm(perm: Perm): Promise<Admin> {
+  const a = await requireAdmin();
+  if (!can(a.role, perm)) redirect("/admin?denied=1");
+  return a;
+}
+
+/** The id of this session (to tell it apart in the sessions list). */
+export async function currentTokenHash() {
+  return tokenHash();
 }

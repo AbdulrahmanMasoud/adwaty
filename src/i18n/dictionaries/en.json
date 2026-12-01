@@ -136,7 +136,9 @@
     "reportFail": "Report not sent",
     "reportFailMsg": "Something went wrong; please try again shortly.",
     "reportSlow": "Too many reports in a row",
-    "reportSlowMsg": "Wait a little and try again."
+    "reportSlowMsg": "Wait a little and try again.",
+    "pausedTitle": "This tool is paused for now",
+    "pausedBody": "We're checking how it calculates to make sure it's right. Please come back soon."
   },
   "homeSections": {
     "chooseFile": "Choose files",

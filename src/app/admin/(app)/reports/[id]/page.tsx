@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/session";
+import { requirePerm } from "@/lib/admin/session";
 import { getReport } from "@/lib/admin/data";
-import { updateReport } from "../../actions";
+import { updateReport } from "../../../actions";
 import {
   Badge,
   Card,
   STATUS,
-  Shell,
+  PageHeader,
   fmtDateTime,
   fmtDay,
   primary,
   toolName,
-} from "../../ui";
+} from "../../../ui";
 
 export const metadata = { title: "بلاغ" };
 
@@ -23,14 +23,15 @@ export default async function ReportPage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ saved?: string }>;
 }) {
-  const admin = await requireAdmin();
+  await requirePerm("reports");
   const [{ id }, { saved }] = await Promise.all([params, searchParams]);
   const row = await getReport(Number(id));
   if (!row) notFound();
   const r = row.report;
 
   return (
-    <Shell admin={admin} title={`بلاغ #${r.id} — ${toolName(r.toolId)}`}>
+    <>
+      <PageHeader title={`بلاغ #${r.id} — ${toolName(r.toolId)}`} />
       <div className="flex flex-wrap items-center gap-3 text-sm text-stone-500">
         <Badge status={r.status} />
         <span>{fmtDateTime(r.createdAt)}</span>
@@ -141,6 +142,6 @@ export default async function ReportPage({
           </div>
         </form>
       </Card>
-    </Shell>
+    </>
   );
 }

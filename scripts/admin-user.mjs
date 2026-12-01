@@ -77,10 +77,11 @@ const sql = postgres(process.env.DATABASE_URL, { max: 1 });
 try {
   if (cmd === "add") {
     const h = await newPassword();
-    await sql`INSERT INTO admin_users (email, password_hash) VALUES (${email}, ${h})
-              ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, disabled = false`;
+    // from the server's shell = an owner; owners invite the rest in /admin/team
+    await sql`INSERT INTO admin_users (email, password_hash, role) VALUES (${email}, ${h}, 'owner')
+              ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, disabled = false, role = 'owner'`;
     console.log(
-      `✓ ${email} can sign in at /admin (2FA is set up on first sign-in)`,
+      `✓ ${email} is an owner and can sign in at /admin (2FA is set up on first sign-in)`,
     );
   } else {
     const [u] = await sql`SELECT id FROM admin_users WHERE email = ${email}`;

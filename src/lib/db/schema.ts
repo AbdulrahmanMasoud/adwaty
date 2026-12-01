@@ -80,6 +80,11 @@ export const adminUsers = pgTable("admin_users", {
   totpEnabled: boolean("totp_enabled").notNull().default(false),
   totpLastStep: bigint("totp_last_step", { mode: "number" }),
   disabled: boolean("disabled").notNull().default(false),
+  role: text("role")
+    .$type<"owner" | "editor" | "support">()
+    .notNull()
+    .default("support"),
+  mustChangePassword: boolean("must_change_password").notNull().default(false),
   createdAt: timestamp("created_at", { withTimezone: true })
     .notNull()
     .defaultNow(),
@@ -133,3 +138,42 @@ export const ruleHistory = pgTable(
   },
   (t) => [index("rule_history_rule_idx").on(t.ruleId, t.createdAt.desc())],
 );
+
+export const events = pgTable(
+  "events",
+  {
+    id: bigint("id", { mode: "number" })
+      .primaryKey()
+      .generatedAlwaysAsIdentity(),
+    ts: timestamp("ts", { withTimezone: true }).notNull().defaultNow(),
+    type: text("type").$type<"view" | "use">().notNull(),
+    path: text("path").notNull(),
+    toolId: text("tool_id"),
+    locale: text("locale"),
+    country: text("country"),
+    device: text("device").$type<"mobile" | "tablet" | "desktop">().notNull(),
+    referrer: text("referrer"),
+    visitor: text("visitor").notNull(),
+  },
+  (t) => [index("events_ts_idx").on(t.ts)],
+);
+
+export const adminAudit = pgTable("admin_audit", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  ts: timestamp("ts", { withTimezone: true }).notNull().defaultNow(),
+  userId: bigint("user_id", { mode: "number" }),
+  action: text("action").notNull(),
+  target: text("target"),
+  detail: jsonb("detail").$type<Record<string, unknown>>(),
+  ip: text("ip"),
+});
+
+export const toolSettings = pgTable("tool_settings", {
+  toolId: text("tool_id").primaryKey(),
+  paused: boolean("paused").notNull().default(false),
+  pauseNote: text("pause_note"),
+  updatedBy: bigint("updated_by", { mode: "number" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});

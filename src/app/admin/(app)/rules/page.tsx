@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/admin/session";
+import { requirePerm } from "@/lib/admin/session";
 import { overrideInfo } from "@/lib/admin/data";
 import { effectiveRules } from "@/lib/rules-store";
 import { reviewDue } from "@/data/rules";
-import { Card, Shell, fmtDay, isoDay, toolName } from "../ui";
+import { Card, PageHeader, fmtDay, isoDay, toolName } from "../../ui";
 
 export const metadata = { title: "القواعد" };
 
 export default async function RulesPage() {
-  const admin = await requireAdmin();
+  await requirePerm("rules");
   const [rules, info] = await Promise.all([effectiveRules(), overrideInfo()]);
   const today = isoDay();
   const rows = rules
@@ -16,7 +16,8 @@ export default async function RulesPage() {
     .sort((a, b) => a.due.localeCompare(b.due));
 
   return (
-    <Shell admin={admin} title="القواعد">
+    <>
+      <PageHeader title="القواعد" />
       <p className="text-stone-600">
         القيم اللي الأدوات بتحسب بيها. التعديل هنا بيظهر في الموقع على طول، وملف
         الكود بيفضل القيمة الأصلية لو رجّعت.
@@ -56,6 +57,6 @@ export default async function RulesPage() {
           ))}
         </ul>
       </Card>
-    </Shell>
+    </>
   );
 }

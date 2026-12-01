@@ -1,8 +1,15 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/admin/session";
+import { requirePerm } from "@/lib/admin/session";
 import { listReports } from "@/lib/admin/data";
 import { cn } from "@/lib/cn";
-import { Badge, Card, STATUS, Shell, fmtDateTime, toolName } from "../ui";
+import {
+  Badge,
+  Card,
+  STATUS,
+  PageHeader,
+  fmtDateTime,
+  toolName,
+} from "../../ui";
 
 export const metadata = { title: "البلاغات" };
 
@@ -17,14 +24,15 @@ export default async function ReportsPage({
 }: {
   searchParams: Promise<{ status?: string; tool?: string }>;
 }) {
-  const admin = await requireAdmin();
+  await requirePerm("reports");
   const { status = "open", tool } = await searchParams;
   const rows = await listReports({ status: status || undefined, tool });
   const href = (s: string) =>
     `/admin/reports?status=${s}${tool ? `&tool=${tool}` : ""}`;
 
   return (
-    <Shell admin={admin} title="البلاغات">
+    <>
+      <PageHeader title="البلاغات" />
       <nav className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <Link
@@ -78,6 +86,6 @@ export default async function ReportsPage({
           <p className="text-stone-500">مفيش بلاغات هنا.</p>
         )}
       </Card>
-    </Shell>
+    </>
   );
 }

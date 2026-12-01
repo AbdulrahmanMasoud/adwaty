@@ -60,16 +60,44 @@ schema, update `src/lib/db/schema.ts` (the Drizzle mirror used for queries).
 
 ## Admin dashboard (`/admin`)
 
-Arabic only and not indexed. Every account must use a password and a 6-digit code from an authenticator app (2FA).
+The dashboard is Arabic only and is not indexed. Every account signs in with a password and a 6-digit authenticator code (2FA is required).
 
-- **Add an account.** Open a terminal in the app container on Dokploy and run `node scripts/admin-user.mjs add you@example.com`. Locally, run `npm run admin:user -- add you@example.com`. It asks for a password of 12+ characters. 2FA is set up with a QR code on the first sign-in.
-- **Lost phone or forgotten password.** Use `reset-2fa` or `password` with the same email. Either one signs the account out everywhere. `disable` blocks the account.
-- **Reports** (`calc_reports`) can be filtered by status and tool. Each report shows the inputs, the result and the rule versions the visitor saw. Its status and an internal note are kept in the table.
-- **Rules.** The JSON files in `src/data/rules` are the defaults.
-  - An edit in the dashboard is stored in `rule_overrides` and used by the tools within a second, with no deploy.
-  - `data` must keep the file's shape: same keys and types, and arrays can grow. `src/data/rules/validate.ts` checks this.
-  - Every change goes to `rule_history`. Any version can be restored, and "reset" goes back to the file.
-  - When a file's shape changes in code, older dashboard versions that no longer fit are refused on restore.
+**Sections.** A sidebar on desktop and a drawer on phones lead to:
+
+| Section       | What's there                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Overview      | Headline numbers, a 30-day chart, top tools, open reports, rules due for review                                                          |
+| Analytics     | 7/30/90 days: visitors, views, uses, per tool, countries, referrers, devices, languages                                                  |
+| Tools         | Every tool with its stats and open reports. Each tool page has a **pause** switch: visitors see a maintenance notice until it is resumed |
+| Rules         | See below                                                                                                                                |
+| Reports       | —                                                                                                                                        |
+| Users         | Placeholder: the site has no visitor accounts yet                                                                                        |
+| Admin team    | Add members with a one-time password; change roles; disable; reset 2FA; sign out everywhere                                              |
+| Server status | Postgres, Redis, the Go worker, background removal and Gotenberg, checked live                                                           |
+| Activity log  | Every dashboard action, with who did it, when and from which IP                                                                          |
+| My account    | Name, password, signed-in devices                                                                                                        |
+
+**Roles.**
+
+- **Owner:** everything.
+- **Editor:** rules, tools, reports, analytics and server status.
+- **Support:** reports and analytics.
+
+**Accounts.** On the server run `node scripts/admin-user.mjs add you@example.com`; locally, run `npm run admin:user -- add you@example.com`. Accounts made this way are owners. Owners invite everyone else from the Admin team page. The script also takes `password`, `reset-2fa` and `disable`.
+
+**Analytics.** The site uses no cookies and stores nothing personal.
+
+- `src/components/analytics.tsx` sends a `view` on each page and a `use` on the first interaction with a tool.
+- `/api/e` saves country (Cloudflare header), device, referrer host and a visitor id. The visitor id is a hash with a salt that changes every day, so a person is counted once a day and can't be followed across days.
+- Bots are skipped, and so are browsers that send Do Not Track or Global Privacy Control.
+- Rows are kept for 400 days.
+
+**Rules.**
+
+- The JSON files in `src/data/rules` are the defaults.
+- An edit in the dashboard is stored in `rule_overrides` and used by the tools within a second, with no deploy.
+- `data` must keep the file's shape (`src/data/rules/validate.ts`).
+- Every change goes to `rule_history`. Any version can be restored, and "reset" goes back to the file.
 
 ## SEO
 

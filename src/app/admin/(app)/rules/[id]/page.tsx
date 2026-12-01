@@ -1,21 +1,21 @@
 import { createHash } from "node:crypto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/admin/session";
+import { requirePerm } from "@/lib/admin/session";
 import { ruleHistory } from "@/lib/admin/data";
 import { effectiveRules } from "@/lib/rules-store";
 import { reviewDue } from "@/data/rules";
-import { RuleForm } from "../../forms";
-import { markReviewed, resetToFile, restoreVersion } from "../../actions";
+import { RuleForm } from "../../../forms";
+import { markReviewed, resetToFile, restoreVersion } from "../../../actions";
 import {
   ACTION,
   Card,
-  Shell,
+  PageHeader,
   fmtDateTime,
   fmtDay,
   secondary,
   toolName,
-} from "../../ui";
+} from "../../../ui";
 
 const SAVED: Record<string, string> = {
   edit: "اتحفظ، والأدوات بتستخدم القيم الجديدة دلوقتي.",
@@ -33,14 +33,15 @@ export default async function RulePage({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ saved?: string }>;
 }) {
-  const admin = await requireAdmin();
+  await requirePerm("rules");
   const [{ id }, { saved }] = await Promise.all([params, searchParams]);
   const rule = (await effectiveRules()).find((r) => r.id === id);
   if (!rule) notFound();
   const history = await ruleHistory(id);
 
   return (
-    <Shell admin={admin} title={rule.title.ar}>
+    <>
+      <PageHeader title={rule.title.ar} />
       <div className="flex flex-wrap items-center gap-3 text-sm text-stone-600">
         <span>
           آخر مراجعة {fmtDay(rule.reviewedAt)} · الجاية{" "}
@@ -171,6 +172,6 @@ export default async function RulePage({
           </p>
         )}
       </Card>
-    </Shell>
+    </>
   );
 }

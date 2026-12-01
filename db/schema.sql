@@ -19,6 +19,35 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: admin_audit; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.admin_audit (
+    id bigint NOT NULL,
+    ts timestamp with time zone DEFAULT now() NOT NULL,
+    user_id bigint,
+    action text NOT NULL,
+    target text,
+    detail jsonb,
+    ip text
+);
+
+
+--
+-- Name: admin_audit_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.admin_audit ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.admin_audit_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
 -- Name: admin_sessions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -48,7 +77,10 @@ CREATE TABLE public.admin_users (
     disabled boolean DEFAULT false NOT NULL,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     last_login_at timestamp with time zone,
-    CONSTRAINT admin_users_email_check CHECK (((email = lower(email)) AND (length(email) <= 254)))
+    role text DEFAULT 'support'::text NOT NULL,
+    must_change_password boolean DEFAULT false NOT NULL,
+    CONSTRAINT admin_users_email_check CHECK (((email = lower(email)) AND (length(email) <= 254))),
+    CONSTRAINT admin_users_role_check CHECK ((role = ANY (ARRAY['owner'::text, 'editor'::text, 'support'::text])))
 );
 
 
@@ -96,6 +128,40 @@ CREATE TABLE public.calc_reports (
 
 ALTER TABLE public.calc_reports ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME public.calc_reports_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+
+--
+-- Name: events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.events (
+    id bigint NOT NULL,
+    ts timestamp with time zone DEFAULT now() NOT NULL,
+    type text NOT NULL,
+    path text NOT NULL,
+    tool_id text,
+    locale text,
+    country text,
+    device text NOT NULL,
+    referrer text,
+    visitor text NOT NULL,
+    CONSTRAINT events_device_check CHECK ((device = ANY (ARRAY['mobile'::text, 'tablet'::text, 'desktop'::text]))),
+    CONSTRAINT events_type_check CHECK ((type = ANY (ARRAY['view'::text, 'use'::text])))
+);
+
+
+--
+-- Name: events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+ALTER TABLE public.events ALTER COLUMN id ADD GENERATED ALWAYS AS IDENTITY (
+    SEQUENCE NAME public.events_id_seq
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -185,6 +251,27 @@ CREATE TABLE public.schema_migrations (
 
 
 --
+-- Name: tool_settings; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.tool_settings (
+    tool_id text NOT NULL,
+    paused boolean DEFAULT false NOT NULL,
+    pause_note text,
+    updated_by bigint,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+--
+-- Name: admin_audit admin_audit_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.admin_audit
+    ADD CONSTRAINT admin_audit_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: admin_sessions admin_sessions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -214,6 +301,14 @@ ALTER TABLE ONLY public.admin_users
 
 ALTER TABLE ONLY public.calc_reports
     ADD CONSTRAINT calc_reports_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: events events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.events
+    ADD CONSTRAINT events_pkey PRIMARY KEY (id);
 
 
 --
@@ -257,6 +352,21 @@ ALTER TABLE ONLY public.schema_migrations
 
 
 --
+-- Name: tool_settings tool_settings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.tool_settings
+    ADD CONSTRAINT tool_settings_pkey PRIMARY KEY (tool_id);
+
+
+--
+-- Name: admin_audit_ts_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX admin_audit_ts_idx ON public.admin_audit USING btree (ts DESC);
+
+
+--
 -- Name: admin_sessions_expiry_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -285,6 +395,20 @@ CREATE INDEX calc_reports_tool_idx ON public.calc_reports USING btree (tool_id, 
 
 
 --
+-- Name: events_tool_ts_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX events_tool_ts_idx ON public.events USING btree (tool_id, ts) WHERE (tool_id IS NOT NULL);
+
+
+--
+-- Name: events_ts_idx; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX events_ts_idx ON public.events USING btree (ts);
+
+
+--
 -- Name: notify_signups_pending_idx; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -296,6 +420,14 @@ CREATE INDEX notify_signups_pending_idx ON public.notify_signups USING btree (to
 --
 
 CREATE INDEX rule_history_rule_idx ON public.rule_history USING btree (rule_id, created_at DESC);
+
+
+--
+-- Name: admin_audit admin_audit_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.admin_audit
+    ADD CONSTRAINT admin_audit_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.admin_users(id) ON DELETE SET NULL;
 
 
 --
@@ -331,6 +463,14 @@ ALTER TABLE ONLY public.rule_overrides
 
 
 --
+-- Name: tool_settings tool_settings_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.tool_settings
+    ADD CONSTRAINT tool_settings_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.admin_users(id) ON DELETE SET NULL;
+
+
+--
 -- PostgreSQL database dump complete
 --
 
@@ -344,4 +484,5 @@ ALTER TABLE ONLY public.rule_overrides
 INSERT INTO public.schema_migrations (version) VALUES
     ('20261129120000'),
     ('20261130120000'),
-    ('20261201070000');
+    ('20261201070000'),
+    ('20261201140000');

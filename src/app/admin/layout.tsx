@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <html
       lang="ar"
       dir="rtl"
-      className={`${display.variable} ${body.variable} antialiased`}
+      className={`${display.variable} ${body.variable} bg-stone-50 antialiased`}
     >
       <body className="min-h-dvh bg-stone-50 font-sans text-stone-900">
         <Suspense

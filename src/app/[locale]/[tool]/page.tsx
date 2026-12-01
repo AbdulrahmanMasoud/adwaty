@@ -23,6 +23,7 @@ import { uiFor } from "@/tools/ui-strings";
 import { dirOf } from "@/i18n/locales";
 import { effectiveRulesFor } from "@/lib/rules-store";
 import { RulesProvider } from "@/components/tools/rules-provider";
+import { toolSettings } from "@/lib/tool-settings";
 
 const RECORDERS = new Set([
   "voice-recorder",
@@ -62,11 +63,13 @@ export default async function ToolPage({
   const tool = getTool(id);
   if (!tool) notFound();
 
-  const [t, locale, rules] = await Promise.all([
+  const [t, locale, rules, settings] = await Promise.all([
     getDictionary(),
     getLocale(),
     effectiveRulesFor(id),
+    toolSettings(),
   ]);
+  const paused = settings[id]?.paused ?? false;
   const text = toolText(locale, tool.id);
   const style = CATEGORY_STYLE[tool.category];
   const steps = RECORDERS.has(tool.id)
@@ -159,6 +162,18 @@ export default async function ToolPage({
             {t.tool.soonBody}
           </p>
           <NotifyForm toolId={tool.id} locale={locale} labels={t.tool} />
+        </section>
+      ) : paused ? (
+        <section
+          role="status"
+          className="mt-8 rounded-[2rem] border-[3px] border-dashed border-amber-300 bg-amber-50 p-8 text-center sm:p-12"
+        >
+          <h2 className="font-display text-2xl font-bold">
+            {t.tool.pausedTitle}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-stone-600">
+            {t.tool.pausedBody}
+          </p>
         </section>
       ) : (
         <div data-tool-root>

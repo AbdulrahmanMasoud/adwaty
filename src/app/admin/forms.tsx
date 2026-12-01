@@ -2,7 +2,17 @@
 
 import { useActionState } from "react";
 import { cn } from "@/lib/cn";
-import { login, saveRule, verifyCode, type FormState } from "./actions";
+import {
+  addMember,
+  changePassword,
+  login,
+  manageMember,
+  saveRule,
+  updateName,
+  verifyCode,
+  type FormState,
+} from "./actions";
+import { ROLE_HINT, ROLE_LABEL, type Role } from "@/lib/admin/roles";
 
 const field =
   "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 outline-none focus:border-coral focus:ring-2 focus:ring-coral/20";
@@ -256,6 +266,214 @@ export function RuleForm({ v }: { v: RuleFormValues }) {
       <button className={cn(primary, "sm:w-auto")} disabled={pending}>
         {pending ? "بيتحفظ…" : "احفظ"}
       </button>
+    </form>
+  );
+}
+
+/* ================= account & team ================= */
+
+function Ok({ state }: { state: FormState }) {
+  return state.ok ? (
+    <p
+      role="status"
+      className="rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm break-words text-teal-800"
+    >
+      {state.ok}
+    </p>
+  ) : null;
+}
+
+const smallPrimary =
+  "inline-flex h-10 items-center justify-center rounded-xl bg-coral px-4 text-sm font-bold text-white transition hover:bg-coral-dark disabled:opacity-50";
+
+export function PasswordForm({ forced = false }: { forced?: boolean }) {
+  const [state, action, pending] = useActionState(changePassword, {});
+  const input = (name: string, l: string, auto: string) => (
+    <div>
+      <label className={label} htmlFor={name}>
+        {l}
+      </label>
+      <input
+        id={name}
+        name={name}
+        type="password"
+        dir="ltr"
+        autoComplete={auto}
+        required
+        minLength={name === "current" ? 1 : 12}
+        className={field}
+      />
+    </div>
+  );
+  return (
+    <form action={action} className="max-w-md space-y-4">
+      {input(
+        "current",
+        forced ? "الباسورد المؤقت" : "الباسورد الحالي",
+        "current-password",
+      )}
+      {input("next", "الباسورد الجديد (12 حرف على الأقل)", "new-password")}
+      {input("again", "اكتبه تاني", "new-password")}
+      <Errors state={state} />
+      <Ok state={state} />
+      <button className={smallPrimary} disabled={pending}>
+        {pending ? "بيتحفظ…" : "غيّر الباسورد"}
+      </button>
+    </form>
+  );
+}
+
+/** Shown instead of every page until a temporary password is replaced. */
+export function ForcePassword() {
+  return (
+    <div className="mx-auto max-w-lg rounded-2xl border border-stone-200 bg-white p-6">
+      <h1 className="mb-2 font-display text-2xl font-black">
+        اختار باسورد جديد
+      </h1>
+      <p className="mb-5 text-stone-500">
+        الحساب ده اتعمل بباسورد مؤقت. غيّره الأول علشان تكمل.
+      </p>
+      <PasswordForm forced />
+    </div>
+  );
+}
+
+export function NameForm({ name }: { name: string }) {
+  const [state, action, pending] = useActionState(updateName, {});
+  return (
+    <form action={action} className="flex max-w-md flex-wrap items-end gap-3">
+      <div className="min-w-48 flex-1">
+        <label className={label} htmlFor="name">
+          الاسم اللي بيظهر
+        </label>
+        <input
+          id="name"
+          name="name"
+          defaultValue={name}
+          maxLength={80}
+          className={field}
+        />
+      </div>
+      <button className={smallPrimary} disabled={pending}>
+        احفظ
+      </button>
+      <div className="w-full">
+        <Errors state={state} />
+        <Ok state={state} />
+      </div>
+    </form>
+  );
+}
+
+export function AddMemberForm() {
+  const [state, action, pending] = useActionState(addMember, {});
+  return (
+    <form action={action} className="space-y-3">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div>
+          <label className={label} htmlFor="m-email">
+            الإيميل
+          </label>
+          <input
+            id="m-email"
+            name="email"
+            type="email"
+            dir="ltr"
+            required
+            className={field}
+          />
+        </div>
+        <div>
+          <label className={label} htmlFor="m-name">
+            الاسم
+          </label>
+          <input id="m-name" name="name" className={field} />
+        </div>
+        <div>
+          <label className={label} htmlFor="m-role">
+            الصلاحية
+          </label>
+          <select
+            id="m-role"
+            name="role"
+            defaultValue="support"
+            className={field}
+          >
+            {(Object.keys(ROLE_LABEL) as Role[]).map((r) => (
+              <option key={r} value={r}>
+                {ROLE_LABEL[r]} — {ROLE_HINT[r]}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <Errors state={state} />
+      <Ok state={state} />
+      <button className={smallPrimary} disabled={pending}>
+        {pending ? "بيتعمل…" : "ضيف للفريق"}
+      </button>
+    </form>
+  );
+}
+
+/** One member's controls; each button posts the same form with its `op`. */
+export function MemberControls({
+  id,
+  role,
+  disabled,
+  self,
+}: {
+  id: number;
+  role: Role;
+  disabled: boolean;
+  self: boolean;
+}) {
+  const [state, action, pending] = useActionState(manageMember, {});
+  const op =
+    "rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-bold hover:bg-stone-50 disabled:opacity-50";
+  if (self)
+    return (
+      <span className="text-xs text-stone-400">ده إنت — من صفحة حسابي</span>
+    );
+  return (
+    <form action={action} className="space-y-2">
+      <input type="hidden" name="id" value={id} />
+      <div className="flex flex-wrap items-center gap-1.5">
+        <select
+          name="role"
+          defaultValue={role}
+          aria-label="الصلاحية"
+          className="h-8 rounded-lg border border-stone-300 bg-white px-2 text-xs font-bold"
+        >
+          {(Object.keys(ROLE_LABEL) as Role[]).map((r) => (
+            <option key={r} value={r}>
+              {ROLE_LABEL[r]}
+            </option>
+          ))}
+        </select>
+        <button name="op" value="role" className={op} disabled={pending}>
+          غيّر
+        </button>
+        <button
+          name="op"
+          value={disabled ? "enable" : "disable"}
+          className={op}
+          disabled={pending}
+        >
+          {disabled ? "شغّل الحساب" : "أوقف"}
+        </button>
+        <button name="op" value="password" className={op} disabled={pending}>
+          باسورد مؤقت
+        </button>
+        <button name="op" value="reset2fa" className={op} disabled={pending}>
+          صفّر 2FA
+        </button>
+        <button name="op" value="signout" className={op} disabled={pending}>
+          خروج من الأجهزة
+        </button>
+      </div>
+      <Errors state={state} />
+      <Ok state={state} />
     </form>
   );
 }

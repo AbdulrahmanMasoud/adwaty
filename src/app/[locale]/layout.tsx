@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
 import { body, display } from "@/lib/fonts";
+import { Analytics } from "@/components/analytics";
 import { LOCALE_CODES, dirOf } from "@/i18n/locales";
 import { getDictionary, getLocale } from "@/i18n/server";
 import { Footer } from "@/components/layout/footer";
@@ -45,6 +46,7 @@ export default async function LocaleLayout({
           <div className="flex-1">{children}</div>
           <Footer />
         </ToastProvider>
+        <Analytics />
       </body>
     </html>
   );
