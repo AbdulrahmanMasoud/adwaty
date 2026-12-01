@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useObjectUrl } from "@/lib/use-object-url";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Choice } from "@/components/ui/choice";
 import { NumberField, RangeField } from "@/components/ui/fields";
 import { FileTool } from "@/components/tools/file-tool";
@@ -43,8 +44,7 @@ function fmtTime(locale: Locale, s: number) {
 function useVideo() {
   const [file, setFile] = useState<File | undefined>();
   const [info, setInfo] = useState<VideoInfo | null>(null);
-  const url = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
-  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
+  const url = useObjectUrl(file);
   useEffect(() => {
     let cancelled = false;
     if (!file) return;
@@ -315,6 +315,8 @@ export function VideoToGif() {
   const [fps, setFps] = useState<"10" | "15">("10");
   const [progress, setProgress] = useProgress();
   const s = Math.min(start, Math.max(0, dur - 0.5));
+  // what will actually be cut: never past the end of the video
+  const len = dur > 0 ? Math.min(secs, Math.max(0.5, dur - s)) : secs;
   return (
     <FileTool
       {...VIDEO}
@@ -325,7 +327,7 @@ export function VideoToGif() {
         try {
           const gif = await videoToGif(f, {
             start: s,
-            seconds: Math.min(secs, Math.max(0.5, dur - s)),
+            seconds: len,
             width: Number(width),
             fps: Number(fps),
             onProgress: setProgress,
@@ -356,7 +358,9 @@ export function VideoToGif() {
             min={1}
             max={15}
             step={0.5}
-            display={fill(v.seconds, { n: formatNumber(locale, secs) })}
+            display={fill(v.seconds, {
+              n: formatNumber(locale, Math.round(len * 10) / 10),
+            })}
           />
           <Choice
             label={v.width}

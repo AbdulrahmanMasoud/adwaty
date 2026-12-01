@@ -63,7 +63,15 @@ export function ToastProvider({
   const push = useCallback<Push>(
     ({ kind = "info", title, message, ms = 3600 }) => {
       const id = ++seq.current;
-      setToasts((ts) => [...ts.slice(-2), { id, kind, title, message, ms }]);
+      // the same notice again replaces the visible one instead of stacking
+      setToasts((ts) => [
+        ...ts
+          .filter(
+            (t) => t.leaving || t.title !== title || t.message !== message,
+          )
+          .slice(-2),
+        { id, kind, title, message, ms },
+      ]);
     },
     [],
   );

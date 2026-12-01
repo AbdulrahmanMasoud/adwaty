@@ -1,8 +1,8 @@
 "use client";
 
+import { useObjectUrl } from "@/lib/use-object-url";
 import {
   useEffect,
-  useMemo,
   useRef,
   useState,
   type DragEvent,
@@ -55,11 +55,7 @@ type Props = {
 
 /** Thumbnail for an image file or blob, with its object URL cleaned up. */
 function Thumb({ blob, kind }: { blob: Blob; kind: Props["kind"] }) {
-  const url = useMemo(
-    () => (blob.type.startsWith("image/") ? URL.createObjectURL(blob) : null),
-    [blob],
-  );
-  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
+  const url = useObjectUrl(blob.type.startsWith("image/") ? blob : null);
   if (url) {
     // eslint-disable-next-line @next/next/no-img-element -- local object URL preview
     return <img src={url} alt="" className="size-full object-cover" />;

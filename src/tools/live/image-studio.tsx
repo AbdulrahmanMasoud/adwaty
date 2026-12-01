@@ -1,5 +1,6 @@
 "use client";
 
+import { useObjectUrl } from "@/lib/use-object-url";
 import {
   useCallback,
   useEffect,
@@ -212,11 +213,7 @@ export function RotateImage() {
   const [deg, setDeg] = useState<0 | 90 | 180 | 270>(90);
   const [flipH, setFlipH] = useState(false);
   const [flipV, setFlipV] = useState(false);
-  const url = useMemo(
-    () => (files[0] ? URL.createObjectURL(files[0]) : null),
-    [files],
-  );
-  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url]);
+  const url = useObjectUrl(files[0]);
   const turn = (d: number) =>
     setDeg(((((deg + d) % 360) + 360) % 360) as 0 | 90 | 180 | 270);
   return (

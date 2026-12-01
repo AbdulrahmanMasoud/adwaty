@@ -35,6 +35,13 @@ const TYPED = new Set(["text-to-pdf", "markdown-to-pdf", "chart-maker"]);
 /** File tools inside the text-like categories. */
 const FILE_INPUT = new Set(["split-csv"]);
 
+/**
+ * Every tool page is prerendered whole from generateStaticParams, so there is
+ * no URL-independent shell worth streaming first; let navigations wait for
+ * the (already static) page instead of flagging params outside <Suspense>.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return TOOLS.map((t) => ({ tool: t.id }));
 }
