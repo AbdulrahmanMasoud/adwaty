@@ -10,11 +10,12 @@
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:new": "dbmate new",
-    "db:migrate": "dbmate --wait up",
-    "db:rollback": "dbmate rollback",
-    "db:status": "dbmate status",
-    "rules:check": "node scripts/check-rules.mjs"
+    "db:new": "dbmate --env-file .env.local new",
+    "db:migrate": "dbmate --env-file .env.local --wait up",
+    "db:rollback": "dbmate --env-file .env.local rollback",
+    "db:status": "dbmate --env-file .env.local status",
+    "rules:check": "node scripts/check-rules.mjs",
+    "admin:user": "node --env-file-if-exists=.env.local scripts/admin-user.mjs"
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
